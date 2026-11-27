@@ -493,6 +493,22 @@ export const STORE_PRODUCTS: readonly StoreProduct[] = [
     comingSoon: true,
   },
   {
+    // ⚠️ El producto NO existe en Shopify, las specs son las de CarMount sin
+    // verificar y las fotos son placeholders "FOTO PENDIENTE" (ver
+    // docs/superpowers/specs/basurero-assets.md). Por eso `comingSoon`: 404
+    // en producción, fuera de /tienda.
+    handle: 'basurero-elegance-pro', // TODO SHOPIFY — espejo de BASURERO.brand.productHandle
+    title: 'Basurero Elegance PRO™',
+    blurb:
+      'Basurero de metal que entra en el portavasos. Apretás la tapa, tirás y listo: el auto siempre limpio.',
+    image: '/basurero/hero/basurero-oscuro.webp',
+    href: '/basurero',
+    fallbackPrice: 29990, // TODO PRECIO REAL — espejo de BASURERO.fallbackPricing.price
+    specTag: 'ENTRA EN EL PORTAVASOS',
+    badge: 'NUEVO',
+    comingSoon: true,
+  },
+  {
     // La foto es la del llavero solo (unidad), no el pack x2. En producción
     // sigue como "Próximamente" (2026-11-08): se abre sólo con la URL, con
     // noindex. Publicarlo es sacar `comingSoon`.

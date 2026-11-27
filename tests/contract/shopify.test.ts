@@ -28,6 +28,7 @@ import { SOPLADOR } from '@/lib/landings/soplador';
 import { TORNADO } from '@/lib/landings/tornado';
 import { TRABAVOLANTE } from '@/lib/landings/trabavolante';
 import { INFLADOR } from '@/lib/landings/inflador';
+import { BASURERO } from '@/lib/landings/basurero';
 import { ROMPEVIDRIOS } from '@/lib/landings/rompevidrios';
 import { CROSS_SELLS, CROSS_SELL_DISCOUNT } from '@/lib/landings';
 import type { LandingConfig, UpsellTier } from '@/lib/landings/types';
@@ -101,6 +102,7 @@ const LANDINGS: [string, LandingConfig][] = [
   ['/soplador-tornado', TORNADO],
   ['/trabavolante', TRABAVOLANTE],
   ['/inflador', INFLADOR],
+  ['/basurero', BASURERO],
   ['/llavero-rescate', ROMPEVIDRIOS],
 ];
 

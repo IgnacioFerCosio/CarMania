@@ -12,9 +12,11 @@ import { SOPLADOR } from '@/lib/landings/soplador';
 import { TORNADO } from '@/lib/landings/tornado';
 import { TRABAVOLANTE } from '@/lib/landings/trabavolante';
 import { INFLADOR } from '@/lib/landings/inflador';
+import { BASURERO } from '@/lib/landings/basurero';
 import { ROMPEVIDRIOS } from '@/lib/landings/rompevidrios';
 import { ALL_UPSELL_CHAINS } from '@/lib/landings';
 import { buildTiers, nextTierOf } from '@/lib/tiers';
+import { USE_CASE_LINE, useCaseLines } from '@/lib/landings/useCaseLabel';
 import { STORE_PRODUCTS, STORE_PRICE_PERKS } from '@/lib/config';
 import type { LandingConfig } from '@/lib/landings/types';
 
@@ -25,6 +27,7 @@ const LANDINGS: Record<string, LandingConfig> = {
   '/soplador-tornado': TORNADO,
   '/trabavolante': TRABAVOLANTE,
   '/inflador': INFLADOR,
+  '/basurero': BASURERO,
   '/llavero-rescate': ROMPEVIDRIOS,
 };
 
@@ -56,6 +59,18 @@ describe.each(Object.entries(LANDINGS))('landing %s', (ruta, cfg) => {
       ['double', b],
       ['triple', c],
     ]);
+  });
+
+  // UseCases: mismo tamaño de letra en todas las landings y siempre dos
+  // renglones (arriba lo blanco, abajo la palabra en accent), para que la
+  // grilla quede pareja. Cada renglón tiene que entrar en la tarjeta.
+  it(`los rótulos de use cases son 2 renglones de hasta ${USE_CASE_LINE} caracteres`, () => {
+    for (const { label } of cfg.useCases) {
+      const [top, bottom] = useCaseLines(label, cfg.sectionCopy.useCasesPrefix);
+      expect(top, `"${label}" necesita al menos dos palabras (o un prefijo)`).not.toBe('');
+      for (const l of [top, bottom])
+        expect(l.length, `"${l}" (de "${label}") no entra en un renglón`).toBeLessThanOrEqual(USE_CASE_LINE);
+    }
   });
 
   it('productId y fallbackVariantId van juntos: los dos vacíos o los dos GIDs', () => {

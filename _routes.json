@@ -46,6 +46,12 @@
     "/inflador/bundles/*",
     "/inflador/reviews/*",
     "/inflador/comparativa/*",
+    "/basurero/hero/*",
+    "/basurero/use-cases/*",
+    "/basurero/how-to-use/*",
+    "/basurero/whats-in-box/*",
+    "/basurero/bundles/*",
+    "/basurero/comparativa/*",
     "/soplador/benefits/*",
     "/rompevidrios/*",
     "/cyber/*"
