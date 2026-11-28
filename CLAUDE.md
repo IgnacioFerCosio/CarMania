@@ -266,7 +266,9 @@ que el admin publica sólo desde el listado). Necesita red y `.env.local`; sin
 eso se saltea avisando, para que `npm test` siga sirviendo offline.
 
 Si agregás una landing: sumá su ruta a `ROUTES` en `scripts/prerender-gate.sh`
-y su config a `LANDINGS` en los dos tests. Una guía de instalación va sólo a
+y su config a `LANDINGS` en los dos tests. Para armar una landing de producto
+completa (investigación, copy, imágenes, integración y revisión) está la skill
+del proyecto `landing-carmania` (`.claude/skills/landing-carmania/`). Una guía de instalación va sólo a
 `ROUTES` (`parasol/instalacion`; el baseline se aplana a
 `parasol-instalacion.html`): no tiene bundles que testear.
 
