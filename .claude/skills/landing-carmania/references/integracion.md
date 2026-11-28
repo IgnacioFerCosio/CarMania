@@ -63,8 +63,7 @@ nunca matar el de Ignacio). Navegá a `/<slug>`.
   (sin scroll horizontal), imágenes rotas (`complete && naturalWidth === 0`)
   y requests con error (`performance.getEntriesByType('resource')` con
   `responseStatus >= 400`). Después capturas sección por sección.
-- Qué mirar en mobile, por experiencia: el badge del hero (y también a
-  ~800 y 1024 px, donde se corta antes que en mobile), los rótulos de use cases (dos renglones iguales), barras
+- Qué mirar en mobile, por experiencia: el badge del hero (dos renglones), los rótulos de use cases (dos renglones iguales), barras
   "/" sueltas en reseñas sin ciudad, la animación (que no desborde), la tabla
   (figuras arriba de la tarjeta) y los packs.
 - Si reemplazaste imágenes y el dev sigue mostrando las viejas: es la cache

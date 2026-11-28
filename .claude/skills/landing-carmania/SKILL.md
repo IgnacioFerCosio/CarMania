@@ -24,6 +24,8 @@ seguridad (CSP), Cloudflare y tests que esta skill da por sabidas.
   al tamaño de cada slot, video si hay material, y la animación propia.
 - Los docs del producto en `docs/superpowers/specs/<slug>-{referentes,assets,prompts}.md`.
 - `npm test` en verde, gate revisado y aceptado, revisión en mobile hecha.
+- La revisión final de rendimiento (carga, optimización y visualización en
+  mobile y desktop) con sus números.
 - Commits locales. **Push sólo si Ignacio lo pide** (cada push a `main`
   redeploya producción; ver la memoria `no-pushear-sin-orden`).
 - Un resumen final con lo que se agregó, sacó o reemplazó de la plantilla y
@@ -145,12 +147,24 @@ seguís con el código.
 3. Optimización: imágenes en webp q80 (`scripts/optimizar_imagenes.py`),
    video ≤ ~600 KB, nada pesado arriba del pliegue salvo el poster.
 
-### 8. Commit y resumen
+### 8. Commit
 
 Commits por etapa (esqueleto, copy, imágenes, animación…), con
 `git add` de rutas explícitas (nunca `-A`) y restaurando `tsconfig.json` si
-el dev server lo reescribió. Cerrá con el resumen de "Qué entregás",
-incluyendo **cada sección agregada, sacada o reemplazada y por qué**.
+el dev server lo reescribió.
+
+### 9. Revisión final de rendimiento y resumen
+
+Con todo terminado, medí la landing como la va a ver el cliente: build de
+producción local (y PageSpeed Insights sobre la preview de Cloudflare si la
+rama está pusheada), en **mobile y desktop**: LCP y cuál es el elemento LCP,
+CLS, peso de la carga inicial y total, requests, imágenes sobredimensionadas,
+errores, y una pasada visual. Corregí lo que esté fuera de rango y volvé a
+medir. Receta, script y rangos objetivo en `references/rendimiento.md`.
+
+Cerrá con el resumen de "Qué entregás": la tabla de rendimiento (mobile y
+desktop, lo que corregiste y lo que queda fuera de rango), y **cada sección
+agregada, sacada o reemplazada y por qué**.
 
 ## Plantilla
 
@@ -197,5 +211,7 @@ ponerlo?"). Todo cambio a la plantilla se avisa en el resumen.
   slots y medidas, exportación, video con ffmpeg y con Veo.
 - `references/investigacion.md` — cómo investigar producto, competencia,
   proveedores y anuncios, y qué hacer cuando un sitio bloquea.
+- `references/rendimiento.md` — la revisión final: build de producción con
+  la landing visible, PageSpeed, script de métricas y rangos objetivo.
 - `scripts/placeholders.py` — genera los "FOTO PENDIENTE" de todos los slots.
 - `scripts/optimizar_imagenes.py` — recomprime los webp de `public/<slug>/`.
