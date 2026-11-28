@@ -185,7 +185,7 @@ function HeroMedia({
   return (
     <div
       id="hero-media"
-      className="relative aspect-square w-full overflow-hidden rounded-2xl bg-ink-950 ring-1 ring-inset ring-white/5 md:aspect-auto md:h-full"
+      className="relative aspect-square w-full overflow-hidden rounded-2xl bg-ink-950 ring-1 ring-inset ring-white/5 [container-type:inline-size] md:aspect-auto md:h-full"
     >
       {override ? (
         override
@@ -224,8 +224,13 @@ function HeroMedia({
         className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/70 to-transparent"
       />
 
+      {/* El sello va en proporción al ancho del media (cqw), no por
+          breakpoint: entre ~768 y ~1000 px el media es angosto y con
+          `md:text-5xl` se cortaba en tres renglones ("SIN CABLES",
+          "ANTITALADRO"). Con 7,5cqw (tope 48 px) entra un renglón de hasta
+          11 caracteres en el 60 % del ancho, en cualquier pantalla. */}
       <div className="absolute bottom-4 right-4 max-w-[60%] text-right sm:bottom-5 sm:right-5">
-        <span className="font-display text-2xl font-black italic uppercase leading-none text-white drop-shadow-lg sm:text-3xl md:text-5xl">
+        <span className="font-display text-[min(7.5cqw,48px)] font-black italic uppercase leading-none text-white drop-shadow-lg">
           {media.badgeLine1}
           <br />
           {media.badgeLine2}
