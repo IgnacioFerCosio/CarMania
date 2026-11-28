@@ -38,9 +38,14 @@ qué ahora (el banner del evento, si hay uno activo, lo pone el layout).
     primer frame, `width/height: 540`. La página precarga el **poster** (es el
     LCP): `ReactDOM.preload(X.heroMedia.poster, …)`.
   - Imagen: `kind: 'image'`, 1080×1080, y la página precarga `src`.
-  - `badgeLine1/2`: el sello sobre el media. **Máximo ~9 caracteres por
-    renglón**: "PORTAVASOS" (10) se cortaba en mobile; "SIN CABLES",
-    "DE METAL", "150 PSI" entran.
+  - `badgeLine1/2`: el sello sobre el media, dos renglones cortos. Medido en
+    `/inflador` (2026-11-28): a 375 px entra hasta ~11 caracteres por
+    renglón; a 1024 px, "DE METAL" (8) entra y "SIN CABLES" (10) ya pasa a
+    tres renglones; a 1440 px entra ~12. **Entre ~768 y ~1000 px** el
+    componente pone la letra a 48 px con ~200 px de lugar y sólo entran ~6
+    caracteres: ahí se cortan casi todos (problema del componente `Hero`,
+    no del copy). Usá palabras cortas (≤ 8 caracteres por renglón) y
+    revisá el badge en esos tres anchos.
 - Prueba social y carrusel de reseñas salen solos de `brand` y `reviews` (sólo
   5★, cortadas con "…"). Sin reseñas, el carrusel no aparece.
 

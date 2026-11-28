@@ -2,11 +2,31 @@
 
 ## Generación con Gemini
 
-Las imágenes se generan con la skill **`generar-imagenes-gemini`** (usa el
-chat de Gemini en el Chrome de Ignacio, su plan pago). Cargala y seguí su
-procedimiento; lo de abajo es lo propio de las landings CARMANIA. Ejemplos de
-prompts completos: `docs/superpowers/specs/basurero-prompts.md` e
-`inflador-prompts.md`.
+Las imágenes se generan con la skill
+**`generar-imagenes-gemini:generar-imagenes-gemini`** (ese es el nombre exacto
+para el Skill tool; el nombre corto da "Unknown skill"). Usa el chat de Gemini
+en el Chrome de Ignacio, con su plan pago, sin API. Cargala y usá su
+procedimiento para **cargar los prompts, revisar con zoom, corregir y bajar**
+(sus secciones 3 a 5), con estos cambios propios de las landings CARMANIA:
+
+- **El plan de imágenes es el de este archivo** (tabla "Slots y medidas"), no
+  la tabla genérica de su sección 2: nuestras secciones y formatos son otros.
+- **Referencia = la imagen maestra** (paso 1 de abajo), adjuntada en cada
+  chat; las fotos reales sirven para generar la maestra.
+- **Logos**: su regla "no logos" vale para todo menos la caja de CARMANIA en
+  "qué incluye" y los packs, que lo lleva a propósito (ver abajo).
+- **Descargas**: pide una sola confirmación para todo el lote; pedila con la
+  lista de slots. Bajan a Descargas: movelas a `<carpeta del producto>/generadas/`
+  con el ID del slot (`BAS-04-v2.jpeg`) y exportalas desde ahí.
+- **Límite diario**: el plan corta alrededor de 15 imágenes por día, y una
+  landing lleva 15 o más (más los retoques). Generá primero lo que más se ve
+  (card de /tienda, cuadros, packs, qué incluye) y avisá si quedan pendientes.
+- **Video**: esa skill no lo cubre. Veo se usa en el mismo Gemini por Chrome,
+  con el mismo cuidado (pestaña propia, confirmación de descarga), y se
+  exporta con la receta de "Video" de abajo.
+
+Ejemplos de prompts completos: `docs/superpowers/specs/basurero-prompts.md`
+e `inflador-prompts.md`.
 
 1. **Imagen maestra primero.** Adjuntá las mejores fotos reales del producto
    (de la carpeta de Ignacio o de la competencia, como referencia de forma) y

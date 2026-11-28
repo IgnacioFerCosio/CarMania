@@ -117,13 +117,17 @@ frases), concreto y sin specs inventadas.
 ### 6. Imágenes, video y animación
 
 Con el copy cerrado, escribí `<slug>-prompts.md` y generá las imágenes con
-la skill `generar-imagenes-gemini` (ver `references/imagenes-y-video.md`):
+la skill `generar-imagenes-gemini:generar-imagenes-gemini` (nombre exacto;
+ver `references/imagenes-y-video.md` para qué partes de su procedimiento se
+usan y cuáles cambian):
 imagen maestra primero, un prompt por slot, retoque hasta que queden
 realistas y del tamaño real del producto. El video sale del material real si
 hay; si no, de Gemini (Veo) a partir de las fotos aprobadas. La animación
 propia se programa en CSS (ver "Animación propia" en `secciones.md`).
 
-Generar ~15 imágenes lleva un buen rato (unos 5 min cada una con retoques).
+Generar ~15 imágenes lleva un buen rato (unos 5 min cada una con retoques) y
+puede chocar con el límite diario del plan de Gemini (~15): priorizá lo que
+más se ve y avisá lo que quede.
 Si Ignacio quiere, delegalas a una sesión aparte en el mismo checkout,
 limitada a `public/<slug>/**` y sin commitear lo que no sea suyo, mientras vos
 seguís con el código.

@@ -63,8 +63,8 @@ nunca matar el de Ignacio). Navegá a `/<slug>`.
   (sin scroll horizontal), imágenes rotas (`complete && naturalWidth === 0`)
   y requests con error (`performance.getEntriesByType('resource')` con
   `responseStatus >= 400`). Después capturas sección por sección.
-- Qué mirar en mobile, por experiencia: el badge del hero (se corta con más
-  de ~9 caracteres), los rótulos de use cases (dos renglones iguales), barras
+- Qué mirar en mobile, por experiencia: el badge del hero (y también a
+  ~800 y 1024 px, donde se corta antes que en mobile), los rótulos de use cases (dos renglones iguales), barras
   "/" sueltas en reseñas sin ciudad, la animación (que no desborde), la tabla
   (figuras arriba de la tarjeta) y los packs.
 - Si reemplazaste imágenes y el dev sigue mostrando las viejas: es la cache
@@ -75,6 +75,10 @@ nunca matar el de Ignacio). Navegá a `/<slug>`.
   de reiniciar el server): abrí una pestaña nueva, no es un problema de la
   landing.
 - Los errores de CORS de `cloudflareinsights.com` en dev son ruido.
+- Las landings traen el HTML de las dos variantes del evento de compra
+  (Black Friday, etc.; ver `CYBER` en CLAUDE.md). Mirá la página con
+  `/<slug>?evento=on` y con `?evento=off` (en dev queda guardado en la
+  pestaña; `?evento=clear` lo vuelve a automático).
 - Al terminar, volvé el viewport a `desktop`.
 
 ## Commits
