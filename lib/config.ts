@@ -152,7 +152,8 @@ export const CYBER = {
   startsAt: '2026-11-23T00:00:00-03:00',
   endsAt: '2026-11-29T23:59:59-03:00',
   /** Extensión opcional después de `endsAt` (banner dice "Extensión"). `null` = sin extensión. */
-  extensionEndsAt: null as string | null,
+  // Extensión del lunes 30/11: se apaga sola a las 00:00 del martes 1/12.
+  extensionEndsAt: '2026-11-30T23:59:59-03:00' as string | null,
   /**
    * Logo del evento (banner, packs, cards, carrito). `null` → se usa el
    * dibujado en SVG (`EventBadge` en components/ui/CyberLogo.tsx), con los

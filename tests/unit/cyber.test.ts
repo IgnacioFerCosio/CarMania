@@ -35,11 +35,13 @@ describe('CYBER — fechas y fases', () => {
     }
   });
 
-  it('Black Friday: del lunes 23/11 00:00 al domingo 29/11 23:59:59, sin extensión', () => {
+  it('Black Friday: del lunes 23/11 00:00 al domingo 29/11 23:59:59, con extensión el lunes 30', () => {
     expect(cyberPhaseAt(ART('2026-11-22T23:59:59'))).toBe('pre');
     expect(cyberPhaseAt(ART('2026-11-23T00:00:00'))).toBe('live');
     expect(cyberPhaseAt(ART('2026-11-29T23:59:59'))).toBe('live');
-    expect(cyberPhaseAt(ART('2026-11-30T00:00:00'))).toBe('ended');
+    expect(cyberPhaseAt(ART('2026-11-30T00:00:00'))).toBe('extension');
+    expect(cyberPhaseAt(ART('2026-11-30T23:59:59'))).toBe('extension');
+    expect(cyberPhaseAt(ART('2026-12-01T00:00:00'))).toBe('ended');
   });
 
   it('el evento se ve sólo dentro de esas fechas (ni antes ni después)', () => {
@@ -47,7 +49,8 @@ describe('CYBER — fechas y fases', () => {
     expect(eventOnAt(ART('2026-11-23T00:00:00'))).toBe(CYBER.enabled);
     expect(eventOnAt(ART('2026-11-27T12:00:00'))).toBe(CYBER.enabled);
     expect(eventOnAt(ART('2026-11-29T23:59:59'))).toBe(CYBER.enabled);
-    expect(eventOnAt(ART('2026-11-30T00:00:00'))).toBe(false);
+    expect(eventOnAt(ART('2026-11-30T12:00:00'))).toBe(CYBER.enabled);
+    expect(eventOnAt(ART('2026-12-01T00:00:00'))).toBe(false);
     expect(isEventPhase('pre')).toBe(false);
     expect(isEventPhase('ended')).toBe(false);
   });
