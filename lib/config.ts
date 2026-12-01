@@ -63,8 +63,9 @@ export const URGENCY = {
 } as const;
 
 export const SHIPPING = {
-  freeNationwide: true,
-  message: 'Envío gratis a todo el país',
+  /** Desde este total (con descuentos) Shopify no cobra el envío. Espejo de la tarifa de Shopify. */
+  freeFrom: 50000,
+  message: 'Envío gratis desde $50.000',
 } as const;
 
 export const PAYMENTS = {
@@ -171,7 +172,7 @@ export const CYBER = {
    * Beneficios que viajan DENTRO del banner (en el evento se saca la barra
    * negra de abajo, `PromoBar`, y su contenido pasa acá).
    */
-  benefits: ['3 cuotas sin interés', 'Envío gratis', 'Más descuentos y promos'],
+  benefits: ['3 cuotas sin interés', 'Envío gratis desde $50.000', 'Más descuentos y promos'],
   /**
    * En `npm run dev` y en las previews el evento se ve SIEMPRE, aunque no esté
    * en fecha, para ir revisándolo (`?evento=off` lo apaga en esa pestaña).
@@ -198,10 +199,10 @@ export const STOCK_URGENCY = {
  */
 export const PROMO_BARS = {
   /** Beneficios que viajan dentro del banner de oferta especial (`CountdownBanner`). */
-  benefits: ['Envío gratis a todo el país', '3 cuotas sin interés', 'Garantía de 30 días'],
+  benefits: ['Envío gratis desde $50.000', '3 cuotas sin interés', 'Garantía de 30 días'],
   top: {
     enabled: true,
-    text: 'Envío gratis a todo el país · 3 cuotas sin interés',
+    text: 'Envío gratis desde $50.000 · 3 cuotas sin interés',
   },
   sub: {
     enabled: true,
@@ -506,7 +507,7 @@ export const STORE_PRODUCTS: readonly StoreProduct[] = [
 export const STORE_PRICE_PERKS = [
   { icon: 'fire', label: '3x2 en packs' },
   { icon: 'mp', label: '3 cuotas sin interés' },
-  { icon: 'truck', label: 'Envío gratis a todo el país' },
+  { icon: 'truck', label: 'Envío gratis desde $50.000' },
   { icon: 'shield', label: 'Garantía de 30 días' },
 ] as const;
 
@@ -515,7 +516,7 @@ export const STORE_HEADLINES = {
   eyebrow: 'Tienda oficial',
   title: 'Accesorios que resuelven',
   titleAccent: 'problemas reales',
-  sub: 'Productos elegidos de a uno, probados en la calle argentina. Envío gratis a todo el país y 30 días para devolverlo si no te convence.',
+  sub: 'Productos elegidos de a uno, probados en la calle argentina. Envío gratis desde $50.000 y 30 días para devolverlo si no te convence.',
   // Heading de la grilla — existe para que la página no salte de h1 (StoreHero)
   // a h3 (título de cada ProductCard) sin un h2 en el medio.
   // ProductGrid le concatena `STORE_SECTIONS.gridTitleAccent` en rojo, así que
@@ -528,7 +529,7 @@ export const STORE_HEADLINES = {
  * 3 de CARMOUNT. `/` y `/parasol` siguen con el mensaje único de PROMO_BARS.
  */
 export const STORE_PROMO_MESSAGES: readonly string[] = [
-  'Envío gratis a todo el país',
+  'Envío gratis desde $50.000',
   'Garantía de 30 días',
   '3 cuotas sin interés',
 ];
@@ -538,7 +539,7 @@ export const STORE_PROMO_MESSAGES: readonly string[] = [
  * líneas: `top` grande en blanco, `bottom` chico en accent.
  */
 export const STORE_TRUST_STRIP = [
-  { icon: 'truck', top: 'Envío', bottom: 'Gratis' },
+  { icon: 'truck', top: 'Envío gratis', bottom: 'Desde $50.000' },
   { icon: 'rotate-left', top: '30 días', bottom: 'Devolución' },
   { icon: 'lock', top: 'Pago', bottom: 'Seguro' },
   { icon: 'whatsapp', top: 'Soporte', bottom: 'Real' },

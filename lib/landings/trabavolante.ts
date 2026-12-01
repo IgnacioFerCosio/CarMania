@@ -393,7 +393,7 @@ export const TRABAVOLANTE = {
     {
       q: '¿Cuánto tarda en llegar?',
       // TODO: completar con los plazos reales de Andreani por zona antes de publicar
-      a: 'El envío es gratis a todo el país y sale con código de seguimiento para verlo en tiempo real desde que despachamos. Los plazos de entrega varían según la zona.',
+      a: 'El envío es gratis en compras desde $50.000 (por ejemplo, un pack de 2 o más, o dos productos distintos juntos) y sale con código de seguimiento para verlo en tiempo real desde que despachamos. Los plazos de entrega varían según la zona.',
     },
     {
       q: '¿Puedo devolverlo si no me convence?',
@@ -435,10 +435,10 @@ export const TRABAVOLANTE = {
   metadata: {
     title: 'Trabavolante Titan PRO™ — CARMANIA',
     description:
-      'El trabavolante que se engancha al cinturón de seguridad. Cable de acero de 5 mm, cerradura anti-taladro y se pone en 3 segundos. Envío gratis y 30 días de devolución.',
+      'El trabavolante que se engancha al cinturón de seguridad. Cable de acero de 5 mm, cerradura anti-taladro y se pone en 3 segundos. Envío gratis desde $50.000 y 30 días de devolución.',
     ogTitle: 'Trabavolante Titan PRO™ — CARMANIA',
     ogDescription:
-      'Envolvé el volante, enganchalo al cinturón y olvidate. Acero de 5 mm y cerradura anti-taladro. Envío gratis y devolución 30 días.',
+      'Envolvé el volante, enganchalo al cinturón y olvidate. Acero de 5 mm y cerradura anti-taladro. Envío gratis desde $50.000 y devolución 30 días.',
     canonical: '/trabavolante',
   },
 } satisfies LandingConfig;

@@ -300,14 +300,24 @@ export function CartDrawer({
                 </dd>
               </div>
 
-              {SHIPPING.freeNationwide && (
-                <div className="flex items-baseline justify-between text-ink-300">
-                  <dt>Envío</dt>
+              {/* Envío gratis desde SHIPPING.freeFrom (sobre el total con descuentos,
+                  como lo calcula Shopify). Debajo, cuánto falta para llegar. */}
+              <div className="flex items-baseline justify-between text-ink-300">
+                <dt>Envío</dt>
+                {cart.total >= SHIPPING.freeFrom ? (
                   <dd className="font-semibold uppercase tracking-wider text-emerald-400">
                     Gratis
                   </dd>
-                </div>
-              )}
+                ) : (
+                  <dd className="text-right text-xs">
+                    Te faltan{' '}
+                    <span className="font-bold tabular-nums text-white">
+                      {formatARS(SHIPPING.freeFrom - cart.total)}
+                    </span>{' '}
+                    para envío gratis
+                  </dd>
+                )}
+              </div>
 
               {otherSavings > 0 && (
                 <div
