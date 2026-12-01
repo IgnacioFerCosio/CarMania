@@ -205,8 +205,10 @@ export const BASURERO = {
     width: 540,
     height: 540,
     // Dos renglones de hasta ~11 caracteres (ver Hero: el sello va en cqw).
-    badgeLine1: 'CHAU',
-    badgeLine2: 'BOLSITAS',
+    // TODO VERIFICAR — "100%" promete que todo es metal; las fichas de
+    // Alibaba dicen aleación de aluminio para el cuerpo y no aclaran la tapa.
+    badgeLine1: '100%',
+    badgeLine2: 'METAL',
   },
   heroSubHighlights: ['entra en el portavasos', 'sin bolsitas colgando'],
   sectionCopy: {
