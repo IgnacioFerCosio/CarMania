@@ -144,6 +144,9 @@ export function CartDrawer({
   const comboTotal =
     cart?.lines.reduce((acc, l) => acc + l.comboDiscount, 0) ?? 0;
   const otherSavings = Math.max(0, savings - comboTotal);
+  const cartTotal = cart?.total ?? 0;
+  const freeShipping = cartTotal >= SHIPPING.freeFrom;
+  const shippingPct = Math.min(100, (cartTotal / SHIPPING.freeFrom) * 100);
 
   return (
     <>
@@ -292,6 +295,50 @@ export function CartDrawer({
         {/* Footer con totales */}
         {!isEmpty && (
           <div className="border-t border-ink-800 bg-ink-950 px-4 py-4 sm:px-5">
+            {/* Barra de envío gratis: el camioncito avanza hasta SHIPPING.freeFrom
+                (sobre el total con descuentos, como lo calcula Shopify). */}
+            <div className="mb-4">
+              <p className="text-center text-xs text-ink-300">
+                {freeShipping ? (
+                  <span className="font-bold uppercase tracking-wider text-emerald-400">
+                    ¡Tenés envío gratis!
+                  </span>
+                ) : (
+                  <>
+                    Te faltan{' '}
+                    <span className="font-bold tabular-nums text-white">
+                      {formatARS(SHIPPING.freeFrom - cartTotal)}
+                    </span>{' '}
+                    para el envío gratis
+                  </>
+                )}
+              </p>
+              <div
+                className="relative mx-3 mt-4 h-2 rounded-full bg-ink-800"
+                role="progressbar"
+                aria-label="Avance hacia el envío gratis"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={Math.round(shippingPct)}
+              >
+                <div
+                  className={`h-full rounded-full transition-[width] duration-500 ease-out motion-reduce:transition-none ${
+                    freeShipping ? 'bg-emerald-400' : 'bg-accent'
+                  }`}
+                  style={{ width: `${shippingPct}%` }}
+                />
+                <span
+                  aria-hidden="true"
+                  className={`absolute top-1/2 flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 bg-ink-950 transition-[left] duration-500 ease-out motion-reduce:transition-none ${
+                    freeShipping ? 'border-emerald-400 text-emerald-400' : 'border-accent text-accent'
+                  }`}
+                  style={{ left: `${shippingPct}%` }}
+                >
+                  <Icon name="truck" className="h-4 w-4" />
+                </span>
+              </div>
+            </div>
+
             <dl className="space-y-1.5 text-sm">
               <div className="flex items-baseline justify-between text-ink-300">
                 <dt>{savings > 0 ? 'Precio normal' : 'Subtotal'}</dt>
@@ -300,24 +347,15 @@ export function CartDrawer({
                 </dd>
               </div>
 
-              {/* Envío gratis desde SHIPPING.freeFrom (sobre el total con descuentos,
-                  como lo calcula Shopify). Debajo, cuánto falta para llegar. */}
-              <div className="flex items-baseline justify-between text-ink-300">
-                <dt>Envío</dt>
-                {cart.total >= SHIPPING.freeFrom ? (
+              {/* Sin llegar al mínimo, el envío lo cuenta la barra de arriba. */}
+              {freeShipping && (
+                <div className="flex items-baseline justify-between text-ink-300">
+                  <dt>Envío</dt>
                   <dd className="font-semibold uppercase tracking-wider text-emerald-400">
                     Gratis
                   </dd>
-                ) : (
-                  <dd className="text-right text-xs">
-                    Te faltan{' '}
-                    <span className="font-bold tabular-nums text-white">
-                      {formatARS(SHIPPING.freeFrom - cart.total)}
-                    </span>{' '}
-                    para envío gratis
-                  </dd>
-                )}
-              </div>
+                </div>
+              )}
 
               {otherSavings > 0 && (
                 <div
