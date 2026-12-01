@@ -142,7 +142,7 @@ export const TRACKING = {
  * ─────────────────────────────────────────────────────────────────────────
  */
 export const CYBER = {
-  enabled: true,
+  enabled: false,
   name: 'BLACK FRIDAY',
   extensionName: 'EXTENSIÓN BLACK FRIDAY',
   /** En píldoras, chips y el combo del carrito: "Black Friday −30%". */
@@ -178,7 +178,7 @@ export const CYBER = {
    * en fecha, para ir revisándolo (`?evento=off` lo apaga en esa pestaña).
    * Producción no lo lee: ahí manda sólo la fecha. Pasado el evento, `false`.
    */
-  previewOn: true,
+  previewOn: false,
   /** Card propia para el pack x6 del soporte debajo de los 3 packs. */
   pack6Card: true,
 } as const;
