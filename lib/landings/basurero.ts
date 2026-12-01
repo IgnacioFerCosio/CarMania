@@ -204,9 +204,9 @@ export const BASURERO = {
     poster: '/basurero/hero/basurero-hero-poster.webp',
     width: 540,
     height: 540,
-    // Cortos: "PORTAVASOS" no entra en el ancho del badge.
-    badgeLine1: 'CUERPO',
-    badgeLine2: 'DE METAL',
+    // Dos renglones de hasta ~11 caracteres (ver Hero: el sello va en cqw).
+    badgeLine1: 'CHAU',
+    badgeLine2: 'BOLSITAS',
   },
   heroSubHighlights: ['entra en el portavasos', 'sin bolsitas colgando'],
   sectionCopy: {

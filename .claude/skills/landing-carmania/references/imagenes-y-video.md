@@ -41,10 +41,22 @@ e `inflador-prompts.md`.
    Interiores de auto oscuros y modernos, **sin logos de marcas de auto** en
    volante o palanca (la IA copia el BMW de las referencias), luz cálida o de
    estudio, acentos rojos `#D70707` donde suma.
-4. **Retoque** hasta que quede realista: tamaño real del producto contra
+4. **Volante a la izquierda.** En Argentina se maneja con volante a la
+   izquierda: en toda toma donde se vea, va a la izquierda, con el conductor
+   a la izquierda y la palanca o la perilla a su derecha. Pedilo explícito
+   ("left-hand drive car, steering wheel on the LEFT side") porque Gemini lo
+   pone a la derecha seguido, y revisá que la perspectiva sea una sola
+   (consola, tablero y volante vistos desde el mismo punto). Si salió a la
+   derecha, espejar la imagen la arregla **sólo si no tiene texto** (letras de
+   una perilla, números del tablero quedan al revés); si tiene, regenerala.
+5. **Producto dentro de la escena, no pegado.** Apoyado de verdad (en el
+   portavasos, en el bolsillo de la puerta), a escala real, con sombra de
+   contacto y la luz de la escena. Si parece un recorte de otro tamaño,
+   regenerala.
+6. **Retoque** hasta que quede realista: tamaño real del producto contra
    manos y objetos, sin manos raras, sin texto falso, la tapa/partes donde
    van. Mirá cada resultado antes de exportarlo.
-5. Originales y versiones fuera del repo, en
+7. Originales y versiones fuera del repo, en
    `<carpeta del producto>/generadas/` (`BAS-04-v1.jpeg`, `-v2`…).
 
 ### Imágenes con la caja
