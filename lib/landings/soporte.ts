@@ -315,7 +315,7 @@ export const TRUST_PILLARS = [
   {
     icon: 'truck',
     title: 'Envío con seguimiento',
-    desc: 'Gratis a todo el país. Te llega un código para seguirlo en tiempo real desde que sale.',
+    desc: 'Gratis desde $50.000. Te llega un código para seguirlo en tiempo real desde que sale.',
   },
   {
     icon: 'rotate-left',
@@ -507,10 +507,10 @@ export const WHATSAPP_PREFILLED =
 export const METADATA = {
   title: 'Soporte Magnético PRO™ — CARMANIA',
   description:
-    'El soporte para celular que no se cae. Imán N52 grado militar + base al vacío. Envío gratis y 30 días de devolución.',
+    'El soporte para celular que no se cae. Imán N52 grado militar + base al vacío. Envío gratis desde $50.000 y 30 días de devolución.',
   ogTitle: 'Soporte Magnético PRO™ — CARMANIA',
   ogDescription:
-    'El soporte para celular que no se cae. Imán N52 + base al vacío. Envío gratis y devolución 30 días.',
+    'El soporte para celular que no se cae. Imán N52 + base al vacío. Envío gratis desde $50.000 y devolución 30 días.',
   canonical: '/',
 } as const;
 

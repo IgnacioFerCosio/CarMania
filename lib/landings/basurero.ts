@@ -414,7 +414,7 @@ export const BASURERO = {
     {
       q: '¿Cuánto tarda en llegar?',
       // TODO: completar con los plazos reales de Andreani por zona antes de publicar
-      a: 'El envío es gratis a todo el país y sale con código de seguimiento para verlo en tiempo real desde que despachamos. Los plazos de entrega varían según la zona.',
+      a: 'El envío es gratis en compras desde $50.000 (por ejemplo, un pack de 2 o más, o dos productos distintos juntos) y sale con código de seguimiento para verlo en tiempo real desde que despachamos. Los plazos de entrega varían según la zona.',
     },
     {
       q: '¿Puedo devolverlo si no me convence?',
@@ -454,10 +454,10 @@ export const BASURERO = {
   metadata: {
     title: 'Basurero Elegance PRO™ — CARMANIA',
     description:
-      'Basurero de metal para el auto que entra en el portavasos: apretás la tapa, tirás y listo. Con bolsitas de repuesto. Envío gratis y 30 días de devolución.',
+      'Basurero de metal para el auto que entra en el portavasos: apretás la tapa, tirás y listo. Con bolsitas de repuesto. Envío gratis desde $50.000 y 30 días de devolución.',
     ogTitle: 'Basurero Elegance PRO™ — CARMANIA',
     ogDescription:
-      'Chau basura en el piso del auto. Entra en el portavasos, se abre con un toque y es de metal. Envío gratis y devolución 30 días.',
+      'Chau basura en el piso del auto. Entra en el portavasos, se abre con un toque y es de metal. Envío gratis desde $50.000 y devolución 30 días.',
     canonical: '/basurero',
   },
 } satisfies LandingConfig;

@@ -459,7 +459,7 @@ export const INFLADOR = {
     {
       q: '¿Cuánto tarda en llegar?',
       // TODO: completar con los plazos reales de Andreani por zona antes de publicar
-      a: 'El envío es gratis a todo el país y sale con código de seguimiento para verlo en tiempo real desde que despachamos. Los plazos de entrega varían según la zona.',
+      a: 'El envío es gratis en compras desde $50.000 (por ejemplo, un pack de 2 o más, o dos productos distintos juntos) y sale con código de seguimiento para verlo en tiempo real desde que despachamos. Los plazos de entrega varían según la zona.',
     },
     {
       q: '¿Puedo devolverlo si no me convence?',
@@ -499,10 +499,10 @@ export const INFLADOR = {
   metadata: {
     title: 'Inflador Pulse PRO™ — CARMANIA',
     description:
-      'La presión justa sin moverte del auto: inflador inalámbrico con corte automático para auto, moto, bici y pelota, que además carga el celular. Envío gratis y 30 días de devolución.',
+      'La presión justa sin moverte del auto: inflador inalámbrico con corte automático para auto, moto, bici y pelota, que además carga el celular. Envío gratis desde $50.000 y 30 días de devolución.',
     ogTitle: 'Inflador Pulse PRO™ — CARMANIA',
     ogDescription:
-      'La presión justa sin moverte del auto. Elegís, apretás y se corta solo. Sin cables, entra en la guantera y carga el celular. Envío gratis y devolución 30 días.',
+      'La presión justa sin moverte del auto. Elegís, apretás y se corta solo. Sin cables, entra en la guantera y carga el celular. Envío gratis desde $50.000 y devolución 30 días.',
     canonical: '/inflador',
   },
 } satisfies LandingConfig;

@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { formatARS, type BundleData } from '@/lib/shopify';
-import { CYBER, PAYMENT_LOGOS, PAYMENTS, RETURNS, STOCK_URGENCY } from '@/lib/config';
+import { CYBER, PAYMENT_LOGOS, PAYMENTS, RETURNS, SHIPPING, STOCK_URGENCY } from '@/lib/config';
 import { CyberLogo } from '@/components/ui/CyberLogo';
 import { SOPORTE } from '@/lib/landings/soporte';
 import type { Bundle, LandingConfig } from '@/lib/landings/types';
@@ -107,6 +107,9 @@ export function Pricing({
           {bundles.map((b) => {
             const shopifyData = bundlesData[b.productId];
             const bundleTotal = shopifyData?.price ?? b.fallbackPrice;
+            // El envío es gratis desde SHIPPING.freeFrom: el pack que no llega lo aclara.
+            const shippingLabel =
+              bundleTotal >= SHIPPING.freeFrom ? 'Envío gratis incluido' : 'Envío gratis desde $50.000';
             const bundleCompare = shopifyData?.compareAtPrice ?? b.fallbackCompare;
             // Si el fetch del build falló, el GID hardcodeado mantiene el
             // carrito usable en vez de dejar el botón muerto.
@@ -234,7 +237,7 @@ export function Pricing({
                     ))}
                     <li className="flex items-center gap-2.5 text-ink-200">
                       <Icon name="truck" className="h-7 w-7 shrink-0 p-1 text-accent" />
-                      <span>Envío gratis incluido</span>
+                      <span>{shippingLabel}</span>
                     </li>
                   </ul>
                 ) : (
@@ -250,7 +253,7 @@ export function Pricing({
 
                     <li className="flex items-start gap-2 text-ink-200">
                       <Icon name="truck" className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-                      <span>Envío gratis incluido</span>
+                      <span>{shippingLabel}</span>
                     </li>
 
                   </ul>

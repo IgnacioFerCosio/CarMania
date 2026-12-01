@@ -163,7 +163,7 @@ const PARASOL_BUNDLES: readonly Bundle[] = [
     unitsLabel: '1 unidad',
     badge: null,
     bonus: '+ funda incluida',
-    freeShipping: true,
+    freeShipping: false,
     recommended: false,
     fallbackPrice: 44990,
     fallbackCompare: 70000,
@@ -410,7 +410,7 @@ export const PARASOL = {
     {
       q: '¿Cuánto tarda en llegar?',
       // TODO: completar con los plazos reales de Andreani por zona antes de publicar
-      a: 'El envío es gratis a todo el país y sale con código de seguimiento para verlo en tiempo real desde que despachamos. Los plazos de entrega varían según la zona.',
+      a: 'El envío es gratis en compras desde $50.000 (por ejemplo, un pack de 2 o más, o dos productos distintos juntos) y sale con código de seguimiento para verlo en tiempo real desde que despachamos. Los plazos de entrega varían según la zona.',
     },
     {
       q: '¿Puedo devolverlo si no me convence?',
@@ -452,10 +452,10 @@ export const PARASOL = {
   metadata: {
     title: 'Parasol PRO™ — CARMANIA',
     description:
-      'El parasol que se abre como un paraguas y cubre todo el parabrisas en 3 segundos. Bloquea los rayos UV y mantiene el auto fresco. Envío gratis y 30 días de devolución.',
+      'El parasol que se abre como un paraguas y cubre todo el parabrisas en 3 segundos. Bloquea los rayos UV y mantiene el auto fresco. Envío gratis desde $50.000 y 30 días de devolución.',
     ogTitle: 'Parasol PRO™ — CARMANIA',
     ogDescription:
-      'Se abre en 3 segundos y cubre todo el parabrisas. Bloquea los rayos UV y protege el tablero. Envío gratis y devolución 30 días.',
+      'Se abre en 3 segundos y cubre todo el parabrisas. Bloquea los rayos UV y protege el tablero. Envío gratis desde $50.000 y devolución 30 días.',
     canonical: '/parasol',
   },
 } satisfies LandingConfig;

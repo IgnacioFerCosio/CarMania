@@ -47,14 +47,14 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: 'Soporte Magnético PRO™ — CARMANIA',
   description:
-    'El soporte para celular que no se cae. Imán N52 grado militar + base al vacío. Envío gratis y 30 días de devolución.',
+    'El soporte para celular que no se cae. Imán N52 grado militar + base al vacío. Envío gratis desde $50.000 y 30 días de devolución.',
   // Next NO hace deep-merge de `openGraph` entre layout y page: el objeto
   // de la página REEMPLAZA al del layout. Por eso type/locale/siteName se
   // repiten acá aunque también estén en app/layout.tsx. No los borres.
   openGraph: {
     title: 'Soporte Magnético PRO™ — CARMANIA',
     description:
-      'El soporte para celular que no se cae. Imán N52 + base al vacío. Envío gratis y devolución 30 días.',
+      'El soporte para celular que no se cae. Imán N52 + base al vacío. Envío gratis desde $50.000 y devolución 30 días.',
     type: 'website',
     locale: 'es_AR',
     siteName: 'CARMANIA',
