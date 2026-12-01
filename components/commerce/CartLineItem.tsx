@@ -21,7 +21,7 @@ type Props = {
 };
 
 export function CartLineItem({ line, highlighted, busy, onRemove, children }: Props) {
-  // Sin el combo: ese descuento se muestra aparte, en el pie del drawer.
+  // Sin el combo: ese descuento va en la etiqueta de la caja del combo (CartDrawer).
   const price = line.lineTotal + line.comboDiscount;
 
   return (

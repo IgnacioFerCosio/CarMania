@@ -84,5 +84,14 @@ export const CROSS_SELLS: readonly CrossSell[] = [
   },
 ];
 
-/** Cómo se llama el combo en el pie del carrito. */
+/**
+ * Variantes que entran en el combo (todos los niveles de las dos escaleras).
+ * El carrito agrupa esas líneas en una caja cuando el combo está aplicado.
+ * `fallbackVariantId` es la variante real: `check:shopify` lo verifica.
+ */
+export const COMBO_VARIANT_IDS: ReadonlySet<string> = new Set(
+  CROSS_SELLS.flatMap((c) => [...c.triggers, ...c.offers].map((t) => t.fallbackVariantId)),
+);
+
+/** Cómo se llama el combo en el carrito (etiqueta de la caja del combo). */
 export const CROSS_SELL_LABEL = 'Combo Soporte + Parasol';

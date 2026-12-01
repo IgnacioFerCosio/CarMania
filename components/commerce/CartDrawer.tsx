@@ -11,7 +11,8 @@ import { useEffect, useRef } from 'react';
 import { formatARS } from '@/lib/shopify';
 import { nextTierOf, tierOf } from '@/lib/tiers';
 import { CYBER, PAYMENT_LOGOS, PAYMENTS, SHIPPING } from '@/lib/config';
-import { CROSS_SELL_LABEL } from '@/lib/landings';
+import { COMBO_VARIANT_IDS, CROSS_SELL_LABEL } from '@/lib/landings';
+import type { CartLine } from '@/lib/cart';
 import { Icon } from '@/components/ui/Icon';
 import { CyberLogo } from '@/components/ui/CyberLogo';
 import { useCyberPhase } from '@/components/layout/useCyberPhase';
@@ -31,11 +32,11 @@ const CART_LOGO_LOOK: Record<
   string,
   { bg?: string; src?: string; w?: number; h?: number; img?: string; wide?: boolean }
 > = {
-  Mastercard: { src: '/payments/Mastercard-color.svg', w: 152, h: 94, img: 'h-6' },
-  'Mercado Pago': { src: '/payments/Mercado_Pago.svg', w: 1049, h: 425, img: 'h-8', wide: true },
-  Visa: { img: 'h-4' },
-  'American Express': { img: 'h-6' },
-  'Naranja X': { img: 'h-4' },
+  Mastercard: { src: '/payments/Mastercard-color.svg', w: 152, h: 94, img: 'h-5' },
+  'Mercado Pago': { src: '/payments/Mercado_Pago.svg', w: 1049, h: 425, img: 'h-6', wide: true },
+  Visa: { img: 'h-3' },
+  'American Express': { img: 'h-5' },
+  'Naranja X': { img: 'h-3' },
 };
 
 export function CartDrawer({
@@ -144,6 +145,35 @@ export function CartDrawer({
   const comboTotal =
     cart?.lines.reduce((acc, l) => acc + l.comboDiscount, 0) ?? 0;
   const otherSavings = Math.max(0, savings - comboTotal);
+  const lines = cart?.lines ?? [];
+  const comboLines =
+    comboTotal > 0 ? lines.filter((l) => COMBO_VARIANT_IDS.has(l.merchandiseId)) : [];
+  const otherLines = lines.filter((l) => !comboLines.includes(l));
+
+  function renderLine(line: CartLine) {
+    const current = tierOf(tiers, line.merchandiseId);
+    const next = current ? nextTierOf(tiers, line.merchandiseId) : null;
+    return (
+      <CartLineItem
+        key={line.id}
+        line={line}
+        highlighted={highlightedLineId === line.id}
+        busy={busy}
+        onRemove={() => removeLine(line.id)}
+      >
+        {current && next && (
+          <UpsellBanner
+            current={current}
+            next={next}
+            quantity={line.quantity}
+            busy={busy}
+            onUpgrade={() => upgradeLine(line.id, next.variantId)}
+          />
+        )}
+      </CartLineItem>
+    );
+  }
+
   const cartTotal = cart?.total ?? 0;
   const freeShipping = cartTotal >= SHIPPING.freeFrom;
   const shippingPct = Math.min(100, (cartTotal / SHIPPING.freeFrom) * 100);
@@ -224,61 +254,30 @@ export function CartDrawer({
             </div>
           ) : (
             <>
-              {comboTotal > 0 && (
-                <p
-                  className={`mb-3 flex items-center gap-2.5 rounded-xl border px-3 py-2.5 ${
-                    cyber
-                      ? 'border-cyber-500/60 bg-cyber-600/15'
-                      : 'border-emerald-500/40 bg-emerald-500/10'
+              {/* Con el combo aplicado, sus dos productos van juntos en una caja
+                  con la etiqueta del descuento arriba a la derecha. El descuento
+                  es del par, no de una línea (Shopify elige a cuál se lo pone),
+                  por eso va en la caja y las líneas muestran su precio sin él. */}
+              {comboLines.length > 0 && (
+                <div
+                  className={`relative mb-3 mt-2 rounded-2xl border p-2 pt-4 ${
+                    cyber ? 'border-cyber-500/60' : 'border-emerald-500/50'
                   }`}
                 >
-                  <Icon
-                    name="check"
-                    className={`h-5 w-5 shrink-0 ${cyber ? 'text-cyber-300' : 'text-emerald-400'}`}
-                  />
-                  <span className="leading-tight">
-                    <span
-                      className={`block font-display text-[13px] font-black uppercase italic tracking-wider ${
-                        cyber ? 'text-cyber-300' : 'text-emerald-400'
-                      }`}
-                    >
-                      {comboLabel}
-                    </span>
-                    <span className="block text-[12px] text-ink-300">
-                      Aplicado: −{formatARS(comboTotal)} en el total
-                    </span>
+                  <span
+                    className={`absolute -top-2.5 right-3 rounded-full px-2 py-0.5 font-display text-[10px] font-black uppercase italic tracking-wider ${
+                      cyber ? 'bg-cyber-500 text-cyber-on' : 'bg-emerald-500 text-ink-950'
+                    }`}
+                  >
+                    {comboLabel} · −{formatARS(comboTotal)}
                   </span>
-                </p>
+                  <ul className="space-y-2">{comboLines.map(renderLine)}</ul>
+                </div>
               )}
 
-              <ul className="space-y-3">
-                {cart.lines.map((line) => {
-                  const current = tierOf(tiers, line.merchandiseId);
-                  const next = current
-                    ? nextTierOf(tiers, line.merchandiseId)
-                    : null;
-
-                  return (
-                    <CartLineItem
-                      key={line.id}
-                      line={line}
-                      highlighted={highlightedLineId === line.id}
-                      busy={busy}
-                      onRemove={() => removeLine(line.id)}
-                    >
-                      {current && next && (
-                        <UpsellBanner
-                          current={current}
-                          next={next}
-                          quantity={line.quantity}
-                          busy={busy}
-                          onUpgrade={() => upgradeLine(line.id, next.variantId)}
-                        />
-                      )}
-                    </CartLineItem>
-                  );
-                })}
-              </ul>
+              {otherLines.length > 0 && (
+                <ul className="space-y-3">{otherLines.map(renderLine)}</ul>
+              )}
 
               {crossSell && (
                 <CrossSellCard
@@ -292,29 +291,16 @@ export function CartDrawer({
           )}
         </div>
 
-        {/* Footer con totales */}
+        {/* Footer con totales: compacto a propósito, en mobile le come lugar
+            a los productos. Precio normal, descuentos y envío no tienen fila
+            propia: van tachado al lado del total, "Ahorrás" y la barra. */}
         {!isEmpty && (
-          <div className="border-t border-ink-800 bg-ink-950 px-4 py-4 sm:px-5">
-            {/* Barra de envío gratis: el camioncito avanza hasta SHIPPING.freeFrom
-                (sobre el total con descuentos, como lo calcula Shopify). */}
-            <div className="mb-4">
-              <p className="text-center text-xs text-ink-300">
-                {freeShipping ? (
-                  <span className="font-bold uppercase tracking-wider text-emerald-400">
-                    ¡Tenés envío gratis!
-                  </span>
-                ) : (
-                  <>
-                    Te faltan{' '}
-                    <span className="font-bold tabular-nums text-white">
-                      {formatARS(SHIPPING.freeFrom - cartTotal)}
-                    </span>{' '}
-                    para el envío gratis
-                  </>
-                )}
-              </p>
+          <div className="border-t border-ink-800 bg-ink-950 px-4 pb-3 pt-3 sm:px-5">
+            {/* Envío gratis: barra finita con el camioncito, hasta
+                SHIPPING.freeFrom (sobre el total con descuentos, como Shopify). */}
+            <div className="flex items-center gap-4">
               <div
-                className="relative mx-3 mt-4 h-2 rounded-full bg-ink-800"
+                className="relative ml-2 h-1 flex-1 rounded-full bg-ink-800"
                 role="progressbar"
                 aria-label="Avance hacia el envío gratis"
                 aria-valuemin={0}
@@ -329,83 +315,76 @@ export function CartDrawer({
                 />
                 <span
                   aria-hidden="true"
-                  className={`absolute top-1/2 flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 bg-ink-950 transition-[left] duration-500 ease-out motion-reduce:transition-none ${
+                  className={`absolute top-1/2 flex h-5 w-5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border bg-ink-950 transition-[left] duration-500 ease-out motion-reduce:transition-none ${
                     freeShipping ? 'border-emerald-400 text-emerald-400' : 'border-accent text-accent'
                   }`}
                   style={{ left: `${shippingPct}%` }}
                 >
-                  <Icon name="truck" className="h-4 w-4" />
+                  <Icon name="truck" className="h-3 w-3" />
                 </span>
+              </div>
+              <p className="shrink-0 text-[11px] text-ink-300">
+                {freeShipping ? (
+                  <span className="font-bold uppercase tracking-wider text-emerald-400">
+                    Envío gratis
+                  </span>
+                ) : (
+                  <>
+                    Faltan{' '}
+                    <span className="font-bold tabular-nums text-white">
+                      {formatARS(SHIPPING.freeFrom - cartTotal)}
+                    </span>{' '}
+                    para envío gratis
+                  </>
+                )}
+              </p>
+            </div>
+
+            <div className="mt-3 flex items-end justify-between gap-3">
+              <div>
+                <div className="font-display text-base font-black italic uppercase tracking-wider text-white">
+                  Total
+                </div>
+                {savings > 0 && (
+                  <div
+                    className={`text-[11px] font-bold ${cyber ? 'text-cyber-300' : 'text-accent'}`}
+                  >
+                    Ahorrás {formatARS(savings)}
+                  </div>
+                )}
+              </div>
+              <div className="text-right">
+                <div className="flex items-baseline justify-end gap-2">
+                  {savings > 0 && (
+                    <span className="text-xs tabular-nums text-ink-500 line-through">
+                      {formatARS(compareTotal)}
+                    </span>
+                  )}
+                  <span className="font-display text-2xl font-black tabular-nums text-white">
+                    {formatARS(cart.total)}
+                  </span>
+                </div>
+                {/* Cuotas sin interés, como en el checkout: sobre el total del carrito. */}
+                {PAYMENTS.installments > 1 && cart.total > 0 && (
+                  <div className="text-[11px] text-ink-400">
+                    o {PAYMENTS.installments} {PAYMENTS.installmentsLabel} de{' '}
+                    <span className="font-bold tabular-nums text-white">
+                      {formatARS(Math.round(cart.total / PAYMENTS.installments))}
+                    </span>
+                  </div>
+                )}
               </div>
             </div>
 
-            <dl className="space-y-1.5 text-sm">
-              <div className="flex items-baseline justify-between text-ink-300">
-                <dt>{savings > 0 ? 'Precio normal' : 'Subtotal'}</dt>
-                <dd className="tabular-nums">
-                  {formatARS(savings > 0 ? compareTotal : cart.subtotal)}
-                </dd>
-              </div>
-
-              {/* Sin llegar al mínimo, el envío lo cuenta la barra de arriba. */}
-              {freeShipping && (
-                <div className="flex items-baseline justify-between text-ink-300">
-                  <dt>Envío</dt>
-                  <dd className="font-semibold uppercase tracking-wider text-emerald-400">
-                    Gratis
-                  </dd>
-                </div>
-              )}
-
-              {otherSavings > 0 && (
-                <div
-                  className={`flex items-baseline justify-between font-semibold ${cyber ? 'text-cyber-300' : 'text-accent'}`}
-                >
-                  <dt>Descuentos</dt>
-                  <dd className="tabular-nums">−{formatARS(otherSavings)}</dd>
-                </div>
-              )}
-
-              {comboTotal > 0 && (
-                <div
-                  className={`flex items-baseline justify-between font-semibold ${
-                    cyber ? 'text-cyber-300' : 'text-emerald-400'
-                  }`}
-                >
-                  <dt>{comboLabel}</dt>
-                  <dd className="tabular-nums">−{formatARS(comboTotal)}</dd>
-                </div>
-              )}
-
-              <div className="flex items-baseline justify-between border-t border-ink-800 pt-2.5">
-                <dt className="font-display text-base font-black italic uppercase tracking-wider text-white">
-                  Total
-                </dt>
-                <dd className="font-display text-2xl font-black tabular-nums text-white">
-                  {formatARS(cart.total)}
-                </dd>
-              </div>
-            </dl>
-
-            {/* Cuotas sin interés, como en el checkout: sobre el total del carrito. */}
-            {PAYMENTS.installments > 1 && cart.total > 0 && (
-              <p className="mt-1.5 text-right text-xs text-ink-400">
-                o {PAYMENTS.installments} {PAYMENTS.installmentsLabel} de{' '}
-                <span className="font-bold tabular-nums text-white">
-                  {formatARS(Math.round(cart.total / PAYMENTS.installments))}
-                </span>
-              </p>
-            )}
-
             {/* Medios de pago: los mismos logos de /tienda, en chips claros para
                 que se vean en sus colores sobre el fondo oscuro. */}
-            <ul className="mt-3 grid grid-cols-5 gap-1.5">
+            <ul className="mt-2.5 grid grid-cols-5 gap-1.5">
               {PAYMENT_LOGOS.map((p) => {
                 const look = CART_LOGO_LOOK[p.name];
                 return (
                   <li
                     key={p.name}
-                    className={`flex h-9 items-center justify-center overflow-hidden rounded-md ${look?.wide ? 'px-0' : 'px-1.5'} ${look?.bg ?? 'bg-white'}`}
+                    className={`flex h-7 items-center justify-center overflow-hidden rounded-md ${look?.wide ? 'px-0' : 'px-1.5'} ${look?.bg ?? 'bg-white'}`}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -415,7 +394,7 @@ export function CartDrawer({
                       height={look?.h ?? p.h}
                       loading="lazy"
                       decoding="async"
-                      className={`w-auto max-w-full object-contain ${look?.img ?? 'h-5'} ${look?.wide ? 'scale-110' : ''}`}
+                      className={`w-auto max-w-full object-contain ${look?.img ?? 'h-4'} ${look?.wide ? 'scale-110' : ''}`}
                     />
                   </li>
                 );
@@ -426,7 +405,7 @@ export function CartDrawer({
               type="button"
               onClick={checkout}
               disabled={busy}
-              className={`mt-4 flex h-14 w-full items-center justify-center gap-2 rounded-xl font-display text-base font-black uppercase italic tracking-wider transition disabled:cursor-wait disabled:opacity-70 ${
+              className={`mt-2.5 flex h-12 w-full items-center justify-center gap-2 rounded-xl font-display text-base font-black uppercase italic tracking-wider transition disabled:cursor-wait disabled:opacity-70 ${
                 cyber
                   ? 'text-cyber-on bg-gradient-to-r from-cyber-700 to-cyber-500 shadow-[0_8px_24px_rgb(var(--cyber-glow)/0.5)] hover:from-cyber-600 hover:to-cyber-400'
                   : 'text-white bg-accent shadow-[0_8px_24px_rgba(215,7,7,0.35)] hover:bg-accent-600'
@@ -441,7 +420,7 @@ export function CartDrawer({
                 seguro) se partía en 3-4 renglones y le comía lugar a los
                 productos. La devolución ya la dicen los packs y la franja de
                 garantías. */}
-            <p className="mt-2 whitespace-nowrap text-center text-[10px] uppercase tracking-wider text-ink-500">
+            <p className="mt-1.5 whitespace-nowrap text-center text-[10px] uppercase tracking-wider text-ink-500">
               Pago seguro con {PAYMENTS.provider}
             </p>
           </div>
