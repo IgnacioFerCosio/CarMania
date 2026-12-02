@@ -150,7 +150,7 @@ export const CYBER = {
   /** Texto del botón del hero durante el evento. */
   heroCta: 'Aprovechá la Navidad',
   /** Badge del pack x3 durante el evento (en Black Friday: "El mejor precio del año"). */
-  bestPackBadge: 'El regalo más completo',
+  bestPackBadge: 'El mejor regalo',
   /** Se prende solo el martes 1/12 a las 00:00 y se apaga solo al cerrar el 24/12. */
   startsAt: '2026-12-01T00:00:00-03:00',
   endsAt: '2026-12-24T23:59:59-03:00',
