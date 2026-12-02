@@ -112,8 +112,12 @@ presencia web del producto.
   Navidad suma decoración propia que sólo aparece con el tema `navidad`:
   guirnaldas de luces (`XmasLights`, colgadas del banner, el botón y la foto
   del hero, los packs y las cards de `/tienda`), el logo del evento en SVG con
-  gorrito (`NavidadBadge`), el logo de la marca con gorro en el Navbar y fotos
-  navideñas de los packs (`eventImage` en bundles y en `STORE_PRODUCTS`).
+  gorrito (`NavidadBadge`), el logo de la marca con gorro apoyado en el techo
+  del auto en el Navbar (`logo-navidad.webp`; la guirnalda del banner va en dos
+  tramos para no taparlo), adornos recortados (`XmasCorner` / `XmasCane`, en
+  `public/navidad/`: pino con bolas y bastón de caramelo) y fotos navideñas de
+  los packs (`eventImage` en bundles y en `STORE_PRODUCTS`; el x1 del soporte
+  es de Gemini, el resto son las fotos originales con el adorno encima).
   `CYBER.logo` en `null` dibuja un logo de texto (`EventMark`); el archivo va en
   `public/cyber/`. Fases: "Termina en" hasta `endsAt` y "Extensión" hasta
   `extensionEndsAt` (opcional, `null` = sin extensión). La cuenta del banner es

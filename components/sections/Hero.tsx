@@ -14,7 +14,7 @@
  */
 import { CYBER, PAYMENT_LOGOS } from '@/lib/config';
 import { CyberEyebrow } from '@/components/ui/CyberEyebrow';
-import { XmasLights } from '@/components/ui/XmasLights';
+import { XmasLights, XmasCorner, XmasCane } from '@/components/ui/XmasLights';
 import { SOPORTE } from '@/lib/landings/soporte';
 import type { LandingConfig } from '@/lib/landings/types';
 import { Icon } from '@/components/ui/Icon';
@@ -141,6 +141,8 @@ export function Hero({
           {/* Columna derecha — media slot grande */}
           <div className="relative order-1 md:order-2">
             <XmasLights count={12} className="absolute inset-x-3 -top-2 z-10" />
+            <XmasCorner className="absolute -left-3 -top-4 z-20 w-24 sm:-left-5 sm:-top-6 sm:w-36" />
+            <XmasCane className="absolute -bottom-4 -right-2 z-20 w-9 rotate-[18deg] sm:-right-4 sm:w-12" />
             <HeroMedia media={heroMedia} override={media} />
           </div>
         </div>

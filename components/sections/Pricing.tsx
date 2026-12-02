@@ -2,7 +2,7 @@ import Image from 'next/image';
 import { formatARS, type BundleData } from '@/lib/shopify';
 import { CYBER, PAYMENT_LOGOS, PAYMENTS, RETURNS, SHIPPING, STOCK_URGENCY } from '@/lib/config';
 import { CyberLogo } from '@/components/ui/CyberLogo';
-import { XmasLights } from '@/components/ui/XmasLights';
+import { XmasLights, XmasCorner, XMAS_DECOR } from '@/components/ui/XmasLights';
 import { EventSwitch } from '@/components/ui/EventSwitch';
 import { SOPORTE } from '@/lib/landings/soporte';
 import type { Bundle, LandingConfig } from '@/lib/landings/types';
@@ -305,6 +305,7 @@ export function Pricing({
         {x6 && (
           <li className="relative order-3 hidden overflow-visible rounded-3xl event:block border border-cyber-500/60 bg-ink-900 shadow-[0_30px_80px_-30px_rgb(var(--cyber-glow)/0.55)] md:order-1 md:col-span-3 md:mt-4">
             <XmasLights count={22} className="absolute inset-x-6 -top-2.5 z-[5]" />
+            <XmasCorner className="absolute -left-3 -top-5 z-10 w-24 sm:-left-5 sm:-top-7 sm:w-32" />
             <div className="pointer-events-none absolute -right-2 -top-6 z-10 rotate-6 sm:-right-3 sm:-top-7">
               <CyberLogo className="h-14 sm:h-16" />
             </div>
@@ -313,7 +314,7 @@ export function Pricing({
               <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-ink-950 ring-1 ring-inset ring-cyber-500/30 md:max-w-md md:justify-self-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/bundles/BundleX6.webp"
+                  src={XMAS_DECOR ? '/bundles/BundleX6-navidad.webp' : '/bundles/BundleX6.webp'}
                   alt="Pack x6 - Soporte Magnético PRO™"
                   width={900}
                   height={900}

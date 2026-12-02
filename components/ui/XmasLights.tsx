@@ -103,3 +103,44 @@ export function XmasLights({
     </div>
   );
 }
+
+/**
+ * Adornos de ambientación (recortes de fotos hechas con Gemini, en
+ * /public/navidad/): una esquina de pino con bolas, acebo y bastón de
+ * caramelo, y un bastón suelto con moño. Mismo criterio que la guirnalda:
+ * sólo con el tema navidad y sólo en las fechas del evento. El que los usa
+ * los posiciona (`className`, normalmente `absolute`) y les da el ancho.
+ */
+export function XmasCorner({ className = '', mirror = false }: { className?: string; mirror?: boolean }) {
+  if (!XMAS_DECOR) return null;
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src="/navidad/adorno-esquina.webp"
+      alt=""
+      aria-hidden="true"
+      width={360}
+      height={373}
+      loading="lazy"
+      decoding="async"
+      className={`pointer-events-none hidden h-auto select-none drop-shadow-[0_8px_14px_rgba(0,0,0,0.55)] event:block ${mirror ? '-scale-x-100' : ''} ${className}`}
+    />
+  );
+}
+
+export function XmasCane({ className = '' }: { className?: string }) {
+  if (!XMAS_DECOR) return null;
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src="/navidad/baston.webp"
+      alt=""
+      aria-hidden="true"
+      width={126}
+      height={300}
+      loading="lazy"
+      decoding="async"
+      className={`pointer-events-none hidden h-auto select-none drop-shadow-[0_8px_12px_rgba(0,0,0,0.5)] event:block ${className}`}
+    />
+  );
+}
