@@ -148,7 +148,7 @@ export const CYBER = {
   /** En píldoras, chips y el combo del carrito: "Navidad −30%". */
   shortName: 'Navidad',
   /** Texto del botón del hero durante el evento. */
-  heroCta: 'Aprovechá la promo de Navidad',
+  heroCta: 'Aprovechá la Navidad',
   /** Badge del pack x3 durante el evento (en Black Friday: "El mejor precio del año"). */
   bestPackBadge: 'El regalo más completo',
   /** Se prende solo el martes 1/12 a las 00:00 y se apaga solo al cerrar el 24/12. */
