@@ -59,9 +59,30 @@ export const EVENT_THEMES = {
     glow: '201 162 39',
     glowSoft: '233 210 138',
   },
+  /**
+   * Navidad (manual: rojo #D70707, verde #0F5132, dorado #C9A227). Los tonos
+   * claros (300/400: textos, filetes, degradés de texto) son DORADOS y los
+   * fuertes (500-950: píldoras, bordes, banner) son VERDES: el rojo ya es el
+   * color de la marca y el manual permite rojo sobre verde sólo en Navidad.
+   * Texto blanco sobre el verde. El brillo suave es dorado (lucecitas).
+   */
+  navidad: {
+    300: '#EBD38A',
+    400: '#D9B545',
+    500: '#1E8C4E',
+    600: '#167A42',
+    700: '#0F5132',
+    800: '#0B3D26',
+    950: '#04170E',
+    on: '#FFFFFF',
+    band: '#0B3D26',
+    bandMid: '#126B3E',
+    glow: '30 140 78',
+    glowSoft: '235 211 138',
+  },
 } as const satisfies Record<string, EventTheme>;
 
 export type EventThemeId = keyof typeof EVENT_THEMES;
 
-export const EVENT_THEME_ID: EventThemeId = 'blackFriday';
+export const EVENT_THEME_ID: EventThemeId = 'navidad';
 export const EVENT_THEME: EventTheme = EVENT_THEMES[EVENT_THEME_ID];

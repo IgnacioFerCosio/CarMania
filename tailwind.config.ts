@@ -21,7 +21,7 @@ const config: Config = {
           700: '#7E0404',
         },
         // Color del evento de compra activo (CYBER en lib/config.ts). La escala
-        // sale de lib/event-theme.ts: hoy Black Friday (dorado). `on` es el
+        // sale de lib/event-theme.ts: hoy Navidad (verde y dorado). `on` es el
         // texto que va encima del color; `band`/`band-mid`, el banner fijo.
         cyber: {
           300: EV[300],
@@ -77,6 +77,11 @@ const config: Config = {
           '0%, 100%': { transform: 'scale(1)' },
           '50%': { transform: 'scale(1.08)' },
         },
+        // Lucecitas de Navidad (XmasLights): sólo `opacity`, en el compositor.
+        'xmas-twinkle': {
+          '0%, 100%': { opacity: '1' },
+          '50%': { opacity: '0.35' },
+        },
         'spin-slow': {
           from: { transform: 'rotate(0deg)' },
           to: { transform: 'rotate(360deg)' },
@@ -91,6 +96,7 @@ const config: Config = {
         'fade-up': 'fade-up 0.5s ease-out both',
         'marquee': 'marquee 30s linear infinite',
         'spin-slow': 'spin-slow 18s linear infinite',
+        'xmas-twinkle': 'xmas-twinkle 1.6s ease-in-out infinite',
       },
     },
   },

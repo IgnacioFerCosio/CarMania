@@ -28,6 +28,7 @@ import { CYBER } from '@/lib/config';
 import { cyberTargetOf } from '@/lib/cyber';
 import { useCyberPhase } from './useCyberPhase';
 import { EventMark } from '@/components/ui/CyberLogo';
+import { XmasLights } from '@/components/ui/XmasLights';
 
 function pad(n: number) {
   return String(n).padStart(2, '0');
@@ -71,7 +72,7 @@ export function CyberBanner({ href = '#pricing' }: { href?: string } = {}) {
   // Abajo de xl no entran todos los beneficios: la cuenta queda FIJA (es la
   // urgencia, no puede desaparecer) y los beneficios rotan de a uno a su
   // lado. Desde xl se ven todos juntos y esto no se usa.
-  // En la extensión, "Extensión Black Friday" entra primero en la rotación:
+  // En la extensión, "Extensión <evento>" entra primero en la rotación:
   // en mobile no hay lugar para decirlo al lado de la cuenta.
   const extension = phase === 'extension';
   const rotating: readonly string[] = extension ? [CYBER.extensionName, ...CYBER.benefits] : CYBER.benefits;
@@ -164,6 +165,9 @@ export function CyberBanner({ href = '#pricing' }: { href?: string } = {}) {
           Ver oferta
         </span>
       </a>
+
+      {/* Navidad: guirnalda colgando del borde de abajo del banner. */}
+      <XmasLights count={28} className="fixed inset-x-0 top-10 z-50" />
 
       {/* Spacer en flujo normal — empuja el contenido de la página hacia abajo */}
       <div aria-hidden="true" className="h-10 w-full" />

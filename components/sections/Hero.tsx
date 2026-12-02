@@ -14,6 +14,7 @@
  */
 import { CYBER, PAYMENT_LOGOS } from '@/lib/config';
 import { CyberEyebrow } from '@/components/ui/CyberEyebrow';
+import { XmasLights } from '@/components/ui/XmasLights';
 import { SOPORTE } from '@/lib/landings/soporte';
 import type { LandingConfig } from '@/lib/landings/types';
 import { Icon } from '@/components/ui/Icon';
@@ -79,7 +80,10 @@ export function Hero({
               )}
             </p>
 
-            <div className="mt-6 sm:mt-7">
+            <div className="relative mt-6 sm:mt-7 sm:inline-block">
+              {/* Navidad: lucecitas arriba y abajo del botón (sólo en el evento). */}
+              <XmasLights count={8} className="absolute inset-x-5 -top-2 z-10" />
+              <XmasLights count={8} flip className="absolute inset-x-5 -bottom-2 z-10" />
               <a
                 href="#pricing"
                 className={`group inline-flex h-14 w-full items-center justify-center gap-2 rounded-full px-6 font-display text-base font-black uppercase italic tracking-wider text-white transition sm:w-auto sm:px-8 md:text-lg bg-accent shadow-[0_8px_24px_rgba(215,7,7,0.4)] hover:bg-accent-600 hover:shadow-[0_10px_30px_rgba(215,7,7,0.55)] ${
@@ -135,7 +139,8 @@ export function Hero({
           </div>
 
           {/* Columna derecha — media slot grande */}
-          <div className="order-1 md:order-2">
+          <div className="relative order-1 md:order-2">
+            <XmasLights count={12} className="absolute inset-x-3 -top-2 z-10" />
             <HeroMedia media={heroMedia} override={media} />
           </div>
         </div>

@@ -21,6 +21,7 @@ import Link from 'next/link';
 import { CYBER, isPublished, type StoreProduct } from '@/lib/config';
 import { Icon } from '@/components/ui/Icon';
 import { CyberLogo } from '@/components/ui/CyberLogo';
+import { XmasLights } from '@/components/ui/XmasLights';
 
 /** Píldora chica de tag. Compartida por las dos cards. */
 function Tag({
@@ -80,6 +81,9 @@ export function ProductCard({
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
           className="object-cover"
         />
+
+        {/* Navidad: guirnalda sobre el borde de arriba de la foto. */}
+        {cyber && <XmasLights count={8} className="absolute inset-x-1 top-0 z-[1]" />}
 
         {/* p-2 y no p-3: el inset de la foto dejó los tags 4px cortos y
             partían en dos líneas. */}

@@ -2,6 +2,7 @@ import Image from 'next/image';
 import { formatARS, type BundleData } from '@/lib/shopify';
 import { CYBER, PAYMENT_LOGOS, PAYMENTS, RETURNS, SHIPPING, STOCK_URGENCY } from '@/lib/config';
 import { CyberLogo } from '@/components/ui/CyberLogo';
+import { XmasLights } from '@/components/ui/XmasLights';
 import { SOPORTE } from '@/lib/landings/soporte';
 import type { Bundle, LandingConfig } from '@/lib/landings/types';
 import { Icon } from '@/components/ui/Icon';
@@ -162,7 +163,7 @@ export function Pricing({
                     {CYBER.enabled && (b.recommended || cyberHero) && (
                       <span className="hidden items-center gap-1 whitespace-nowrap rounded-full bg-gradient-to-r from-cyber-700 to-cyber-500 px-4 py-1 font-display text-[11px] font-black italic uppercase tracking-wider text-cyber-on shadow-lg event:inline-flex">
                         <Icon name={b.recommended ? 'fire' : 'star'} className="h-3 w-3" />
-                        {cyberHero ? 'El mejor precio del año' : b.badge}
+                        {cyberHero ? CYBER.bestPackBadge : b.badge}
                       </span>
                     )}
                   </div>
@@ -302,6 +303,7 @@ export function Pricing({
             queda antes de la unidad suelta (order-3 vs order-4), en desktop ocupa toda la fila de abajo. */}
         {x6 && (
           <li className="relative order-3 hidden overflow-visible rounded-3xl event:block border border-cyber-500/60 bg-ink-900 shadow-[0_30px_80px_-30px_rgb(var(--cyber-glow)/0.55)] md:order-1 md:col-span-3 md:mt-4">
+            <XmasLights count={22} className="absolute inset-x-6 -top-2.5 z-[5]" />
             <div className="pointer-events-none absolute -right-2 -top-6 z-10 rotate-6 sm:-right-3 sm:-top-7">
               <CyberLogo className="h-14 sm:h-16" />
             </div>
@@ -439,19 +441,23 @@ function BundleImage({
   children?: React.ReactNode;
 }) {
   return (
-    <div
-      className={`relative my-5 aspect-square w-full overflow-hidden rounded-2xl bg-ink-950 ${accent ? 'ring-1 ring-inset ring-accent/30' : 'ring-1 ring-inset ring-ink-800'
-        }`}
-    >
-      {children ?? (
-        <Image
-          src={src}
-          alt={alt}
-          fill
-          className="object-cover"
-          sizes="(min-width: 768px) 33vw, 100vw"
-        />
-      )}
+    <div className="relative my-5">
+      {/* Navidad: guirnalda colgada arriba de la foto (sólo en el evento). */}
+      <XmasLights count={9} className="absolute inset-x-2 -top-2 z-10" />
+      <div
+        className={`relative aspect-square w-full overflow-hidden rounded-2xl bg-ink-950 ${accent ? 'ring-1 ring-inset ring-accent/30' : 'ring-1 ring-inset ring-ink-800'
+          }`}
+      >
+        {children ?? (
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            className="object-cover"
+            sizes="(min-width: 768px) 33vw, 100vw"
+          />
+        )}
+      </div>
     </div>
   );
 }

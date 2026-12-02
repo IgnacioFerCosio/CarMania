@@ -142,23 +142,24 @@ export const TRACKING = {
  * ─────────────────────────────────────────────────────────────────────────
  */
 export const CYBER = {
-  enabled: false,
-  name: 'BLACK FRIDAY',
-  extensionName: 'EXTENSIÓN BLACK FRIDAY',
-  /** En píldoras, chips y el combo del carrito: "Black Friday −30%". */
-  shortName: 'Black Friday',
+  enabled: true,
+  name: 'NAVIDAD',
+  extensionName: 'EXTENSIÓN NAVIDAD',
+  /** En píldoras, chips y el combo del carrito: "Navidad −30%". */
+  shortName: 'Navidad',
   /** Texto del botón del hero durante el evento. */
-  heroCta: 'Aprovechá el Black Friday',
-  /** Se prende solo el lunes 23 a las 00:00 y se apaga solo al cerrar el domingo 29. */
-  startsAt: '2026-11-23T00:00:00-03:00',
-  endsAt: '2026-11-29T23:59:59-03:00',
+  heroCta: 'Aprovechá la promo de Navidad',
+  /** Badge del pack x3 durante el evento (en Black Friday: "El mejor precio del año"). */
+  bestPackBadge: 'El regalo más completo',
+  /** Se prende solo el martes 1/12 a las 00:00 y se apaga solo al cerrar el 24/12. */
+  startsAt: '2026-12-01T00:00:00-03:00',
+  endsAt: '2026-12-24T23:59:59-03:00',
   /** Extensión opcional después de `endsAt` (banner dice "Extensión"). `null` = sin extensión. */
-  // Extensión del lunes 30/11: se apaga sola a las 00:00 del martes 1/12.
-  extensionEndsAt: '2026-11-30T23:59:59-03:00' as string | null,
+  extensionEndsAt: null as string | null,
   /**
    * Logo del evento (banner, packs, cards, carrito). `null` → se usa el
    * dibujado en SVG (`EventBadge` en components/ui/CyberLogo.tsx), con los
-   * dorados del tema. Cuando exista el archivo, va en
+   * colores del tema. Cuando exista el archivo, va en
    * `public/cyber/` (ya excluida en `_routes.json`), exportado a ~2x del alto
    * en que se ve (h-16 → 128 px de alto alcanza). El del Cyber era
    * `{ src: '/cyber/cyber-week-logo-sm.webp', width: 160, height: 118 }`.
@@ -172,13 +173,13 @@ export const CYBER = {
    * Beneficios que viajan DENTRO del banner (en el evento se saca la barra
    * negra de abajo, `PromoBar`, y su contenido pasa acá).
    */
-  benefits: ['3 cuotas sin interés', 'Envío gratis desde $50.000', 'Más descuentos y promos'],
+  benefits: ['3 cuotas sin interés', 'Envío gratis desde $50.000', 'El regalo ideal para tu auto'],
   /**
    * En `npm run dev` y en las previews el evento se ve SIEMPRE, aunque no esté
    * en fecha, para ir revisándolo (`?evento=off` lo apaga en esa pestaña).
    * Producción no lo lee: ahí manda sólo la fecha. Pasado el evento, `false`.
    */
-  previewOn: false,
+  previewOn: true,
   /** Card propia para el pack x6 del soporte debajo de los 3 packs. */
   pack6Card: true,
 } as const;

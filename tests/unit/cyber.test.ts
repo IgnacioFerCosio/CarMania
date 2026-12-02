@@ -1,5 +1,5 @@
 /**
- * El evento (bloque CYBER, hoy Black Friday) es temporal pero toca lo que factura: si alguien mueve una fecha o
+ * El evento (bloque CYBER, hoy Navidad) es temporal pero toca lo que factura: si alguien mueve una fecha o
  * apaga mal una pieza, el banner puede quedar mintiendo. Esto lo vigila.
  */
 import { describe, it, expect } from 'vitest';
@@ -35,22 +35,19 @@ describe('CYBER — fechas y fases', () => {
     }
   });
 
-  it('Black Friday: del lunes 23/11 00:00 al domingo 29/11 23:59:59, con extensión el lunes 30', () => {
-    expect(cyberPhaseAt(ART('2026-11-22T23:59:59'))).toBe('pre');
-    expect(cyberPhaseAt(ART('2026-11-23T00:00:00'))).toBe('live');
-    expect(cyberPhaseAt(ART('2026-11-29T23:59:59'))).toBe('live');
-    expect(cyberPhaseAt(ART('2026-11-30T00:00:00'))).toBe('extension');
-    expect(cyberPhaseAt(ART('2026-11-30T23:59:59'))).toBe('extension');
-    expect(cyberPhaseAt(ART('2026-12-01T00:00:00'))).toBe('ended');
+  it('Navidad: del martes 1/12 00:00 al jueves 24/12 23:59:59, sin extensión', () => {
+    expect(cyberPhaseAt(ART('2026-11-30T23:59:59'))).toBe('pre');
+    expect(cyberPhaseAt(ART('2026-12-01T00:00:00'))).toBe('live');
+    expect(cyberPhaseAt(ART('2026-12-24T23:59:59'))).toBe('live');
+    expect(cyberPhaseAt(ART('2026-12-25T00:00:00'))).toBe('ended');
   });
 
   it('el evento se ve sólo dentro de esas fechas (ni antes ni después)', () => {
-    expect(eventOnAt(ART('2026-11-22T23:59:59'))).toBe(false);
-    expect(eventOnAt(ART('2026-11-23T00:00:00'))).toBe(CYBER.enabled);
-    expect(eventOnAt(ART('2026-11-27T12:00:00'))).toBe(CYBER.enabled);
-    expect(eventOnAt(ART('2026-11-29T23:59:59'))).toBe(CYBER.enabled);
-    expect(eventOnAt(ART('2026-11-30T12:00:00'))).toBe(CYBER.enabled);
-    expect(eventOnAt(ART('2026-12-01T00:00:00'))).toBe(false);
+    expect(eventOnAt(ART('2026-11-30T23:59:59'))).toBe(false);
+    expect(eventOnAt(ART('2026-12-01T00:00:00'))).toBe(CYBER.enabled);
+    expect(eventOnAt(ART('2026-12-15T12:00:00'))).toBe(CYBER.enabled);
+    expect(eventOnAt(ART('2026-12-24T23:59:59'))).toBe(CYBER.enabled);
+    expect(eventOnAt(ART('2026-12-25T00:00:00'))).toBe(false);
     expect(isEventPhase('pre')).toBe(false);
     expect(isEventPhase('ended')).toBe(false);
   });
