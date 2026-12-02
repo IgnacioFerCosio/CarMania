@@ -13,6 +13,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { BRAND, CYBER } from '@/lib/config';
+import { EventSwitch } from '@/components/ui/EventSwitch';
+import { XMAS_DECOR } from '@/components/ui/XmasLights';
 import { Icon } from '@/components/ui/Icon';
 import { CartButton } from '@/components/commerce/CartButton';
 import { NavMobileMenu } from './NavMobileMenu';
@@ -123,14 +125,26 @@ export function Navbar({
           {/* logo.webp = 459x120, 25 KB. El .png original pesa 201 KB y, como
               en Cloudflare `/_next/image` no optimiza, se servía entero —
               precargado por `priority`, compitiendo con el LCP. */}
-          <Image
-            src="/logo.webp"
-            alt={BRAND.name}
-            width={459}
-            height={120}
-            priority
-            className="h-8 w-auto md:h-10"
-          />
+          {/* Navidad: el logo con gorrito (logo-navidad.webp, 757x240; más alto porque el gorro suma arriba) sólo
+              en las fechas del evento; si no, el de siempre. */}
+          {XMAS_DECOR ? (
+            <EventSwitch
+              on={
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src="/logo-navidad.webp" alt={BRAND.name} width={757} height={240} className="-my-1 h-10 w-auto md:-my-1.5 md:h-[3.25rem]" />
+              }
+              off={<Image src="/logo.webp" alt={BRAND.name} width={459} height={120} priority className="h-8 w-auto md:h-10" />}
+            />
+          ) : (
+            <Image
+              src="/logo.webp"
+              alt={BRAND.name}
+              width={459}
+              height={120}
+              priority
+              className="h-8 w-auto md:h-10"
+            />
+          )}
         </Link>
 
         {/* CTA (solo desktop) + carrito */}

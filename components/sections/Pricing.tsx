@@ -3,6 +3,7 @@ import { formatARS, type BundleData } from '@/lib/shopify';
 import { CYBER, PAYMENT_LOGOS, PAYMENTS, RETURNS, SHIPPING, STOCK_URGENCY } from '@/lib/config';
 import { CyberLogo } from '@/components/ui/CyberLogo';
 import { XmasLights } from '@/components/ui/XmasLights';
+import { EventSwitch } from '@/components/ui/EventSwitch';
 import { SOPORTE } from '@/lib/landings/soporte';
 import type { Bundle, LandingConfig } from '@/lib/landings/types';
 import { Icon } from '@/components/ui/Icon';
@@ -188,7 +189,7 @@ export function Pricing({
                 </div>
 
                 {/* Foto del producto */}
-                <BundleImage src={b.image} alt={b.label} accent={b.recommended}>
+                <BundleImage src={b.image} eventSrc={b.eventImage} alt={b.label} accent={b.recommended}>
                   {bundleMedia?.[b.id]}
                 </BundleImage>
 
@@ -430,11 +431,14 @@ export function Pricing({
 
 function BundleImage({
   src,
+  eventSrc,
   alt,
   accent,
   children,
 }: {
   src: string;
+  /** Foto del evento: con el evento armado van las dos y el reloj elige. */
+  eventSrc?: string;
   alt: string;
   accent: boolean;
   /** Reemplaza la foto dentro del mismo marco (ver `bundleMedia`). */
@@ -448,15 +452,21 @@ function BundleImage({
         className={`relative aspect-square w-full overflow-hidden rounded-2xl bg-ink-950 ${accent ? 'ring-1 ring-inset ring-accent/30' : 'ring-1 ring-inset ring-ink-800'
           }`}
       >
-        {children ?? (
-          <Image
-            src={src}
-            alt={alt}
-            fill
-            className="object-cover"
-            sizes="(min-width: 768px) 33vw, 100vw"
-          />
-        )}
+        {children ??
+          (CYBER.enabled && eventSrc ? (
+            <EventSwitch
+              on={<Image src={eventSrc} alt={alt} fill className="object-cover" sizes="(min-width: 768px) 33vw, 100vw" />}
+              off={<Image src={src} alt={alt} fill className="object-cover" sizes="(min-width: 768px) 33vw, 100vw" />}
+            />
+          ) : (
+            <Image
+              src={src}
+              alt={alt}
+              fill
+              className="object-cover"
+              sizes="(min-width: 768px) 33vw, 100vw"
+            />
+          ))}
       </div>
     </div>
   );

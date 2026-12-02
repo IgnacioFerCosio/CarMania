@@ -22,6 +22,7 @@ import { CYBER, isPublished, type StoreProduct } from '@/lib/config';
 import { Icon } from '@/components/ui/Icon';
 import { CyberLogo } from '@/components/ui/CyberLogo';
 import { XmasLights } from '@/components/ui/XmasLights';
+import { EventSwitch } from '@/components/ui/EventSwitch';
 
 /** Píldora chica de tag. Compartida por las dos cards. */
 function Tag({
@@ -74,13 +75,20 @@ export function ProductCard({
           es la imagen y no un contenedor con la foto flotando adentro.
           El degradado quedó de fallback mientras carga. */}
       <div className="relative m-2 mb-0 aspect-square overflow-hidden rounded-xl bg-[radial-gradient(circle_at_50%_38%,#31343A,#191B1F_78%)]">
-        <Image
-          src={product.image}
-          alt={product.title}
-          fill
-          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-          className="object-cover"
-        />
+        {cyber && product.eventImage ? (
+          <EventSwitch
+            on={<Image src={product.eventImage} alt={product.title} fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" className="object-cover" />}
+            off={<Image src={product.image} alt={product.title} fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" className="object-cover" />}
+          />
+        ) : (
+          <Image
+            src={product.image}
+            alt={product.title}
+            fill
+            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+            className="object-cover"
+          />
+        )}
 
         {/* Navidad: guirnalda sobre el borde de arriba de la foto. */}
         {cyber && <XmasLights count={8} className="absolute inset-x-1 top-0 z-[1]" />}

@@ -355,6 +355,8 @@ export type StoreProduct = {
   title: string;
   blurb: string;
   image: string;         // ruta en /public
+  /** Foto alternativa mientras se ve el evento (CYBER), p. ej. la navideña. */
+  eventImage?: string;
   href: string;
   fallbackPrice: number; // ARS, si la Storefront API no responde
   /** Tag de spec arriba de la foto ("MAGSAFE + REGULABLE"). */
@@ -406,6 +408,7 @@ export const STORE_PRODUCTS: readonly StoreProduct[] = [
     blurb:
       'Imán N52 grado militar y base al vacío. Se adhiere al auto, al espejo o al escritorio, y no se cae.',
     image: '/bundles/BundleX1.webp',
+    eventImage: '/bundles/BundleX1-navidad.webp',
     href: '/',
     // Referencia a FALLBACK_PRICING en vez de repetir el número: ya había dos
     // copias de este precio (acá y en BUNDLES); una tercera copia suelta es

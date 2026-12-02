@@ -89,8 +89,8 @@ presencia web del producto.
   sola vez, para no contar la compra doble. El `Pageview` de las navegaciones
   internas lo manda solo el pixel (mira el history); no hay que dispararlo a mano.
 
-- **Eventos de compra (hoy Black Friday 2026, del lunes 23/11 00:00 al domingo
-  29/11 23:59:59, rama `feat/black-friday`; antes Cyber Week):** todo cuelga
+- **Eventos de compra (hoy Navidad 2026, del martes 1/12 00:00 al jueves
+  24/12 23:59:59, rama `feat/navidad`; antes Black Friday y Cyber Week):** todo cuelga
   del bloque `CYBER` de `lib/config.ts` (el nombre quedó del primer evento).
   **Prende y apaga solo, sin redeploy:** con `enabled: true` el HTML trae las
   dos versiones de la página; un script inline del `<head>`
@@ -109,6 +109,11 @@ presencia web del producto.
   (texto sobre el color: negro en Black Friday, el manual prohíbe blanco sobre
   dorado) y las variables `--cyber-glow`/`--cyber-glow-soft` de las sombras.
   Cambiar de evento = `EVENT_THEME_ID` + nombre, textos y fechas en `CYBER`.
+  Navidad suma decoración propia que sólo aparece con el tema `navidad`:
+  guirnaldas de luces (`XmasLights`, colgadas del banner, el botón y la foto
+  del hero, los packs y las cards de `/tienda`), el logo del evento en SVG con
+  gorrito (`NavidadBadge`), el logo de la marca con gorro en el Navbar y fotos
+  navideñas de los packs (`eventImage` en bundles y en `STORE_PRODUCTS`).
   `CYBER.logo` en `null` dibuja un logo de texto (`EventMark`); el archivo va en
   `public/cyber/`. Fases: "Termina en" hasta `endsAt` y "Extensión" hasta
   `extensionEndsAt` (opcional, `null` = sin extensión). La cuenta del banner es

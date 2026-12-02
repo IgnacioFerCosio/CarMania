@@ -350,6 +350,7 @@ export const BUNDLES: readonly Bundle[] = [
     fallbackPrice: 39990,
     fallbackCompare: 60000,
     image: '/bundles/BundleX1.webp',
+    eventImage: '/bundles/BundleX1-navidad.webp',
   },
   {
     id: 'double',
