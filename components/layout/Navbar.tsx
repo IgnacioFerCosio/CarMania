@@ -125,13 +125,13 @@ export function Navbar({
           {/* logo.webp = 459x120, 25 KB. El .png original pesa 201 KB y, como
               en Cloudflare `/_next/image` no optimiza, se servía entero —
               precargado por `priority`, compitiendo con el LCP. */}
-          {/* Navidad: el logo con gorrito (logo-navidad.webp, 757x240; más alto porque el gorro suma arriba) sólo
+          {/* Navidad: el logo con gorrito (logo-navidad.webp, 840x301: el gorro va apoyado en el techo del auto y suma alto arriba) sólo
               en las fechas del evento; si no, el de siempre. */}
           {XMAS_DECOR ? (
             <EventSwitch
               on={
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src="/logo-navidad.webp" alt={BRAND.name} width={757} height={240} className="-my-1 h-10 w-auto md:-my-1.5 md:h-[3.25rem]" />
+                <img src="/logo-navidad.webp" alt={BRAND.name} width={840} height={301} className="h-11 w-auto md:h-[3.4rem]" />
               }
               off={<Image src="/logo.webp" alt={BRAND.name} width={459} height={120} priority className="h-8 w-auto md:h-10" />}
             />
