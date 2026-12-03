@@ -178,11 +178,13 @@ function NavidadBadge({ className }: { className: string }) {
           strokeWidth="5"
           strokeLinejoin="miter"
         />
+        {/* Corrido a la derecha: a la izquierda cuelga el gorro, que en mobile
+            (badge de ~55px) tapaba la N y se leía como una mancha. */}
         <text
-          x="114"
+          x="128"
           y="68"
           textAnchor="middle"
-          textLength="150"
+          textLength="132"
           lengthAdjust="spacingAndGlyphs"
           fill={`url(#${goldText})`}
           fontSize="42"
@@ -211,7 +213,7 @@ function NavidadBadge({ className }: { className: string }) {
         {sparkle(208, 52, 4)}
         {sparkle(150, 136, 5)}
         {/* Gorrito de Papá Noel colgado de la esquina de arriba a la izquierda */}
-        <g transform="translate(4 6) rotate(-18 34 30)">
+        <g transform="translate(-2 2) rotate(-22 34 30) scale(0.9)">
           <path d="M14 36 C18 14 38 2 58 8 C66 11 72 20 74 30 C64 22 52 22 46 30 Z" fill="#D70707" />
           <path d="M14 36 C18 14 38 2 58 8 C50 10 42 18 40 30 Z" fill="#F23A2E" opacity="0.55" />
           <rect x="8" y="30" width="46" height="13" rx="6.5" fill="#FFFFFF" />
