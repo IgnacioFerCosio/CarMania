@@ -117,8 +117,9 @@ presencia web del producto.
   recargados), la nieve sutil (`XmasSnow`), el logo de la marca con gorro (`logo-navidad.webp`, una sola imagen),
   el logo del evento en SVG con gorrito (`NavidadBadge`), la esquina de pino
   (`XmasCorner`), los regalos (`XmasGifts`) y las fotos navideñas de los packs
-  (`eventImage` en bundles y en `STORE_PRODUCTS`; todas de Gemini salvo el x3
-  del soporte, que es la original con el pino encima). Nada de bastones de
+  (`eventImage` en bundles y en `STORE_PRODUCTS`; todas de Gemini, a 800px).
+  Las fotos van exportadas al tamaño en que se ven (logo 480px, pino 300px,
+  regalos 240px), porque en Cloudflare `/_next/image` devuelve el original. Nada de bastones de
   caramelo ni luces de colores: a Ignacio no le gustan.
   `CYBER.logo` en `null` dibuja un logo de texto (`EventMark`); el archivo va en
   `public/cyber/`. Fases: "Termina en" hasta `endsAt` y "Extensión" hasta

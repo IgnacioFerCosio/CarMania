@@ -25,10 +25,10 @@ export const XMAS_DECOR = CYBER.enabled && EVENT_THEME_ID === 'navidad';
 
 /** Grupos de LEDs que titilan: [archivo, duración, desfase] (rutas enteras: check:assets las lee) (duraciones sin múltiplo común). */
 const BLINK = [
-  ['/navidad/cortina-1.svg', '2.9s', '-0.4s'],
-  ['/navidad/cortina-2.svg', '4.3s', '-1.7s'],
-  ['/navidad/cortina-3.svg', '3.7s', '-2.6s'],
-  ['/navidad/cortina-4.svg', '5.3s', '-0.9s'],
+  ['/navidad/cortina-1.svg', '4.6s', '-0.6s'],
+  ['/navidad/cortina-2.svg', '6.9s', '-2.7s'],
+  ['/navidad/cortina-3.svg', '5.9s', '-4.1s'],
+  ['/navidad/cortina-4.svg', '8.5s', '-1.4s'],
 ] as const;
 
 /** Cortina de luces: 30px de alto (el tile del SVG); `className` la posiciona y le da el ancho. */
