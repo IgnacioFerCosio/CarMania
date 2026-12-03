@@ -80,7 +80,9 @@ export function Navbar({
       // propio, el header queda atrás por orden del DOM y el panel desaparece
       // bajo el hero. Escala del proyecto: drawer 60/61, banner 50, flotantes
       // 40/30.
-      className="relative z-40 border-b border-ink-800/80 bg-[#24262A] backdrop-blur supports-[backdrop-filter]:bg-[#24262A]"
+      // Navidad: en el evento el header crece arriba (`event:pt-8`) para que
+      // la guirnalda del banner cuelgue en ese hueco y no tape el logo.
+      className={`relative z-40 border-b border-ink-800/80 bg-[#24262A] backdrop-blur supports-[backdrop-filter]:bg-[#24262A] ${XMAS_DECOR ? 'event:pt-8' : ''}`}
     >
       <div className="mx-auto grid h-12 max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 sm:gap-4 sm:px-4 md:h-16 md:px-6">
         {/* Hamburguesa (abajo de xl) */}
@@ -125,13 +127,15 @@ export function Navbar({
           {/* logo.webp = 459x120, 25 KB. El .png original pesa 201 KB y, como
               en Cloudflare `/_next/image` no optimiza, se servía entero —
               precargado por `priority`, compitiendo con el LCP. */}
-          {/* Navidad: el logo con gorrito (logo-navidad.webp, 840x301: el gorro va apoyado en el techo del auto y suma alto arriba) sólo
-              en las fechas del evento; si no, el de siempre. */}
+          {/* Navidad: el logo con gorrito (logo-navidad.webp, 840x334, una
+              sola imagen hecha con Gemini: el gorro calza en el techo del auto
+              y suma alto arriba) sólo en las fechas del evento; si no, el de
+              siempre. */}
           {XMAS_DECOR ? (
             <EventSwitch
               on={
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src="/logo-navidad.webp" alt={BRAND.name} width={840} height={301} className="h-11 w-auto md:h-[3.4rem]" />
+                <img src="/logo-navidad.webp" alt={BRAND.name} width={840} height={334} className="h-11 w-auto md:h-14" />
               }
               off={<Image src="/logo.webp" alt={BRAND.name} width={459} height={120} priority className="h-8 w-auto md:h-10" />}
             />

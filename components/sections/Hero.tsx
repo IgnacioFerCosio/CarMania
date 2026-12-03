@@ -14,7 +14,7 @@
  */
 import { CYBER, PAYMENT_LOGOS } from '@/lib/config';
 import { CyberEyebrow } from '@/components/ui/CyberEyebrow';
-import { XmasLights, XmasCorner, XmasCane } from '@/components/ui/XmasLights';
+import { XmasLights, XmasCorner, XmasGifts } from '@/components/ui/XmasLights';
 import { SOPORTE } from '@/lib/landings/soporte';
 import type { LandingConfig } from '@/lib/landings/types';
 import { Icon } from '@/components/ui/Icon';
@@ -81,9 +81,6 @@ export function Hero({
             </p>
 
             <div className="relative mt-6 sm:mt-7 sm:inline-block">
-              {/* Navidad: lucecitas arriba y abajo del botón (sólo en el evento). */}
-              <XmasLights count={8} className="absolute inset-x-5 -top-2 z-10" />
-              <XmasLights count={8} flip className="absolute inset-x-5 -bottom-2 z-10" />
               <a
                 href="#pricing"
                 className={`group inline-flex h-14 w-full items-center justify-center gap-2 rounded-full px-6 font-display text-base font-black uppercase italic tracking-wider text-white transition sm:w-auto sm:px-8 md:text-lg bg-accent shadow-[0_8px_24px_rgba(215,7,7,0.4)] hover:bg-accent-600 hover:shadow-[0_10px_30px_rgba(215,7,7,0.55)] ${
@@ -140,9 +137,9 @@ export function Hero({
 
           {/* Columna derecha — media slot grande */}
           <div className="relative order-1 md:order-2">
-            <XmasLights count={12} className="absolute inset-x-3 -top-2 z-10" />
+            <XmasLights className="absolute inset-x-3 -top-1 z-10" />
             <XmasCorner className="absolute -left-3 -top-4 z-20 w-24 sm:-left-5 sm:-top-6 sm:w-36" />
-            <XmasCane className="absolute -bottom-4 -right-2 z-20 w-9 rotate-[18deg] sm:-right-4 sm:w-12" />
+            <XmasGifts className="absolute -bottom-5 -left-3 z-20 w-20 sm:-left-6 sm:w-28" />
             <HeroMedia media={heroMedia} override={media} />
           </div>
         </div>

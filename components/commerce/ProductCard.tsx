@@ -91,7 +91,7 @@ export function ProductCard({
         )}
 
         {/* Navidad: guirnalda sobre el borde de arriba de la foto. */}
-        {cyber && <XmasLights count={8} className="absolute inset-x-1 top-0 z-[1]" />}
+        {cyber && <XmasLights className="absolute inset-x-1 top-0 z-[1] h-6" />}
 
         {/* p-2 y no p-3: el inset de la foto dejó los tags 4px cortos y
             partían en dos líneas. */}

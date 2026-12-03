@@ -166,11 +166,10 @@ export function CyberBanner({ href = '#pricing' }: { href?: string } = {}) {
         </span>
       </a>
 
-      {/* Navidad: guirnalda colgando del borde de abajo del banner, en dos
-          tramos que dejan libre el logo centrado del Navbar (si no, los focos
-          le tapan el gorrito). */}
-      <XmasLights count={14} className="fixed left-0 top-10 z-50 w-[calc(50%-5.5rem)] md:w-[calc(50%-7.5rem)]" />
-      <XmasLights count={14} className="fixed right-0 top-10 z-50 w-[calc(50%-5.5rem)] md:w-[calc(50%-7.5rem)]" />
+      {/* Navidad: guirnalda de punta a punta colgando del borde de abajo del
+          banner. El Navbar le deja lugar arriba durante el evento (ver su
+          `event:pt-*`), así no le tapa el gorrito al logo. */}
+      <XmasLights className="fixed inset-x-0 top-10 z-50 h-8" />
 
       {/* Spacer en flujo normal — empuja el contenido de la página hacia abajo */}
       <div aria-hidden="true" className="h-10 w-full" />

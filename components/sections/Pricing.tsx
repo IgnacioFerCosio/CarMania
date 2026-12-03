@@ -304,7 +304,7 @@ export function Pricing({
             queda antes de la unidad suelta (order-3 vs order-4), en desktop ocupa toda la fila de abajo. */}
         {x6 && (
           <li className="relative order-3 hidden overflow-visible rounded-3xl event:block border border-cyber-500/60 bg-ink-900 shadow-[0_30px_80px_-30px_rgb(var(--cyber-glow)/0.55)] md:order-1 md:col-span-3 md:mt-4">
-            <XmasLights count={22} className="absolute inset-x-6 -top-2.5 z-[5]" />
+            <XmasLights className="absolute inset-x-6 -top-1.5 z-[5]" />
             <XmasCorner className="absolute -left-3 -top-5 z-10 w-24 sm:-left-5 sm:-top-7 sm:w-32" />
             <div className="pointer-events-none absolute -right-2 -top-6 z-10 rotate-6 sm:-right-3 sm:-top-7">
               <CyberLogo className="h-14 sm:h-16" />
@@ -448,7 +448,7 @@ function BundleImage({
   return (
     <div className="relative my-5">
       {/* Navidad: guirnalda colgada arriba de la foto (sólo en el evento). */}
-      <XmasLights count={9} className="absolute inset-x-2 -top-2 z-10" />
+      <XmasLights className="absolute inset-x-2 -top-1 z-10" />
       <div
         className={`relative aspect-square w-full overflow-hidden rounded-2xl bg-ink-950 ${accent ? 'ring-1 ring-inset ring-accent/30' : 'ring-1 ring-inset ring-ink-800'
           }`}

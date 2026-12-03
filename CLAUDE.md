@@ -109,15 +109,17 @@ presencia web del producto.
   (texto sobre el color: negro en Black Friday, el manual prohíbe blanco sobre
   dorado) y las variables `--cyber-glow`/`--cyber-glow-soft` de las sombras.
   Cambiar de evento = `EVENT_THEME_ID` + nombre, textos y fechas en `CYBER`.
-  Navidad suma decoración propia que sólo aparece con el tema `navidad`:
-  guirnaldas de luces (`XmasLights`, colgadas del banner, el botón y la foto
-  del hero, los packs y las cards de `/tienda`), el logo del evento en SVG con
-  gorrito (`NavidadBadge`), el logo de la marca con gorro apoyado en el techo
-  del auto en el Navbar (`logo-navidad.webp`; la guirnalda del banner va en dos
-  tramos para no taparlo), adornos recortados (`XmasCorner` / `XmasCane`, en
-  `public/navidad/`: pino con bolas y bastón de caramelo) y fotos navideñas de
-  los packs (`eventImage` en bundles y en `STORE_PRODUCTS`; el x1 del soporte
-  es de Gemini, el resto son las fotos originales con el adorno encima).
+  Navidad suma decoración propia que sólo aparece con el tema `navidad`, toda
+  hecha con Gemini y recortada en `public/navidad/`: la guirnalda de focos
+  cálidos (`XmasLights`, una foto de un tramo que se repite en `repeat-x`;
+  de punta a punta bajo el banner, y arriba de la foto del hero, los packs y
+  las cards de `/tienda`; el Navbar crece `event:pt-8` para que no tape el
+  logo), el logo de la marca con gorro (`logo-navidad.webp`, una sola imagen),
+  el logo del evento en SVG con gorrito (`NavidadBadge`), la esquina de pino
+  (`XmasCorner`), los regalos (`XmasGifts`) y las fotos navideñas de los packs
+  (`eventImage` en bundles y en `STORE_PRODUCTS`; todas de Gemini salvo el x3
+  del soporte, que es la original con el pino encima). Nada de bastones de
+  caramelo ni luces de colores: a Ignacio no le gustan.
   `CYBER.logo` en `null` dibuja un logo de texto (`EventMark`); el archivo va en
   `public/cyber/`. Fases: "Termina en" hasta `endsAt` y "Extensión" hasta
   `extensionEndsAt` (opcional, `null` = sin extensión). La cuenta del banner es
