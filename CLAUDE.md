@@ -109,12 +109,11 @@ presencia web del producto.
   (texto sobre el color: negro en Black Friday, el manual prohíbe blanco sobre
   dorado) y las variables `--cyber-glow`/`--cyber-glow-soft` de las sombras.
   Cambiar de evento = `EVENT_THEME_ID` + nombre, textos y fechas en `CYBER`.
-  Navidad suma decoración propia que sólo aparece con el tema `navidad`, toda
-  hecha con Gemini y recortada en `public/navidad/`: la guirnalda de focos
-  cálidos (`XmasLights`, una foto de un tramo que se repite en `repeat-x`;
-  de punta a punta bajo el banner, y arriba de la foto del hero, los packs y
-  las cards de `/tienda`; el Navbar crece `event:pt-8` para que no tape el
-  logo), el logo de la marca con gorro (`logo-navidad.webp`, una sola imagen),
+  Navidad suma decoración propia que sólo aparece con el tema `navidad`, en
+  `public/navidad/` (las fotos, de Gemini y recortadas): la cortina de luces
+  cálidas minimalista (`XmasLights`, dos SVG en `repeat-x`: de punta a punta
+  bajo el banner, y arriba de la foto del hero y de las cards de `/tienda`;
+  los packs no llevan, quedaban recargados), la nieve sutil (`XmasSnow`), el logo de la marca con gorro (`logo-navidad.webp`, una sola imagen),
   el logo del evento en SVG con gorrito (`NavidadBadge`), la esquina de pino
   (`XmasCorner`), los regalos (`XmasGifts`) y las fotos navideñas de los packs
   (`eventImage` en bundles y en `STORE_PRODUCTS`; todas de Gemini salvo el x3

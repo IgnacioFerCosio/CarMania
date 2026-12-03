@@ -77,6 +77,15 @@ const config: Config = {
           '0%, 100%': { transform: 'scale(1)' },
           '50%': { transform: 'scale(1.08)' },
         },
+        // Navidad (XmasLights / XmasSnow): sólo opacity y transform, en el compositor.
+        'xmas-twinkle': {
+          '0%, 100%': { opacity: '1' },
+          '50%': { opacity: '0.25' },
+        },
+        'xmas-snow': {
+          from: { transform: 'translateY(0)' },
+          to: { transform: 'translateY(300px)' },
+        },
         'spin-slow': {
           from: { transform: 'rotate(0deg)' },
           to: { transform: 'rotate(360deg)' },
@@ -91,6 +100,9 @@ const config: Config = {
         'fade-up': 'fade-up 0.5s ease-out both',
         'marquee': 'marquee 30s linear infinite',
         'spin-slow': 'spin-slow 18s linear infinite',
+        'xmas-twinkle': 'xmas-twinkle 3.2s ease-in-out infinite',
+        'xmas-snow': 'xmas-snow 14s linear infinite',
+        'xmas-snow-slow': 'xmas-snow 22s linear infinite',
       },
     },
   },

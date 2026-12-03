@@ -1,34 +1,59 @@
 /**
- * Decoración de Navidad: guirnalda de luces, esquina de pino y regalos.
+ * Decoración de Navidad: cortina de luces, nieve, esquina de pino y regalos.
  *
  * Sólo se dibuja si el tema activo es `navidad` (lib/event-theme.ts) y se ve
  * únicamente en las fechas del evento (`hidden event:block`, ver
  * EventSwitch). Con el evento apagado en config no llega ni al HTML.
  *
- * Todo sale de fotos hechas con Gemini y recortadas (en /public/navidad/):
- * - `guirnalda.webp`: un tramo de guirnalda real de mini focos cálidos (tres
- *   focos, cable negro) que empalma consigo mismo, así se repite en `repeat-x`
- *   a cualquier ancho sin cortes. El brillo es alfa, no blend: se ve igual
- *   sobre el header oscuro que sobre una foto.
- * - `adorno-pino.webp`: rama de pino con esferas y acebo para una esquina.
- * - `regalos.webp` (pila de tres) y `regalo.webp` (uno solo).
+ * - `XmasLights`: cortina de luces minimalista (como las de los aleros): un
+ *   cable fino y tiras de distinto largo con micro LEDs cálidos. Son dos SVG
+ *   que se repiten en `repeat-x` (`cortina.svg` y `cortina-brillo.svg`, éste
+ *   con unos pocos LEDs que titilan lento). No agranda nada: cuelga encima.
+ * - `XmasSnow`: nieve muy sutil, puntos chicos que caen lento. Animación de
+ *   `transform` (compositor) y quieta con prefers-reduced-motion.
+ * - `adorno-pino.webp` y `regalos.webp`: fotos de Gemini recortadas.
  *
- * El que los usa los posiciona (`className`, normalmente `absolute`) y les da
- * el ancho (o el alto, a la guirnalda); nada de esto captura clics.
+ * El que los usa los posiciona (`className`, normalmente `absolute`/`fixed`)
+ * y les da el ancho; nada de esto captura clics.
  */
 import { CYBER } from '@/lib/config';
 import { EVENT_THEME_ID } from '@/lib/event-theme';
 
 export const XMAS_DECOR = CYBER.enabled && EVENT_THEME_ID === 'navidad';
 
-/** Guirnalda: por defecto 28px de alto; se cambia con `h-*` en `className`. */
+/** Cortina de luces: 30px de alto (el tile del SVG); `className` la posiciona y le da el ancho. */
 export function XmasLights({ className = '' }: { className?: string }) {
   if (!XMAS_DECOR) return null;
   return (
-    <div
-      aria-hidden="true"
-      className={`pointer-events-none hidden h-7 bg-[url('/navidad/guirnalda.webp')] bg-[length:auto_100%] bg-repeat-x event:block ${className}`}
-    />
+    <div aria-hidden="true" className={`pointer-events-none hidden h-[30px] event:block ${className}`}>
+      <div className="absolute inset-0 bg-[url('/navidad/cortina.svg')] bg-repeat-x" />
+      <div className="absolute inset-0 animate-xmas-twinkle bg-[url('/navidad/cortina-brillo.svg')] bg-repeat-x motion-reduce:animate-none" />
+    </div>
+  );
+}
+
+/** Nieve sutil sobre toda la pantalla (va una sola vez, en el banner). */
+export function XmasSnow() {
+  if (!XMAS_DECOR) return null;
+  const flakes = (size: number, alpha: number) =>
+    [
+      [23, 41], [71, 12], [118, 77], [162, 33], [204, 95], [251, 58],
+      [37, 139], [96, 181], [143, 122], [189, 166], [236, 210], [12, 233],
+      [64, 262], [131, 248], [219, 281], [178, 291],
+    ]
+      .map(([x, y]) => `radial-gradient(${size}px ${size}px at ${x}px ${y}px, rgb(255 255 255 / ${alpha}), transparent)`)
+      .join(',');
+  return (
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[45] hidden overflow-hidden event:block">
+      <div
+        className="absolute inset-x-0 -top-[300px] h-[calc(100%+300px)] animate-xmas-snow motion-reduce:animate-none"
+        style={{ backgroundImage: flakes(1.6, 0.5), backgroundSize: '260px 300px' }}
+      />
+      <div
+        className="absolute inset-x-0 -top-[300px] h-[calc(100%+300px)] animate-xmas-snow-slow motion-reduce:animate-none"
+        style={{ backgroundImage: flakes(2.4, 0.35), backgroundSize: '330px 300px', backgroundPosition: '90px 40px' }}
+      />
+    </div>
   );
 }
 
@@ -54,11 +79,7 @@ export function XmasCorner({ className = '', mirror = false }: { className?: str
   return <Decor src="/navidad/adorno-pino.webp" width={360} height={349} className={`${mirror ? '-scale-x-100' : ''} ${className}`} />;
 }
 
-/** Regalos envueltos con los colores de la marca: `pila` (tres) o `uno`. */
-export function XmasGifts({ className = '', variant = 'pila' }: { className?: string; variant?: 'pila' | 'uno' }) {
-  return variant === 'pila' ? (
-    <Decor src="/navidad/regalos.webp" width={320} height={371} className={className} />
-  ) : (
-    <Decor src="/navidad/regalo.webp" width={320} height={257} className={className} />
-  );
+/** Pila de tres regalos envueltos con los colores de la marca. */
+export function XmasGifts({ className = '' }: { className?: string }) {
+  return <Decor src="/navidad/regalos.webp" width={320} height={371} className={className} />;
 }

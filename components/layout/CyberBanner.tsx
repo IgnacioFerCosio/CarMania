@@ -28,7 +28,7 @@ import { CYBER } from '@/lib/config';
 import { cyberTargetOf } from '@/lib/cyber';
 import { useCyberPhase } from './useCyberPhase';
 import { EventMark } from '@/components/ui/CyberLogo';
-import { XmasLights } from '@/components/ui/XmasLights';
+import { XmasLights, XmasSnow } from '@/components/ui/XmasLights';
 
 function pad(n: number) {
   return String(n).padStart(2, '0');
@@ -166,10 +166,10 @@ export function CyberBanner({ href = '#pricing' }: { href?: string } = {}) {
         </span>
       </a>
 
-      {/* Navidad: guirnalda de punta a punta colgando del borde de abajo del
-          banner. El Navbar le deja lugar arriba durante el evento (ver su
-          `event:pt-*`), así no le tapa el gorrito al logo. */}
-      <XmasLights className="fixed inset-x-0 top-10 z-50 h-8" />
+      {/* Navidad: cortina de luces de punta a punta, colgando del borde de
+          abajo del banner, y la nieve sutil de toda la página. */}
+      <XmasLights className="fixed inset-x-0 top-10 z-50" />
+      <XmasSnow />
 
       {/* Spacer en flujo normal — empuja el contenido de la página hacia abajo */}
       <div aria-hidden="true" className="h-10 w-full" />

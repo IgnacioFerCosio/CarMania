@@ -137,7 +137,7 @@ export function Hero({
 
           {/* Columna derecha — media slot grande */}
           <div className="relative order-1 md:order-2">
-            <XmasLights className="absolute inset-x-3 -top-1 z-10" />
+            <XmasLights className="absolute inset-x-3 top-0 z-10" />
             <XmasCorner className="absolute -left-3 -top-4 z-20 w-24 sm:-left-5 sm:-top-6 sm:w-36" />
             <XmasGifts className="absolute -bottom-5 -left-3 z-20 w-20 sm:-left-6 sm:w-28" />
             <HeroMedia media={heroMedia} override={media} />

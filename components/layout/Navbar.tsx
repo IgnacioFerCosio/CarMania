@@ -80,9 +80,7 @@ export function Navbar({
       // propio, el header queda atrás por orden del DOM y el panel desaparece
       // bajo el hero. Escala del proyecto: drawer 60/61, banner 50, flotantes
       // 40/30.
-      // Navidad: en el evento el header crece arriba (`event:pt-8`) para que
-      // la guirnalda del banner cuelgue en ese hueco y no tape el logo.
-      className={`relative z-40 border-b border-ink-800/80 bg-[#24262A] backdrop-blur supports-[backdrop-filter]:bg-[#24262A] ${XMAS_DECOR ? 'event:pt-8' : ''}`}
+      className="relative z-40 border-b border-ink-800/80 bg-[#24262A] backdrop-blur supports-[backdrop-filter]:bg-[#24262A]"
     >
       <div className="mx-auto grid h-12 max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 sm:gap-4 sm:px-4 md:h-16 md:px-6">
         {/* Hamburguesa (abajo de xl) */}
