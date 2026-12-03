@@ -78,9 +78,15 @@ const config: Config = {
           '50%': { transform: 'scale(1.08)' },
         },
         // Navidad (XmasLights / XmasSnow): sólo opacity y transform, en el compositor.
+        // Prende y apaga con cortes irregulares, no una onda pareja.
         'xmas-twinkle': {
-          '0%, 100%': { opacity: '1' },
-          '50%': { opacity: '0.25' },
+          '0%, 18%': { opacity: '1' },
+          '24%, 41%': { opacity: '0.08' },
+          '47%, 63%': { opacity: '1' },
+          '67%': { opacity: '0.4' },
+          '71%, 88%': { opacity: '1' },
+          '93%, 97%': { opacity: '0.08' },
+          '100%': { opacity: '1' },
         },
         'xmas-snow': {
           from: { transform: 'translateY(0)' },

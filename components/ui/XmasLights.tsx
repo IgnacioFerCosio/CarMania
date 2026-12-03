@@ -6,9 +6,11 @@
  * EventSwitch). Con el evento apagado en config no llega ni al HTML.
  *
  * - `XmasLights`: cortina de luces minimalista (como las de los aleros): un
- *   cable fino y tiras de distinto largo con micro LEDs cálidos. Son dos SVG
- *   que se repiten en `repeat-x` (`cortina.svg` y `cortina-brillo.svg`, éste
- *   con unos pocos LEDs que titilan lento). No agranda nada: cuelga encima.
+ *   cable fino y tiras de distinto largo con micro LEDs cálidos. Son SVG que
+ *   se repiten en `repeat-x`: `cortina.svg` (cable, tiras y unos LEDs fijos)
+ *   y `cortina-1..4.svg`, cuatro grupos de LEDs que se prenden y se apagan
+ *   cada uno a su ritmo, así el titileo sale disparejo. No agranda nada:
+ *   cuelga encima.
  * - `XmasSnow`: nieve muy sutil, puntos chicos que caen lento. Animación de
  *   `transform` (compositor) y quieta con prefers-reduced-motion.
  * - `adorno-pino.webp` y `regalos.webp`: fotos de Gemini recortadas.
@@ -21,13 +23,27 @@ import { EVENT_THEME_ID } from '@/lib/event-theme';
 
 export const XMAS_DECOR = CYBER.enabled && EVENT_THEME_ID === 'navidad';
 
+/** Grupos de LEDs que titilan: [archivo, duración, desfase] (rutas enteras: check:assets las lee) (duraciones sin múltiplo común). */
+const BLINK = [
+  ['/navidad/cortina-1.svg', '2.9s', '-0.4s'],
+  ['/navidad/cortina-2.svg', '4.3s', '-1.7s'],
+  ['/navidad/cortina-3.svg', '3.7s', '-2.6s'],
+  ['/navidad/cortina-4.svg', '5.3s', '-0.9s'],
+] as const;
+
 /** Cortina de luces: 30px de alto (el tile del SVG); `className` la posiciona y le da el ancho. */
 export function XmasLights({ className = '' }: { className?: string }) {
   if (!XMAS_DECOR) return null;
   return (
     <div aria-hidden="true" className={`pointer-events-none hidden h-[30px] event:block ${className}`}>
       <div className="absolute inset-0 bg-[url('/navidad/cortina.svg')] bg-repeat-x" />
-      <div className="absolute inset-0 animate-xmas-twinkle bg-[url('/navidad/cortina-brillo.svg')] bg-repeat-x motion-reduce:animate-none" />
+      {BLINK.map(([src, dur, delay]) => (
+        <div
+          key={src}
+          className="absolute inset-0 animate-xmas-twinkle bg-repeat-x motion-reduce:animate-none"
+          style={{ backgroundImage: `url('${src}')`, animationDuration: dur, animationDelay: delay }}
+        />
+      ))}
     </div>
   );
 }
