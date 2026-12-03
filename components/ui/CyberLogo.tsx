@@ -157,8 +157,8 @@ function NavidadBadge({ className }: { className: string }) {
           <stop offset="1" stopColor="#A8851C" />
         </linearGradient>
         <linearGradient id={goldText} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#FFF3C4" />
-          <stop offset="1" stopColor="#C9A227" />
+          <stop offset="0" stopColor="#FFF8DE" />
+          <stop offset="1" stopColor="#F2C74A" />
         </linearGradient>
         <linearGradient id={green} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#13683F" />
@@ -178,16 +178,21 @@ function NavidadBadge({ className }: { className: string }) {
           strokeWidth="5"
           strokeLinejoin="miter"
         />
-        {/* Corrido a la derecha: a la izquierda cuelga el gorro, que en mobile
-            (badge de ~55px) tapaba la N y se leía como una mancha. */}
+        {/* Corrido a la derecha y sin apretar las letras (textLength cerca
+            del ancho natural): a la izquierda cuelga el gorro, que en mobile
+            (badge de ~55px) tapaba la N. Relleno claro con contorno oscuro
+            para que se lea chico sobre el verde. */}
         <text
-          x="128"
-          y="68"
+          x="126"
+          y="69"
           textAnchor="middle"
-          textLength="132"
+          textLength="148"
           lengthAdjust="spacingAndGlyphs"
           fill={`url(#${goldText})`}
-          fontSize="42"
+          stroke="#062A17"
+          strokeWidth="3"
+          paintOrder="stroke"
+          fontSize="40"
           fontWeight="900"
           fontStyle="italic"
         >
@@ -213,7 +218,7 @@ function NavidadBadge({ className }: { className: string }) {
         {sparkle(208, 52, 4)}
         {sparkle(150, 136, 5)}
         {/* Gorrito de Papá Noel colgado de la esquina de arriba a la izquierda */}
-        <g transform="translate(-2 2) rotate(-22 34 30) scale(0.9)">
+        <g transform="translate(-4 -1) rotate(-24 34 30) scale(0.82)">
           <path d="M14 36 C18 14 38 2 58 8 C66 11 72 20 74 30 C64 22 52 22 46 30 Z" fill="#D70707" />
           <path d="M14 36 C18 14 38 2 58 8 C50 10 42 18 40 30 Z" fill="#F23A2E" opacity="0.55" />
           <rect x="8" y="30" width="46" height="13" rx="6.5" fill="#FFFFFF" />
