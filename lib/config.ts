@@ -427,6 +427,7 @@ export const STORE_PRODUCTS: readonly StoreProduct[] = [
     blurb:
       'Se abre como un paraguas y cubre todo el parabrisas en 3 segundos. Bloquea los UV y mantiene el interior fresco.',
     image: '/parasol/hero/parasol-hero-oscuro.webp',
+    eventImage: '/parasol/bundles/ParasolX1-navidad.webp',
     href: '/parasol',
     fallbackPrice: 44990, // espejo de PARASOL.fallbackPricing.price
     specTag: 'ABRE EN 3 SEGUNDOS',

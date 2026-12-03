@@ -111,10 +111,9 @@ presencia web del producto.
   Cambiar de evento = `EVENT_THEME_ID` + nombre, textos y fechas en `CYBER`.
   Navidad suma decoración propia que sólo aparece con el tema `navidad`, en
   `public/navidad/` (las fotos, de Gemini y recortadas): la cortina de luces
-  cálidas minimalista (`XmasLights`, SVG en `repeat-x` con cuatro grupos de
-  LEDs que titilan a distinto ritmo: de punta a punta bajo el banner y arriba
-  de las cards de `/tienda`; ni la foto del hero ni los packs llevan, quedaban
-  recargados), la nieve sutil (`XmasSnow`), el logo de la marca con gorro (`logo-navidad.webp`, una sola imagen),
+  cálidas minimalista (`XmasLights`, un tile SVG de 1080px en `repeat-x` con
+  seis grupos de LEDs al azar que titilan a distinto ritmo; sólo de punta a
+  punta bajo el banner: fotos, packs y cards no llevan, quedaban recargados), la nieve sutil (`XmasSnow`), el logo de la marca con gorro (`logo-navidad.webp`, una sola imagen),
   el logo del evento en SVG con gorrito (`NavidadBadge`), la esquina de pino
   (`XmasCorner`), los regalos (`XmasGifts`) y las fotos navideñas de los packs
   (`eventImage` en bundles y en `STORE_PRODUCTS`; todas de Gemini, a 800px).

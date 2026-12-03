@@ -8,7 +8,7 @@
  * - `XmasLights`: cortina de luces minimalista (como las de los aleros): un
  *   cable fino y tiras de distinto largo con micro LEDs cálidos. Son SVG que
  *   se repiten en `repeat-x`: `cortina.svg` (cable, tiras y unos LEDs fijos)
- *   y `cortina-1..4.svg`, cuatro grupos de LEDs que se prenden y se apagan
+ *   y `cortina-1..6.svg`, seis grupos de LEDs que se prenden y se apagan
  *   cada uno a su ritmo, así el titileo sale disparejo. No agranda nada:
  *   cuelga encima.
  * - `XmasSnow`: nieve muy sutil, puntos chicos que caen lento. Animación de
@@ -23,12 +23,19 @@ import { EVENT_THEME_ID } from '@/lib/event-theme';
 
 export const XMAS_DECOR = CYBER.enabled && EVENT_THEME_ID === 'navidad';
 
-/** Grupos de LEDs que titilan: [archivo, duración, desfase] (rutas enteras: check:assets las lee) (duraciones sin múltiplo común). */
+/**
+ * Grupos de LEDs que titilan: [archivo, animación, duración, desfase]. El
+ * tile mide 1080px y cada LED cae en un grupo al azar; seis grupos con
+ * duraciones sin múltiplo común y dos patrones de prendido/apagado hacen que
+ * no se note la repetición. Rutas enteras: check:assets las lee.
+ */
 const BLINK = [
-  ['/navidad/cortina-1.svg', '4.6s', '-0.6s'],
-  ['/navidad/cortina-2.svg', '6.9s', '-2.7s'],
-  ['/navidad/cortina-3.svg', '5.9s', '-4.1s'],
-  ['/navidad/cortina-4.svg', '8.5s', '-1.4s'],
+  ['/navidad/cortina-1.svg', 'animate-xmas-twinkle', '4.6s', '-0.6s'],
+  ['/navidad/cortina-2.svg', 'animate-xmas-twinkle-b', '6.9s', '-2.7s'],
+  ['/navidad/cortina-3.svg', 'animate-xmas-twinkle', '5.9s', '-4.1s'],
+  ['/navidad/cortina-4.svg', 'animate-xmas-twinkle-b', '8.5s', '-1.4s'],
+  ['/navidad/cortina-5.svg', 'animate-xmas-twinkle', '7.7s', '-5.3s'],
+  ['/navidad/cortina-6.svg', 'animate-xmas-twinkle-b', '5.3s', '-3.2s'],
 ] as const;
 
 /** Cortina de luces: 30px de alto (el tile del SVG); `className` la posiciona y le da el ancho. */
@@ -37,10 +44,10 @@ export function XmasLights({ className = '' }: { className?: string }) {
   return (
     <div aria-hidden="true" className={`pointer-events-none hidden h-[30px] event:block ${className}`}>
       <div className="absolute inset-0 bg-[url('/navidad/cortina.svg')] bg-repeat-x" />
-      {BLINK.map(([src, dur, delay]) => (
+      {BLINK.map(([src, anim, dur, delay]) => (
         <div
           key={src}
-          className="absolute inset-0 animate-xmas-twinkle bg-repeat-x motion-reduce:animate-none"
+          className={`absolute inset-0 bg-repeat-x motion-reduce:animate-none ${anim}`}
           style={{ backgroundImage: `url('${src}')`, animationDuration: dur, animationDelay: delay }}
         />
       ))}

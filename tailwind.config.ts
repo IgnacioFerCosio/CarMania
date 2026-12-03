@@ -88,6 +88,14 @@ const config: Config = {
           '93%, 97%': { opacity: '0.08' },
           '100%': { opacity: '1' },
         },
+        'xmas-twinkle-b': {
+          '0%, 9%': { opacity: '0.08' },
+          '14%, 37%': { opacity: '1' },
+          '41%': { opacity: '0.5' },
+          '45%, 52%': { opacity: '1' },
+          '57%, 79%': { opacity: '0.08' },
+          '84%, 100%': { opacity: '1' },
+        },
         'xmas-snow': {
           from: { transform: 'translateY(0)' },
           to: { transform: 'translateY(300px)' },
@@ -107,6 +115,7 @@ const config: Config = {
         'marquee': 'marquee 30s linear infinite',
         'spin-slow': 'spin-slow 18s linear infinite',
         'xmas-twinkle': 'xmas-twinkle 3.2s ease-in-out infinite',
+        'xmas-twinkle-b': 'xmas-twinkle-b 3.2s ease-in-out infinite',
         'xmas-snow': 'xmas-snow 14s linear infinite',
         'xmas-snow-slow': 'xmas-snow 22s linear infinite',
       },
