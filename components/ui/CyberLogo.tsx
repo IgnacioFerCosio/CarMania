@@ -142,7 +142,7 @@ function NavidadBadge({ className }: { className: string }) {
   );
   return (
     <svg
-      viewBox="0 0 220 150"
+      viewBox="-16 -16 252 176"
       width={220}
       height={150}
       role="img"
@@ -178,12 +178,13 @@ function NavidadBadge({ className }: { className: string }) {
           strokeWidth="5"
           strokeLinejoin="miter"
         />
-        {/* Corrido a la derecha y sin apretar las letras (textLength cerca
-            del ancho natural): a la izquierda cuelga el gorro, que en mobile
-            (badge de ~55px) tapaba la N. Relleno claro con contorno oscuro
-            para que se lea chico sobre el verde. */}
+        {/* Centrado en la placa y sin apretar las letras (textLength cerca
+            del ancho natural); el gorro va afuera de la esquina para no tapar
+            la N. Relleno claro con contorno oscuro para que se lea chico sobre
+            el verde. En la web se ve la imagen de CYBER.logo (este SVG
+            rasterizado), porque Safari ignora textLength. */}
         <text
-          x="126"
+          x="110"
           y="69"
           textAnchor="middle"
           textLength="148"
@@ -218,7 +219,7 @@ function NavidadBadge({ className }: { className: string }) {
         {sparkle(208, 52, 4)}
         {sparkle(150, 136, 5)}
         {/* Gorrito de Papá Noel colgado de la esquina de arriba a la izquierda */}
-        <g transform="translate(-4 -1) rotate(-24 34 30) scale(0.82)">
+        <g transform="translate(-14 -12) rotate(-24 34 30) scale(0.82)">
           <path d="M14 36 C18 14 38 2 58 8 C66 11 72 20 74 30 C64 22 52 22 46 30 Z" fill="#D70707" />
           <path d="M14 36 C18 14 38 2 58 8 C50 10 42 18 40 30 Z" fill="#F23A2E" opacity="0.55" />
           <rect x="8" y="30" width="46" height="13" rx="6.5" fill="#FFFFFF" />

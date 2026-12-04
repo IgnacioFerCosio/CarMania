@@ -167,7 +167,7 @@ export const CYBER = {
    * Chrome: en Safari de iPhone el texto SVG ignora `textLength` y "NAVIDAD"
    * salía más ancha, tapada por el gorro y cortada ("IAVIDAL").
    */
-  logo: { src: '/cyber/navidad-badge.webp', width: 360, height: 228 } as {
+  logo: { src: '/cyber/navidad-badge.webp', width: 360, height: 217 } as {
     src: string;
     width: number;
     height: number;
