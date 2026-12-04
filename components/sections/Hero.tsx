@@ -14,7 +14,7 @@
  */
 import { CYBER, PAYMENT_LOGOS } from '@/lib/config';
 import { CyberEyebrow } from '@/components/ui/CyberEyebrow';
-import { XmasCorner, XmasGifts, XmasSnowDrift } from '@/components/ui/XmasLights';
+import { XmasCorner, XmasGifts, XmasReindeer, XmasSleigh, XmasSnowDrift, XmasSnowman } from '@/components/ui/XmasLights';
 import { SOPORTE } from '@/lib/landings/soporte';
 import type { LandingConfig } from '@/lib/landings/types';
 import { Icon } from '@/components/ui/Icon';
@@ -144,7 +144,12 @@ export function Hero({
         </div>
       </div>
 
-      {/* Nieve acumulada contra el borde de abajo. */}
+      {/* Nieve acumulada contra el borde de abajo, con un muñeco de nieve y el
+          reno tirando del trineo. Van antes del montículo: la nieve les tapa
+          los pies. */}
+      <XmasSnowman className="absolute bottom-1 left-[6%] w-9 sm:bottom-2 sm:w-12 md:left-[4%] md:w-14" />
+      <XmasReindeer className="absolute bottom-1 right-[calc(4%+3.25rem)] w-9 sm:bottom-2 sm:right-[calc(4%+4.5rem)] sm:w-12 md:w-14" />
+      <XmasSleigh className="absolute bottom-0.5 right-[4%] w-12 sm:bottom-1.5 sm:w-16 md:w-[4.5rem]" />
       <XmasSnowDrift className="absolute inset-x-0 bottom-0 h-7 sm:h-10 md:h-12" />
     </section>
   );

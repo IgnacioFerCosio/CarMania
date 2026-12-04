@@ -144,6 +144,21 @@ export function XmasSnowDrift({ className = '' }: { className?: string }) {
   );
 }
 
+/** Muñeco de nieve con bufanda roja (va parado en el montículo del hero). */
+export function XmasSnowman({ className = '' }: { className?: string }) {
+  return <Decor src="/navidad/muneco-nieve.webp" width={145} height={200} className={className} />;
+}
+
+/** Reno mirando a la izquierda: delante del trineo, parece que lo tira. */
+export function XmasReindeer({ className = '' }: { className?: string }) {
+  return <Decor src="/navidad/reno.webp" width={152} height={210} className={className} />;
+}
+
+/** Trineo rojo con regalos. */
+export function XmasSleigh({ className = '' }: { className?: string }) {
+  return <Decor src="/navidad/trineo.webp" width={181} height={140} className={className} />;
+}
+
 /** Pila de tres regalos envueltos con los colores de la marca. */
 export function XmasGifts({ className = '' }: { className?: string }) {
   return <Decor src="/navidad/regalos.webp" width={320} height={371} className={className} />;

@@ -117,7 +117,8 @@ presencia web del producto.
   el logo del evento en SVG con gorrito (`NavidadBadge`), la esquina de pino
   (`XmasCorner`), los regalos (`XmasGifts`), la nieve acumulada (`XmasSnowCap`
   sobre el borde de arriba de packs y cards de `/tienda`, un SVG por ancho de
-  card porque se estira; `XmasSnowDrift` al pie del hero) y las fotos navideñas de los packs
+  card porque se estira; `XmasSnowDrift` al pie del hero, con muñeco de nieve, reno y trineo parados
+  encima: `XmasSnowman`, `XmasReindeer`, `XmasSleigh`) y las fotos navideñas de los packs
   (`eventImage` en bundles y en `STORE_PRODUCTS`; todas de Gemini, a 800px).
   Las fotos van exportadas al tamaño en que se ven (logo 480px, pino 300px,
   regalos 240px), porque en Cloudflare `/_next/image` devuelve el original. Nada de bastones de
