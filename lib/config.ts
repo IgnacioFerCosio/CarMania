@@ -163,8 +163,11 @@ export const CYBER = {
    * `public/cyber/` (ya excluida en `_routes.json`), exportado a ~2x del alto
    * en que se ve (h-16 → 128 px de alto alcanza). El del Cyber era
    * `{ src: '/cyber/cyber-week-logo-sm.webp', width: 160, height: 118 }`.
+   * Navidad usa una imagen del badge SVG (`NavidadBadge`) rasterizado en
+   * Chrome: en Safari de iPhone el texto SVG ignora `textLength` y "NAVIDAD"
+   * salía más ancha, tapada por el gorro y cortada ("IAVIDAL").
    */
-  logo: null as {
+  logo: { src: '/cyber/navidad-badge.webp', width: 360, height: 228 } as {
     src: string;
     width: number;
     height: number;
