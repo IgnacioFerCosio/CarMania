@@ -102,6 +102,48 @@ export function XmasCorner({ className = '', mirror = false }: { className?: str
   return <Decor src="/navidad/adorno-pino.webp" width={360} height={349} className={`${mirror ? '-scale-x-100' : ''} ${className}`} />;
 }
 
+/**
+ * Nieve acumulada sobre el borde de arriba de una card. El SVG se estira a lo
+ * ancho (`preserveAspectRatio="none"`), por eso hay tres, uno por ancho de
+ * card: `sm` las de /tienda, `md` los packs y `lg` la card ancha del x6. La
+ * línea del borde queda a la mitad del alto: el que lo usa lo sube con un
+ * `-top-*` de la mitad. Quieta: no cuesta nada.
+ */
+const SNOW_CAP = {
+  sm: ['/navidad/nieve-capa-chica.svg', 220, 24],
+  md: ['/navidad/nieve-capa.svg', 380, 28],
+  lg: ['/navidad/nieve-capa-ancha.svg', 1100, 32],
+} as const;
+
+export function XmasSnowCap({ size = 'md', className = '' }: { size?: keyof typeof SNOW_CAP; className?: string }) {
+  if (!XMAS_DECOR) return null;
+  const [src, width, height] = SNOW_CAP[size];
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={src}
+      alt=""
+      aria-hidden="true"
+      width={width}
+      height={height}
+      loading="lazy"
+      decoding="async"
+      className={`pointer-events-none hidden select-none event:block ${className}`}
+    />
+  );
+}
+
+/** Montículo de nieve contra el borde de abajo de una sección (se repite a lo ancho). */
+export function XmasSnowDrift({ className = '' }: { className?: string }) {
+  if (!XMAS_DECOR) return null;
+  return (
+    <div
+      aria-hidden="true"
+      className={`pointer-events-none hidden bg-[url('/navidad/nieve-monticulo.svg')] bg-[length:auto_100%] bg-bottom bg-repeat-x event:block ${className}`}
+    />
+  );
+}
+
 /** Pila de tres regalos envueltos con los colores de la marca. */
 export function XmasGifts({ className = '' }: { className?: string }) {
   return <Decor src="/navidad/regalos.webp" width={320} height={371} className={className} />;

@@ -22,6 +22,7 @@ import { CYBER, isPublished, type StoreProduct } from '@/lib/config';
 import { Icon } from '@/components/ui/Icon';
 import { CyberLogo } from '@/components/ui/CyberLogo';
 import { EventSwitch } from '@/components/ui/EventSwitch';
+import { XmasSnowCap, XMAS_DECOR } from '@/components/ui/XmasLights';
 
 /** Píldora chica de tag. Compartida por las dos cards. */
 function Tag({
@@ -151,11 +152,24 @@ export function ProductCard({
     </>
   );
 
-  return published ? (
+  const card = published ? (
     <Link href={product.href} className={className}>
       {inner}
     </Link>
   ) : (
     <div className={className}>{inner}</div>
+  );
+
+  // Navidad: nieve acumulada sobre el borde de arriba. Va afuera de la card
+  // (que recorta con `overflow-hidden`) y sube con ella en el hover.
+  if (!(cyber && XMAS_DECOR)) return card;
+  return (
+    <div className="group/snow relative grid">
+      {card}
+      <XmasSnowCap
+        size="sm"
+        className="absolute -top-3 left-2.5 h-6 w-[calc(100%-1.25rem)] transition duration-300 group-hover/snow:-translate-y-1"
+      />
+    </div>
   );
 }

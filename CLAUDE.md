@@ -115,7 +115,9 @@ presencia web del producto.
   seis grupos de LEDs al azar que titilan a distinto ritmo; sólo de punta a
   punta bajo el banner: fotos, packs y cards no llevan, quedaban recargados), la nieve sutil (`XmasSnow`), el logo de la marca con gorro (`logo-navidad.webp`, una sola imagen),
   el logo del evento en SVG con gorrito (`NavidadBadge`), la esquina de pino
-  (`XmasCorner`), los regalos (`XmasGifts`) y las fotos navideñas de los packs
+  (`XmasCorner`), los regalos (`XmasGifts`), la nieve acumulada (`XmasSnowCap`
+  sobre el borde de arriba de packs y cards de `/tienda`, un SVG por ancho de
+  card porque se estira; `XmasSnowDrift` al pie del hero) y las fotos navideñas de los packs
   (`eventImage` en bundles y en `STORE_PRODUCTS`; todas de Gemini, a 800px).
   Las fotos van exportadas al tamaño en que se ven (logo 480px, pino 300px,
   regalos 240px), porque en Cloudflare `/_next/image` devuelve el original. Nada de bastones de
