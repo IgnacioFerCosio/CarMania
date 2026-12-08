@@ -92,9 +92,11 @@ presencia web del producto.
 - **Atribución en el carrito:** el carrito lleva atributos ocultos (claves con
   `_`, el cliente no los ve) que Shopify copia a la orden: `_landing` (desde
   dónde se fue a pagar), `_entrada`, `_fuente`, `_campana` y `_sid` (id al azar
-  de la visita, en `sessionStorage`; nunca datos personales). Los arma
-  `lib/atribucion.ts` y los pone `CartProvider` (en `cartCreate` y, si cambian,
-  con `cartAttributesUpdate` en segundo plano). No toca los pixels. Los lee el
+  de la visita, en `sessionStorage`; nunca datos personales). La visita se
+  anota en la primera página; los arma `lib/atribucion.ts` y los pone
+  `CartProvider` (en `cartCreate` y, si cambian, con `cartAttributesUpdate` en
+  segundo plano: un pedido al cambiar de landing con el carrito lleno, ninguno
+  con el carrito vacío). No toca los pixels. Los lee el
   sync de Shopify de carmania-sistema para su página Embudo.
 
 - **Eventos de compra (hoy Navidad 2026, del martes 1/12 00:00 al jueves

@@ -144,6 +144,9 @@ export function CartProvider({
         /* noop */
       }
     }
+    // La visita (entrada y fuente) se anota en la primera página, aunque el
+    // carrito se arme en otra: después el referrer ya es la propia landing.
+    visitaDelNavegador();
   }, []);
 
   // ── Rehidratar el carrito guardado ────────────────────────────────────────
@@ -198,7 +201,8 @@ export function CartProvider({
   // comparación: Shopify los reemplaza todos juntos.
   const attrsEnVuelo = useRef<string | null>(null);
   useEffect(() => {
-    if (!cart) return;
+    // Un carrito vacío no va a pagar: no vale un pedido a Shopify por página.
+    if (!cart || cart.totalQuantity === 0) return;
     const visita = visitaDelNavegador();
     if (!visita) return;
     const deseados = atributosDeseados(visita, window.location.pathname);
