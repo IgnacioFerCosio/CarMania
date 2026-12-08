@@ -99,6 +99,20 @@ presencia web del producto.
   con el carrito vacío). No toca los pixels. Los lee el
   sync de Shopify de carmania-sistema para su página Embudo.
 
+- **Embudo por sesión (beacon `/api/e`):** `lib/embudo.ts` avisa cada paso una
+  sola vez por pestaña y landing, con el mismo `_sid`: `visita` (con la pestaña a
+  la vista), `packs` (`#pricing` en pantalla), `carrito` y `checkout` (desde
+  `track.addToCart` / `track.initiateCheckout`). Lo arranca `CartProvider` en el
+  mount de cada página; sale con `sendBeacon` y no demora nada.
+  `app/api/e/route.ts` (edge) descarta bots y rutas que no están en
+  `LANDINGS_EMBUDO` (el test falla si sumás una landing y no la agregás) y guarda
+  en Workers Analytics Engine: binding **`EMBUDO`** → dataset `carmania_embudo`,
+  en *Settings → Bindings* del proyecto de Pages, **sólo Production**. Sin el
+  binding o fuera de `oferta.carmaniaoficial.com` no guarda; el header
+  `x-embudo: on|off` lo dice. `?interno=1` marca el navegador para no contarlo
+  (`?interno=0` lo desmarca). Lo lee el sync de carmania-sistema
+  (`worker/embudo/beacon.ts`).
+
 - **Eventos de compra (hoy Navidad 2026, del martes 1/12 00:00 al jueves
   24/12 23:59:59, rama `feat/navidad`; antes Black Friday y Cyber Week):** todo cuelga
   del bloque `CYBER` de `lib/config.ts` (el nombre quedó del primer evento).

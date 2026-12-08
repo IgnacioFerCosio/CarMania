@@ -2,7 +2,10 @@
  * Cliente de tracking — Meta Pixel + TikTok Pixel + Klaviyo.
  * Las funciones son safe-by-default: si fbq / ttq / _learnq no existen
  * (ad-blocker, script bloqueado) no rompen nada.
+ *
+ * Además avisa al embudo propio (`lib/embudo.ts`) el carrito y el checkout.
  */
+import { pasoEmbudo } from './embudo';
 
 declare global {
   interface Window {
@@ -82,11 +85,13 @@ export const track = {
   addToCart(p: ProductEventParams) {
     fbqSafe('track', 'AddToCart', { content_type: 'product', currency: 'ARS', ...p });
     ttqTrack('AddToCart', p);
+    pasoEmbudo('carrito', p.value);
   },
 
   initiateCheckout(p: ProductEventParams) {
     fbqSafe('track', 'InitiateCheckout', { content_type: 'product', currency: 'ARS', ...p });
     ttqTrack('InitiateCheckout', p);
+    pasoEmbudo('checkout', p.value);
   },
 
   // ── Klaviyo ──────────────────────────────────────────────────────────────

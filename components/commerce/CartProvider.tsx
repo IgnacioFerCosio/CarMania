@@ -39,6 +39,7 @@ import {
   type Cart,
 } from '@/lib/cart';
 import { atributosDeseados, difieren, visitaDelNavegador } from '@/lib/atribucion';
+import { iniciarEmbudo } from '@/lib/embudo';
 import { getVariantsByIds, type BundleData, type VariantPrice } from '@/lib/shopify';
 import { buildTiers, nextTierOf, type ResolvedTier } from '@/lib/tiers';
 import { crossSellFor, type ResolvedCrossSell } from '@/lib/crossSell';
@@ -148,6 +149,10 @@ export function CartProvider({
     // carrito se arme en otra: después el referrer ya es la propia landing.
     visitaDelNavegador();
   }, []);
+
+  // ── Embudo propio: la visita y "vio los packs" de esta página ─────────────
+  // Cada página monta su propio provider, así que esto corre una vez por página.
+  useEffect(() => iniciarEmbudo(), []);
 
   // ── Rehidratar el carrito guardado ────────────────────────────────────────
   useEffect(() => {
