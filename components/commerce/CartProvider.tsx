@@ -34,9 +34,11 @@ import {
   getCart,
   removeCartLine,
   swapCartLine,
+  updateCartAttributes,
   updateCartLineQuantity,
   type Cart,
 } from '@/lib/cart';
+import { atributosDeseados, difieren, visitaDelNavegador } from '@/lib/atribucion';
 import { getVariantsByIds, type BundleData, type VariantPrice } from '@/lib/shopify';
 import { buildTiers, nextTierOf, type ResolvedTier } from '@/lib/tiers';
 import { crossSellFor, type ResolvedCrossSell } from '@/lib/crossSell';
@@ -188,6 +190,33 @@ export function CartProvider({
     setStoredCount(null); // ya hay carrito real: el número optimista sobra
   }, [cart]);
 
+  // ── De qué landing sale la compra (lib/atribucion.ts) ────────────────────
+  // Cada página monta su provider: cuando el carrito carga acá, se le anota
+  // esta landing en segundo plano. Así, al tocar "Finalizar compra" ya la
+  // tiene y el clic no espera nada. Si falla, la compra sigue igual (sólo se
+  // pierde el dato para el panel). Sólo se pisan los atributos de esta
+  // comparación: Shopify los reemplaza todos juntos.
+  const attrsEnVuelo = useRef<string | null>(null);
+  useEffect(() => {
+    if (!cart) return;
+    const visita = visitaDelNavegador();
+    if (!visita) return;
+    const deseados = atributosDeseados(visita, window.location.pathname);
+    if (!difieren(cart.attributes, deseados)) return;
+    const firma = cart.id + JSON.stringify(deseados);
+    if (attrsEnVuelo.current === firma) return;
+    attrsEnVuelo.current = firma;
+    updateCartAttributes(cart.id, deseados)
+      .then((c) =>
+        // Sólo los atributos: si mientras tanto cambió una línea, ese carrito
+        // es más nuevo que el que devolvió esta llamada.
+        setCart((actual) => (actual && actual.id === c.id ? { ...actual, attributes: c.attributes } : actual)),
+      )
+      .catch(() => {
+        /* sin el dato, la compra sigue igual */
+      });
+  }, [cart]);
+
   // ── Precios vivos: se piden al abrir el drawer ────────────────────────────
   // La página se prerenderiza en el build y Cloudflare no revalida, así que
   // los precios que llegan por props pueden estar viejos. El banner de upsell
@@ -297,7 +326,7 @@ export function CartProvider({
       try {
         const next = cart
           ? await addCartLine(cart.id, variantId, 1)
-          : await createCart(variantId, 1);
+          : await createCart(variantId, 1, atributosDe());
 
         setCart(next);
         safeSet(STORAGE_KEY, next.id);
@@ -481,4 +510,10 @@ function safeRemove(k: string) {
   } catch {
     /* noop */
   }
+}
+
+/** Los atributos de esta visita y esta página, para crear el carrito ya anotado. */
+function atributosDe() {
+  const visita = visitaDelNavegador();
+  return visita ? atributosDeseados(visita, window.location.pathname) : [];
 }

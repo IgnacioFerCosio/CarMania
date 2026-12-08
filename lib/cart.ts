@@ -10,6 +10,7 @@
  * de bundle — para eso está `swapCartLine`, que cambia el merchandiseId.
  */
 import { shopifyFetch } from './shopify';
+import type { Atributo } from './atribucion';
 
 export type CartLine = {
   id: string;
@@ -44,6 +45,8 @@ export type Cart = {
   /** Descuento total aplicado por Shopify (códigos automáticos, etc.). */
   discountTotal: number;
   lines: CartLine[];
+  /** Atributos del carrito (de qué landing sale la compra, ver lib/atribucion.ts). */
+  attributes: Atributo[];
 };
 
 const CART_FRAGMENT = /* GraphQL */ `
@@ -51,6 +54,10 @@ const CART_FRAGMENT = /* GraphQL */ `
     id
     checkoutUrl
     totalQuantity
+    attributes {
+      key
+      value
+    }
     cost {
       subtotalAmount {
         amount
@@ -110,6 +117,7 @@ type RawCart = {
   id: string;
   checkoutUrl: string;
   totalQuantity: number;
+  attributes?: { key: string; value: string | null }[];
   cost: {
     subtotalAmount: { amount: string };
     totalAmount: { amount: string };
@@ -161,6 +169,7 @@ function normalize(raw: RawCart): Cart | null {
         0,
       ),
     })),
+    attributes: (raw.attributes ?? []).map((a) => ({ key: a.key, value: a.value ?? '' })),
   };
 }
 
@@ -174,14 +183,15 @@ function throwOnUserErrors(errs: { message: string }[] | undefined) {
 export async function createCart(
   merchandiseId: string,
   quantity = 1,
+  attributes: Atributo[] = [],
 ): Promise<Cart> {
   const data = await shopifyFetch<{
     cartCreate: { cart: RawCart; userErrors: { message: string }[] };
   }>(
     /* GraphQL */ `
       ${CART_FRAGMENT}
-      mutation CreateCart($lines: [CartLineInput!]!) {
-        cartCreate(input: { lines: $lines }) {
+      mutation CreateCart($lines: [CartLineInput!]!, $attributes: [AttributeInput!]) {
+        cartCreate(input: { lines: $lines, attributes: $attributes }) {
           cart {
             ...CartFields
           }
@@ -191,7 +201,7 @@ export async function createCart(
         }
       }
     `,
-    { lines: [{ merchandiseId, quantity }] },
+    { lines: [{ merchandiseId, quantity }], attributes },
     { revalidate: 0 },
   );
 
@@ -364,6 +374,37 @@ export async function removeCartLine(
 
   throwOnUserErrors(data.cartLinesRemove.userErrors);
   const cart = normalize(data.cartLinesRemove.cart);
+  if (!cart) throw new Error('Shopify no devolvió un carrito.');
+  return cart;
+}
+
+/**
+ * Reemplaza los atributos del carrito (de qué landing sale la compra). Lo
+ * llama el provider en segundo plano; si falla, la compra sigue igual.
+ */
+export async function updateCartAttributes(cartId: string, attributes: Atributo[]): Promise<Cart> {
+  const data = await shopifyFetch<{
+    cartAttributesUpdate: { cart: RawCart; userErrors: { message: string }[] };
+  }>(
+    /* GraphQL */ `
+      ${CART_FRAGMENT}
+      mutation SetAttributes($cartId: ID!, $attributes: [AttributeInput!]!) {
+        cartAttributesUpdate(cartId: $cartId, attributes: $attributes) {
+          cart {
+            ...CartFields
+          }
+          userErrors {
+            message
+          }
+        }
+      }
+    `,
+    { cartId, attributes },
+    { revalidate: 0 },
+  );
+
+  throwOnUserErrors(data.cartAttributesUpdate.userErrors);
+  const cart = normalize(data.cartAttributesUpdate.cart);
   if (!cart) throw new Error('Shopify no devolvió un carrito.');
   return cart;
 }
