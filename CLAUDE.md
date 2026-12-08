@@ -203,8 +203,10 @@ con los precios fallback de `lib/config.ts` en vez de fallar.
   `/public`.** Apuntar un `<video>` a un CDN externo los rompe en
   producción.
 - La CSP permite explícitamente `connect.facebook.net` / `facebook.com`
-  (Meta Pixel), `analytics.tiktok.com` (TikTok Pixel) y `*.myshopify.com` (el
-  `cartCreate` corre client-side).
+  (Meta Pixel), `analytics.tiktok.com` y `analytics-ipv6.tiktokw.us` (TikTok
+  Pixel: el segundo es el que le suma la IPv6 a cada evento para cruzar mejor a
+  los usuarios; sin él la consola tira un error de CSP y TikTok atribuye menos)
+  y `*.myshopify.com` (el `cartCreate` corre client-side).
 - Los dos hosts raros de `connect-src` (`…ecs.us-east-2.on.aws` y
   `…us-central1.run.app`) son el **Conversions API Gateway** del pixel: la
   config del pixel (`connect.facebook.net/signals/config/<id>`, clave
