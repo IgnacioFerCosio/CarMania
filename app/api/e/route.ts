@@ -20,12 +20,14 @@ type AnalyticsEngine = {
   writeDataPoint(p: { indexes?: string[]; blobs?: string[]; doubles?: number[] }): void;
 };
 
-/** next-on-pages deja los bindings en el contexto del request (y en process.env). */
+type Contexto = { env?: Record<string, unknown>; cf?: { country?: string } };
+
+/** next-on-pages deja los bindings y `cf` en el contexto del request (los bindings también en process.env). */
+const contexto = () =>
+  (globalThis as Record<symbol, Contexto | undefined>)[Symbol.for('__cloudflare-request-context__')];
+
 function dataset(): AnalyticsEngine | null {
-  const ctx = (globalThis as Record<symbol, { env?: Record<string, unknown> } | undefined>)[
-    Symbol.for('__cloudflare-request-context__')
-  ];
-  const b = ctx?.env?.EMBUDO ?? (process.env as Record<string, unknown>).EMBUDO;
+  const b = contexto()?.env?.EMBUDO ?? (process.env as Record<string, unknown>).EMBUDO;
   return b && typeof (b as AnalyticsEngine).writeDataPoint === 'function' ? (b as AnalyticsEngine) : null;
 }
 
@@ -44,7 +46,7 @@ export async function POST(req: Request) {
     if (texto.length > 1000) return respuesta(false);
     const ev = eventoValido(JSON.parse(texto));
     if (!ev) return respuesta(false);
-    const pais = (req as Request & { cf?: { country?: string } }).cf?.country || '';
+    const pais = contexto()?.cf?.country || (req as Request & { cf?: { country?: string } }).cf?.country || '';
     ds.writeDataPoint({
       indexes: [ev.sid],
       // El orden importa: el panel lee blob1..blob6 por posición.
