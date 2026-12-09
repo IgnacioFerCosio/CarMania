@@ -39,7 +39,7 @@ import {
   type Cart,
 } from '@/lib/cart';
 import { atributosDeseados, difieren, visitaDelNavegador } from '@/lib/atribucion';
-import { iniciarEmbudo } from '@/lib/embudo';
+import { iniciarEmbudo, pasoEmbudo } from '@/lib/embudo';
 import { getVariantsByIds, type BundleData, type VariantPrice } from '@/lib/shopify';
 import { buildTiers, nextTierOf, type ResolvedTier } from '@/lib/tiers';
 import { crossSellFor, type ResolvedCrossSell } from '@/lib/crossSell';
@@ -319,6 +319,7 @@ export function CartProvider({
             num_items: 1,
           };
           track.addToCart(params);
+          pasoEmbudo('carrito', params.value);
           track.klaviyoAddedToCart(params);
         } catch (err) {
           console.error('[Cart] addTier(increment)', err);
@@ -354,6 +355,7 @@ export function CartProvider({
           num_items: 1,
         };
         track.addToCart(params);
+        pasoEmbudo('carrito', params.value);
         track.klaviyoAddedToCart(params);
       } catch (err) {
         console.error('[Cart] addTier', err);
@@ -412,6 +414,7 @@ export function CartProvider({
           num_items: 1,
         };
         track.addToCart(params);
+        pasoEmbudo('carrito', params.value);
         track.klaviyoAddedToCart(params);
       } catch (err) {
         console.error('[Cart] upgradeLine', err);
@@ -450,6 +453,7 @@ export function CartProvider({
       num_items: cart.totalQuantity,
     };
     track.initiateCheckout(params);
+    pasoEmbudo('checkout', params.value);
     track.klaviyoStartedCheckout(params);
     window.location.href = withCampaignParams(cart.checkoutUrl);
   }, [cart, productName]);

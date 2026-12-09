@@ -101,9 +101,10 @@ presencia web del producto.
 
 - **Embudo por sesión (beacon `/api/e`):** `lib/embudo.ts` avisa cada paso una
   sola vez por pestaña y landing, con el mismo `_sid`: `visita` (con la pestaña a
-  la vista), `packs` (`#pricing` en pantalla), `carrito` y `checkout` (desde
-  `track.addToCart` / `track.initiateCheckout`). Lo arranca `CartProvider` en el
-  mount de cada página; sale con `sendBeacon` y no demora nada.
+  la vista), `packs` (`#pricing` en pantalla), `carrito` y `checkout` (al lado de
+  `track.addToCart` / `track.initiateCheckout`). Todo sale de `CartProvider`,
+  nunca de `lib/tracking.ts`: el layout también carga tracking y el beacon
+  terminaría dos veces en el JS. Sale con `sendBeacon` y no demora nada.
   `app/api/e/route.ts` (edge) descarta bots y rutas que no están en
   `LANDINGS_EMBUDO` (el test falla si sumás una landing y no la agregás) y guarda
   en Workers Analytics Engine: binding **`EMBUDO`** → dataset `carmania_embudo`,
