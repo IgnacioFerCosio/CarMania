@@ -21,7 +21,7 @@ const config: Config = {
           700: '#7E0404',
         },
         // Color del evento de compra activo (CYBER en lib/config.ts). La escala
-        // sale de lib/event-theme.ts: hoy Black Friday (dorado). `on` es el
+        // sale de lib/event-theme.ts: hoy Navidad (verde y dorado). `on` es el
         // texto que va encima del color; `band`/`band-mid`, el banner fijo.
         cyber: {
           300: EV[300],
@@ -77,6 +77,29 @@ const config: Config = {
           '0%, 100%': { transform: 'scale(1)' },
           '50%': { transform: 'scale(1.08)' },
         },
+        // Navidad (XmasLights / XmasSnow): sólo opacity y transform, en el compositor.
+        // Prende y apaga con cortes irregulares, no una onda pareja.
+        'xmas-twinkle': {
+          '0%, 18%': { opacity: '1' },
+          '24%, 41%': { opacity: '0.08' },
+          '47%, 63%': { opacity: '1' },
+          '67%': { opacity: '0.4' },
+          '71%, 88%': { opacity: '1' },
+          '93%, 97%': { opacity: '0.08' },
+          '100%': { opacity: '1' },
+        },
+        'xmas-twinkle-b': {
+          '0%, 9%': { opacity: '0.08' },
+          '14%, 37%': { opacity: '1' },
+          '41%': { opacity: '0.5' },
+          '45%, 52%': { opacity: '1' },
+          '57%, 79%': { opacity: '0.08' },
+          '84%, 100%': { opacity: '1' },
+        },
+        'xmas-snow': {
+          from: { transform: 'translateY(0)' },
+          to: { transform: 'translateY(300px)' },
+        },
         'spin-slow': {
           from: { transform: 'rotate(0deg)' },
           to: { transform: 'rotate(360deg)' },
@@ -91,6 +114,10 @@ const config: Config = {
         'fade-up': 'fade-up 0.5s ease-out both',
         'marquee': 'marquee 30s linear infinite',
         'spin-slow': 'spin-slow 18s linear infinite',
+        'xmas-twinkle': 'xmas-twinkle 3.2s ease-in-out infinite',
+        'xmas-twinkle-b': 'xmas-twinkle-b 3.2s ease-in-out infinite',
+        'xmas-snow': 'xmas-snow 14s linear infinite',
+        'xmas-snow-slow': 'xmas-snow 22s linear infinite',
       },
     },
   },

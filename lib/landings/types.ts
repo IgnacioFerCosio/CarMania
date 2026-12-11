@@ -38,6 +38,8 @@ export type Bundle = {
   fallbackCompare: number;
   /** Foto de la card en #pricing. Antes se calculaba por índice en Pricing. */
   image: string;
+  /** Foto alternativa mientras se ve el evento (CYBER), p. ej. la navideña. */
+  eventImage?: string;
 };
 
 export type UpsellTier = {

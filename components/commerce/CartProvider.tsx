@@ -34,9 +34,12 @@ import {
   getCart,
   removeCartLine,
   swapCartLine,
+  updateCartAttributes,
   updateCartLineQuantity,
   type Cart,
 } from '@/lib/cart';
+import { atributosDeseados, difieren, visitaDelNavegador } from '@/lib/atribucion';
+import { iniciarEmbudo, pasoEmbudo } from '@/lib/embudo';
 import { getVariantsByIds, type BundleData, type VariantPrice } from '@/lib/shopify';
 import { buildTiers, nextTierOf, type ResolvedTier } from '@/lib/tiers';
 import { crossSellFor, type ResolvedCrossSell } from '@/lib/crossSell';
@@ -142,7 +145,14 @@ export function CartProvider({
         /* noop */
       }
     }
+    // La visita (entrada y fuente) se anota en la primera página, aunque el
+    // carrito se arme en otra: después el referrer ya es la propia landing.
+    visitaDelNavegador();
   }, []);
+
+  // ── Embudo propio: la visita y "vio los packs" de esta página ─────────────
+  // Cada página monta su propio provider, así que esto corre una vez por página.
+  useEffect(() => iniciarEmbudo(), []);
 
   // ── Rehidratar el carrito guardado ────────────────────────────────────────
   useEffect(() => {
@@ -186,6 +196,34 @@ export function CartProvider({
     if (cart.totalQuantity > 0) safeSet(COUNT_KEY, String(cart.totalQuantity));
     else safeRemove(COUNT_KEY);
     setStoredCount(null); // ya hay carrito real: el número optimista sobra
+  }, [cart]);
+
+  // ── De qué landing sale la compra (lib/atribucion.ts) ────────────────────
+  // Cada página monta su provider: cuando el carrito carga acá, se le anota
+  // esta landing en segundo plano. Así, al tocar "Finalizar compra" ya la
+  // tiene y el clic no espera nada. Si falla, la compra sigue igual (sólo se
+  // pierde el dato para el panel). Sólo se pisan los atributos de esta
+  // comparación: Shopify los reemplaza todos juntos.
+  const attrsEnVuelo = useRef<string | null>(null);
+  useEffect(() => {
+    // Un carrito vacío no va a pagar: no vale un pedido a Shopify por página.
+    if (!cart || cart.totalQuantity === 0) return;
+    const visita = visitaDelNavegador();
+    if (!visita) return;
+    const deseados = atributosDeseados(visita, window.location.pathname);
+    if (!difieren(cart.attributes, deseados)) return;
+    const firma = cart.id + JSON.stringify(deseados);
+    if (attrsEnVuelo.current === firma) return;
+    attrsEnVuelo.current = firma;
+    updateCartAttributes(cart.id, deseados)
+      .then((c) =>
+        // Sólo los atributos: si mientras tanto cambió una línea, ese carrito
+        // es más nuevo que el que devolvió esta llamada.
+        setCart((actual) => (actual && actual.id === c.id ? { ...actual, attributes: c.attributes } : actual)),
+      )
+      .catch(() => {
+        /* sin el dato, la compra sigue igual */
+      });
   }, [cart]);
 
   // ── Precios vivos: se piden al abrir el drawer ────────────────────────────
@@ -281,6 +319,7 @@ export function CartProvider({
             num_items: 1,
           };
           track.addToCart(params);
+          pasoEmbudo('carrito', params.value);
           track.klaviyoAddedToCart(params);
         } catch (err) {
           console.error('[Cart] addTier(increment)', err);
@@ -297,7 +336,7 @@ export function CartProvider({
       try {
         const next = cart
           ? await addCartLine(cart.id, variantId, 1)
-          : await createCart(variantId, 1);
+          : await createCart(variantId, 1, atributosDe());
 
         setCart(next);
         safeSet(STORAGE_KEY, next.id);
@@ -316,6 +355,7 @@ export function CartProvider({
           num_items: 1,
         };
         track.addToCart(params);
+        pasoEmbudo('carrito', params.value);
         track.klaviyoAddedToCart(params);
       } catch (err) {
         console.error('[Cart] addTier', err);
@@ -374,6 +414,7 @@ export function CartProvider({
           num_items: 1,
         };
         track.addToCart(params);
+        pasoEmbudo('carrito', params.value);
         track.klaviyoAddedToCart(params);
       } catch (err) {
         console.error('[Cart] upgradeLine', err);
@@ -412,6 +453,7 @@ export function CartProvider({
       num_items: cart.totalQuantity,
     };
     track.initiateCheckout(params);
+    pasoEmbudo('checkout', params.value);
     track.klaviyoStartedCheckout(params);
     window.location.href = withCampaignParams(cart.checkoutUrl);
   }, [cart, productName]);
@@ -481,4 +523,10 @@ function safeRemove(k: string) {
   } catch {
     /* noop */
   }
+}
+
+/** Los atributos de esta visita y esta página, para crear el carrito ya anotado. */
+function atributosDe() {
+  const visita = visitaDelNavegador();
+  return visita ? atributosDeseados(visita, window.location.pathname) : [];
 }

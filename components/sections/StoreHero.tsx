@@ -24,6 +24,7 @@ import { BRAND, STORE_SECTIONS } from '@/lib/config';
 import { Stars } from '@/components/ui/Stars';
 import { Icon } from '@/components/ui/Icon';
 import { StoreTrustStrip } from '@/components/sections/StoreTrustStrip';
+import { XmasSnow } from '@/components/ui/XmasLights';
 
 export function StoreHero() {
   return (
@@ -149,6 +150,9 @@ export function StoreHero() {
 
       {/* Overlay al pie, sobre el mismo video */}
       <StoreTrustStrip />
+
+      {/* Navidad: nieve sutil, sólo en el hero. */}
+      <XmasSnow className="z-10" />
     </section>
   );
 }

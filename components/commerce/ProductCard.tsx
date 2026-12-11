@@ -21,6 +21,8 @@ import Link from 'next/link';
 import { CYBER, isPublished, type StoreProduct } from '@/lib/config';
 import { Icon } from '@/components/ui/Icon';
 import { CyberLogo } from '@/components/ui/CyberLogo';
+import { EventSwitch } from '@/components/ui/EventSwitch';
+import { XmasSnowCap, XMAS_DECOR } from '@/components/ui/XmasLights';
 
 /** Píldora chica de tag. Compartida por las dos cards. */
 function Tag({
@@ -73,13 +75,20 @@ export function ProductCard({
           es la imagen y no un contenedor con la foto flotando adentro.
           El degradado quedó de fallback mientras carga. */}
       <div className="relative m-2 mb-0 aspect-square overflow-hidden rounded-xl bg-[radial-gradient(circle_at_50%_38%,#31343A,#191B1F_78%)]">
-        <Image
-          src={product.image}
-          alt={product.title}
-          fill
-          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-          className="object-cover"
-        />
+        {cyber && product.eventImage ? (
+          <EventSwitch
+            on={<Image src={product.eventImage} alt={product.title} fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" className="object-cover" />}
+            off={<Image src={product.image} alt={product.title} fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" className="object-cover" />}
+          />
+        ) : (
+          <Image
+            src={product.image}
+            alt={product.title}
+            fill
+            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+            className="object-cover"
+          />
+        )}
 
         {/* p-2 y no p-3: el inset de la foto dejó los tags 4px cortos y
             partían en dos líneas. */}
@@ -143,11 +152,24 @@ export function ProductCard({
     </>
   );
 
-  return published ? (
+  const card = published ? (
     <Link href={product.href} className={className}>
       {inner}
     </Link>
   ) : (
     <div className={className}>{inner}</div>
+  );
+
+  // Navidad: nieve acumulada sobre el borde de arriba. Va afuera de la card
+  // (que recorta con `overflow-hidden`) y sube con ella en el hover.
+  if (!(cyber && XMAS_DECOR)) return card;
+  return (
+    <div className="group/snow relative grid">
+      {card}
+      <XmasSnowCap
+        size="sm"
+        className="absolute -top-3 left-2.5 h-6 w-[calc(100%-1.25rem)] transition duration-300 group-hover/snow:-translate-y-1"
+      />
+    </div>
   );
 }

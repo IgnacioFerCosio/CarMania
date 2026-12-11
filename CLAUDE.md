@@ -89,8 +89,46 @@ presencia web del producto.
   sola vez, para no contar la compra doble. El `Pageview` de las navegaciones
   internas lo manda solo el pixel (mira el history); no hay que dispararlo a mano.
 
-- **Eventos de compra (hoy Black Friday 2026, del lunes 23/11 00:00 al domingo
-  29/11 23:59:59, rama `feat/black-friday`; antes Cyber Week):** todo cuelga
+- **Los links internos (`#pricing`, `#faq`, `#productos`...) NO cambian la
+  URL.** Los dos pixels miran el history: cada cambio de `#` era un PageView
+  falso en Meta (más su copia por CAPI) y en TikTok, y además sumaba tiempo al
+  click (el CTA del hero era el peor elemento del INP en Cloudflare).
+  `components/layout/InPageAnchors.tsx` (en el layout) intercepta todo
+  `<a href="#...">` y baja con `scrollIntoView`; el HTML de los links queda
+  igual. Para un link o botón nuevo que baje a una sección alcanza con un
+  `href="#id"` común. Nunca bajar con `location.hash = ...`,
+  `history.pushState`/`replaceState`, `router.push('#...')` ni un `<Link>`
+  que se saltee ese componente. Los pixels no se tocan: ni
+  `fbq.disablePushState` (rompe el PageView de las navegaciones entre páginas)
+  ni apagar eventos automáticos de ninguna plataforma.
+
+- **Atribución en el carrito:** el carrito lleva atributos ocultos (claves con
+  `_`, el cliente no los ve) que Shopify copia a la orden: `_landing` (desde
+  dónde se fue a pagar), `_entrada`, `_fuente`, `_campana` y `_sid` (id al azar
+  de la visita, en `sessionStorage`; nunca datos personales). La visita se
+  anota en la primera página; los arma `lib/atribucion.ts` y los pone
+  `CartProvider` (en `cartCreate` y, si cambian, con `cartAttributesUpdate` en
+  segundo plano: un pedido al cambiar de landing con el carrito lleno, ninguno
+  con el carrito vacío). No toca los pixels. Los lee el
+  sync de Shopify de carmania-sistema para su página Embudo.
+
+- **Embudo por sesión (beacon `/api/e`):** `lib/embudo.ts` avisa cada paso una
+  sola vez por pestaña y landing, con el mismo `_sid`: `visita` (con la pestaña a
+  la vista), `packs` (`#pricing` en pantalla), `carrito` y `checkout` (al lado de
+  `track.addToCart` / `track.initiateCheckout`). Todo sale de `CartProvider`,
+  nunca de `lib/tracking.ts`: el layout también carga tracking y el beacon
+  terminaría dos veces en el JS. Sale con `sendBeacon` y no demora nada.
+  `app/api/e/route.ts` (edge) descarta bots y rutas que no están en
+  `LANDINGS_EMBUDO` (el test falla si sumás una landing y no la agregás) y guarda
+  en Workers Analytics Engine: binding **`EMBUDO`** → dataset `carmania_embudo`,
+  en *Settings → Bindings* del proyecto de Pages, **sólo Production**. Sin el
+  binding o fuera de `oferta.carmaniaoficial.com` no guarda; el header
+  `x-embudo: on|off` lo dice. `?interno=1` marca el navegador para no contarlo
+  (`?interno=0` lo desmarca). Lo lee el sync de carmania-sistema
+  (`worker/embudo/beacon.ts`).
+
+- **Eventos de compra (hoy Navidad 2026, del martes 1/12 00:00 al jueves
+  24/12 23:59:59, rama `feat/navidad`; antes Black Friday y Cyber Week):** todo cuelga
   del bloque `CYBER` de `lib/config.ts` (el nombre quedó del primer evento).
   **Prende y apaga solo, sin redeploy:** con `enabled: true` el HTML trae las
   dos versiones de la página; un script inline del `<head>`
@@ -109,6 +147,20 @@ presencia web del producto.
   (texto sobre el color: negro en Black Friday, el manual prohíbe blanco sobre
   dorado) y las variables `--cyber-glow`/`--cyber-glow-soft` de las sombras.
   Cambiar de evento = `EVENT_THEME_ID` + nombre, textos y fechas en `CYBER`.
+  Navidad suma decoración propia que sólo aparece con el tema `navidad`, en
+  `public/navidad/` (las fotos, de Gemini y recortadas): la cortina de luces
+  cálidas minimalista (`XmasLights`, un tile SVG de 1080px en `repeat-x` con
+  seis grupos de LEDs al azar que titilan a distinto ritmo; sólo de punta a
+  punta bajo el banner: fotos, packs y cards no llevan, quedaban recargados), la nieve sutil (`XmasSnow`), el logo de la marca con gorro (`logo-navidad.webp`, una sola imagen),
+  el logo del evento en SVG con gorrito (`NavidadBadge`), la esquina de pino
+  (`XmasCorner`), los regalos (`XmasGifts`), la nieve acumulada (`XmasSnowCap`
+  sobre el borde de arriba de packs y cards de `/tienda`, un SVG por ancho de
+  card porque se estira; `XmasSnowDrift` al pie del hero, con muñeco de nieve, reno y trineo parados
+  encima: `XmasSnowman`, `XmasReindeer`, `XmasSleigh`) y las fotos navideñas de los packs
+  (`eventImage` en bundles y en `STORE_PRODUCTS`; todas de Gemini, a 800px).
+  Las fotos van exportadas al tamaño en que se ven (logo 480px, pino 300px,
+  regalos 240px), porque en Cloudflare `/_next/image` devuelve el original. Nada de bastones de
+  caramelo ni luces de colores: a Ignacio no le gustan.
   `CYBER.logo` en `null` dibuja un logo de texto (`EventMark`); el archivo va en
   `public/cyber/`. Fases: "Termina en" hasta `endsAt` y "Extensión" hasta
   `extensionEndsAt` (opcional, `null` = sin extensión). La cuenta del banner es
@@ -179,8 +231,10 @@ con los precios fallback de `lib/config.ts` en vez de fallar.
   `/public`.** Apuntar un `<video>` a un CDN externo los rompe en
   producción.
 - La CSP permite explícitamente `connect.facebook.net` / `facebook.com`
-  (Meta Pixel), `analytics.tiktok.com` (TikTok Pixel) y `*.myshopify.com` (el
-  `cartCreate` corre client-side).
+  (Meta Pixel), `analytics.tiktok.com` y `analytics-ipv6.tiktokw.us` (TikTok
+  Pixel: el segundo es el que le suma la IPv6 a cada evento para cruzar mejor a
+  los usuarios; sin él la consola tira un error de CSP y TikTok atribuye menos)
+  y `*.myshopify.com` (el `cartCreate` corre client-side).
 - Los dos hosts raros de `connect-src` (`…ecs.us-east-2.on.aws` y
   `…us-central1.run.app`) son el **Conversions API Gateway** del pixel: la
   config del pixel (`connect.facebook.net/signals/config/<id>`, clave

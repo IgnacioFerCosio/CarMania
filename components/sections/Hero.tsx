@@ -14,6 +14,7 @@
  */
 import { CYBER, PAYMENT_LOGOS } from '@/lib/config';
 import { CyberEyebrow } from '@/components/ui/CyberEyebrow';
+import { XmasCorner, XmasGifts, XmasReindeer, XmasSleigh, XmasSnow, XmasSnowDrift, XmasSnowman } from '@/components/ui/XmasLights';
 import { SOPORTE } from '@/lib/landings/soporte';
 import type { LandingConfig } from '@/lib/landings/types';
 import { Icon } from '@/components/ui/Icon';
@@ -79,7 +80,7 @@ export function Hero({
               )}
             </p>
 
-            <div className="mt-6 sm:mt-7">
+            <div className="relative mt-6 sm:mt-7 sm:inline-block">
               <a
                 href="#pricing"
                 className={`group inline-flex h-14 w-full items-center justify-center gap-2 rounded-full px-6 font-display text-base font-black uppercase italic tracking-wider text-white transition sm:w-auto sm:px-8 md:text-lg bg-accent shadow-[0_8px_24px_rgba(215,7,7,0.4)] hover:bg-accent-600 hover:shadow-[0_10px_30px_rgba(215,7,7,0.55)] ${
@@ -135,11 +136,24 @@ export function Hero({
           </div>
 
           {/* Columna derecha — media slot grande */}
-          <div className="order-1 md:order-2">
+          <div className="relative order-1 md:order-2">
+            <XmasCorner className="absolute -left-3 -top-4 z-20 w-24 sm:-left-5 sm:-top-6 sm:w-36" />
+            <XmasGifts className="absolute -bottom-5 -left-3 z-20 w-20 sm:-left-6 sm:w-28" />
             <HeroMedia media={heroMedia} override={media} />
           </div>
         </div>
       </div>
+
+      {/* Navidad: nieve sutil cayendo, sólo en el hero. */}
+      <XmasSnow className="z-10" />
+
+      {/* Nieve acumulada contra el borde de abajo, con un muñeco de nieve y el
+          reno tirando del trineo. Van antes del montículo: la nieve les tapa
+          los pies. */}
+      <XmasSnowman className="absolute bottom-1 left-[6%] w-9 sm:bottom-2 sm:w-12 md:left-[4%] md:w-14" />
+      <XmasReindeer className="absolute bottom-1 right-[calc(4%+3.25rem)] w-9 sm:bottom-2 sm:right-[calc(4%+4.5rem)] sm:w-12 md:w-14" />
+      <XmasSleigh className="absolute bottom-0.5 right-[4%] w-12 sm:bottom-1.5 sm:w-16 md:w-[4.5rem]" />
+      <XmasSnowDrift className="absolute inset-x-0 bottom-0 h-7 sm:h-10 md:h-12" />
     </section>
   );
 }

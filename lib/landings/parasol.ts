@@ -168,6 +168,7 @@ const PARASOL_BUNDLES: readonly Bundle[] = [
     fallbackPrice: 44990,
     fallbackCompare: 70000,
     image: '/parasol/bundles/ParasolX1.webp',
+    eventImage: '/parasol/bundles/ParasolX1-navidad.webp',
   },
   {
     id: 'double',
@@ -184,6 +185,7 @@ const PARASOL_BUNDLES: readonly Bundle[] = [
     fallbackPrice: 67490,
     fallbackCompare: 140000,
     image: '/parasol/bundles/ParasolX2.webp',
+    eventImage: '/parasol/bundles/ParasolX2-navidad.webp',
   },
   {
     id: 'triple',
@@ -200,6 +202,7 @@ const PARASOL_BUNDLES: readonly Bundle[] = [
     fallbackPrice: 89990,
     fallbackCompare: 210000,
     image: '/parasol/bundles/ParasolX3.webp',
+    eventImage: '/parasol/bundles/ParasolX3-navidad.webp',
   },
 ];
 

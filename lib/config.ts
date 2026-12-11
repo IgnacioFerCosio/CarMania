@@ -142,27 +142,32 @@ export const TRACKING = {
  * ─────────────────────────────────────────────────────────────────────────
  */
 export const CYBER = {
-  enabled: false,
-  name: 'BLACK FRIDAY',
-  extensionName: 'EXTENSIÓN BLACK FRIDAY',
-  /** En píldoras, chips y el combo del carrito: "Black Friday −30%". */
-  shortName: 'Black Friday',
+  enabled: true,
+  name: 'NAVIDAD',
+  extensionName: 'EXTENSIÓN NAVIDAD',
+  /** En píldoras, chips y el combo del carrito: "Navidad −30%". */
+  shortName: 'Navidad',
   /** Texto del botón del hero durante el evento. */
-  heroCta: 'Aprovechá el Black Friday',
-  /** Se prende solo el lunes 23 a las 00:00 y se apaga solo al cerrar el domingo 29. */
-  startsAt: '2026-11-23T00:00:00-03:00',
-  endsAt: '2026-11-29T23:59:59-03:00',
+  heroCta: 'Aprovechá la Navidad',
+  /** Badge del pack x3 durante el evento (en Black Friday: "El mejor precio del año"). */
+  bestPackBadge: 'El mejor regalo',
+  /** Se prende solo el martes 1/12 a las 00:00 y se apaga solo al cerrar el 24/12. */
+  startsAt: '2026-12-01T00:00:00-03:00',
+  endsAt: '2026-12-24T23:59:59-03:00',
   /** Extensión opcional después de `endsAt` (banner dice "Extensión"). `null` = sin extensión. */
   extensionEndsAt: null as string | null,
   /**
    * Logo del evento (banner, packs, cards, carrito). `null` → se usa el
    * dibujado en SVG (`EventBadge` en components/ui/CyberLogo.tsx), con los
-   * dorados del tema. Cuando exista el archivo, va en
+   * colores del tema. Cuando exista el archivo, va en
    * `public/cyber/` (ya excluida en `_routes.json`), exportado a ~2x del alto
    * en que se ve (h-16 → 128 px de alto alcanza). El del Cyber era
    * `{ src: '/cyber/cyber-week-logo-sm.webp', width: 160, height: 118 }`.
+   * Navidad usa una imagen del badge SVG (`NavidadBadge`) rasterizado en
+   * Chrome: en Safari de iPhone el texto SVG ignora `textLength` y "NAVIDAD"
+   * salía más ancha, tapada por el gorro y cortada ("IAVIDAL").
    */
-  logo: null as {
+  logo: { src: '/cyber/navidad-badge.webp', width: 360, height: 217 } as {
     src: string;
     width: number;
     height: number;
@@ -171,13 +176,13 @@ export const CYBER = {
    * Beneficios que viajan DENTRO del banner (en el evento se saca la barra
    * negra de abajo, `PromoBar`, y su contenido pasa acá).
    */
-  benefits: ['3 cuotas sin interés', 'Envío gratis desde $50.000', 'Más descuentos y promos'],
+  benefits: ['3 cuotas sin interés', 'Envío gratis desde $50.000', 'El regalo ideal para tu auto'],
   /**
    * En `npm run dev` y en las previews el evento se ve SIEMPRE, aunque no esté
    * en fecha, para ir revisándolo (`?evento=off` lo apaga en esa pestaña).
    * Producción no lo lee: ahí manda sólo la fecha. Pasado el evento, `false`.
    */
-  previewOn: false,
+  previewOn: true,
   /** Card propia para el pack x6 del soporte debajo de los 3 packs. */
   pack6Card: true,
 } as const;
@@ -353,6 +358,8 @@ export type StoreProduct = {
   title: string;
   blurb: string;
   image: string;         // ruta en /public
+  /** Foto alternativa mientras se ve el evento (CYBER), p. ej. la navideña. */
+  eventImage?: string;
   href: string;
   fallbackPrice: number; // ARS, si la Storefront API no responde
   /** Tag de spec arriba de la foto ("MAGSAFE + REGULABLE"). */
@@ -404,6 +411,7 @@ export const STORE_PRODUCTS: readonly StoreProduct[] = [
     blurb:
       'Imán N52 grado militar y base al vacío. Se adhiere al auto, al espejo o al escritorio, y no se cae.',
     image: '/bundles/BundleX1.webp',
+    eventImage: '/bundles/BundleX1-navidad.webp',
     href: '/',
     // Referencia a FALLBACK_PRICING en vez de repetir el número: ya había dos
     // copias de este precio (acá y en BUNDLES); una tercera copia suelta es
@@ -422,6 +430,7 @@ export const STORE_PRODUCTS: readonly StoreProduct[] = [
     blurb:
       'Se abre como un paraguas y cubre todo el parabrisas en 3 segundos. Bloquea los UV y mantiene el interior fresco.',
     image: '/parasol/hero/parasol-hero-oscuro.webp',
+    eventImage: '/parasol/bundles/ParasolX1-navidad.webp',
     href: '/parasol',
     fallbackPrice: 44990, // espejo de PARASOL.fallbackPricing.price
     specTag: 'ABRE EN 3 SEGUNDOS',

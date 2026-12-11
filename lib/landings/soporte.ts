@@ -357,6 +357,7 @@ export const BUNDLES: readonly Bundle[] = [
     fallbackPrice: 39990,
     fallbackCompare: 60000,
     image: '/bundles/BundleX1.webp',
+    eventImage: '/bundles/BundleX1-navidad.webp',
   },
   {
     id: 'double',
@@ -373,6 +374,7 @@ export const BUNDLES: readonly Bundle[] = [
     fallbackPrice: 59985,
     fallbackCompare: 120000,
     image: '/bundles/bundle-x2-soporte.webp',
+    eventImage: '/bundles/BundleX2-navidad.webp',
   },
   {
     id: 'triple',
@@ -389,6 +391,7 @@ export const BUNDLES: readonly Bundle[] = [
     fallbackPrice: 74990,
     fallbackCompare: 180000,
     image: '/bundles/BundleX3.webp',
+    eventImage: '/bundles/BundleX3-navidad.webp',
   },
 ];
 

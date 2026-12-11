@@ -28,6 +28,7 @@ import { CYBER } from '@/lib/config';
 import { cyberTargetOf } from '@/lib/cyber';
 import { useCyberPhase } from './useCyberPhase';
 import { EventMark } from '@/components/ui/CyberLogo';
+import { XmasLights } from '@/components/ui/XmasLights';
 
 function pad(n: number) {
   return String(n).padStart(2, '0');
@@ -71,8 +72,12 @@ export function CyberBanner({ href = '#pricing' }: { href?: string } = {}) {
   // Abajo de xl no entran todos los beneficios: la cuenta queda FIJA (es la
   // urgencia, no puede desaparecer) y los beneficios rotan de a uno a su
   // lado. Desde xl se ven todos juntos y esto no se usa.
+  // En la extensión, "Extensión <evento>" entra primero en la rotación:
+  // en mobile no hay lugar para decirlo al lado de la cuenta.
+  const extension = phase === 'extension';
+  const rotating: readonly string[] = extension ? [CYBER.extensionName, ...CYBER.benefits] : CYBER.benefits;
   const [slot, setSlot] = useState(0);
-  const slots = CYBER.benefits.length;
+  const slots = rotating.length;
   useEffect(() => {
     const id = window.setInterval(() => setSlot((n) => (n + 1) % slots), HOLD_BENEFIT_MS);
     return () => window.clearInterval(id);
@@ -85,7 +90,6 @@ export function CyberBanner({ href = '#pricing' }: { href?: string } = {}) {
       ? { d: 0, h: 0, m: 0, s: 0 }
       : parts(cyberTargetOf(phase, now) - now);
 
-  const extension = phase === 'extension';
   const label = extension ? 'Extensión' : 'Termina en';
 
   return (
@@ -114,9 +118,7 @@ export function CyberBanner({ href = '#pricing' }: { href?: string } = {}) {
         >
           <span className="flex items-center gap-1.5">
             <span
-              className={`text-[10px] font-bold uppercase tracking-wider text-cyber-300 ${
-                extension ? 'inline' : 'hidden sm:inline'
-              }`}
+              className="hidden text-[10px] font-bold uppercase tracking-wider text-cyber-300 sm:inline"
             >
               {label}
             </span>
@@ -135,12 +137,12 @@ export function CyberBanner({ href = '#pricing' }: { href?: string } = {}) {
             define el más largo, así la cuenta no se corre al cambiar. */}
         <span aria-hidden="true" className="h-3.5 w-px bg-white/30 xl:hidden" />
         <span className="relative grid min-w-0 max-w-[160px] place-items-center sm:max-w-none xl:hidden">
-          {CYBER.benefits.map((text, i) => (
+          {rotating.map((text, i) => (
             <span
               key={text}
-              aria-hidden={slot !== i}
+              aria-hidden={slot % slots !== i}
               className={`col-start-1 row-start-1 text-center font-display text-[10px] font-black uppercase italic leading-[1.1] tracking-wider text-white transition-opacity duration-300 sm:whitespace-nowrap sm:text-xs ${
-                slot === i ? 'opacity-100' : 'opacity-0'
+                slot % slots === i ? 'opacity-100' : 'opacity-0'
               }`}
             >
               {text}
@@ -163,6 +165,10 @@ export function CyberBanner({ href = '#pricing' }: { href?: string } = {}) {
           Ver oferta
         </span>
       </a>
+
+      {/* Navidad: cortina de luces de punta a punta, colgando del borde de
+          abajo del banner. La nieve va sólo en el hero (ver XmasSnow). */}
+      <XmasLights className="fixed inset-x-0 top-10 z-50" />
 
       {/* Spacer en flujo normal — empuja el contenido de la página hacia abajo */}
       <div aria-hidden="true" className="h-10 w-full" />

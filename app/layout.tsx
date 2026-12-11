@@ -6,6 +6,7 @@ import { TRACKING } from '@/lib/config';
 import { eventGateScript } from '@/lib/cyber';
 import { MetaPixel } from '@/components/analytics/MetaPixel';
 import { TikTokPixel } from '@/components/analytics/TikTokPixel';
+import { InPageAnchors } from '@/components/layout/InPageAnchors';
 import './globals.css';
 
 // Cargamos Inter en su versión variable para tener todos los pesos (incluido 900)
@@ -77,6 +78,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="font-sans">
         <MetaPixel pixelId={TRACKING.metaPixelId || process.env.NEXT_PUBLIC_META_PIXEL_ID} />
         <TikTokPixel pixelId={TRACKING.tiktokPixelId} />
+        {/* Links #seccion sin cambiar la URL (ver el componente). */}
+        <InPageAnchors />
         {children}
         {/* Cloudflare Web Analytics */}
         <Script

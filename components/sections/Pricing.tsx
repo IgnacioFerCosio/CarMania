@@ -2,6 +2,8 @@ import Image from 'next/image';
 import { formatARS, type BundleData } from '@/lib/shopify';
 import { CYBER, PAYMENT_LOGOS, PAYMENTS, RETURNS, SHIPPING, STOCK_URGENCY } from '@/lib/config';
 import { CyberLogo } from '@/components/ui/CyberLogo';
+import { XmasCorner, XmasSnowCap, XMAS_DECOR } from '@/components/ui/XmasLights';
+import { EventSwitch } from '@/components/ui/EventSwitch';
 import { SOPORTE } from '@/lib/landings/soporte';
 import type { Bundle, LandingConfig } from '@/lib/landings/types';
 import { Icon } from '@/components/ui/Icon';
@@ -147,6 +149,9 @@ export function Pricing({
                       : 'border-ink-800'
                   }`}
               >
+                {/* Nieve acumulada en el borde de arriba (debajo del badge y del logo). */}
+                <XmasSnowCap className="absolute -top-[14px] left-3 h-[28px] w-[calc(100%-1.5rem)]" />
+
                 {/* Badge superior. Con el evento armado van dos: la de siempre y
                     la del evento, y el reloj elige (variante `event:`). */}
                 {b.badge && (
@@ -162,7 +167,7 @@ export function Pricing({
                     {CYBER.enabled && (b.recommended || cyberHero) && (
                       <span className="hidden items-center gap-1 whitespace-nowrap rounded-full bg-gradient-to-r from-cyber-700 to-cyber-500 px-4 py-1 font-display text-[11px] font-black italic uppercase tracking-wider text-cyber-on shadow-lg event:inline-flex">
                         <Icon name={b.recommended ? 'fire' : 'star'} className="h-3 w-3" />
-                        {cyberHero ? 'El mejor precio del año' : b.badge}
+                        {cyberHero ? CYBER.bestPackBadge : b.badge}
                       </span>
                     )}
                   </div>
@@ -187,7 +192,7 @@ export function Pricing({
                 </div>
 
                 {/* Foto del producto */}
-                <BundleImage src={b.image} alt={b.label} accent={b.recommended}>
+                <BundleImage src={b.image} eventSrc={b.eventImage} alt={b.label} accent={b.recommended}>
                   {bundleMedia?.[b.id]}
                 </BundleImage>
 
@@ -302,6 +307,10 @@ export function Pricing({
             queda antes de la unidad suelta (order-3 vs order-4), en desktop ocupa toda la fila de abajo. */}
         {x6 && (
           <li className="relative order-3 hidden overflow-visible rounded-3xl event:block border border-cyber-500/60 bg-ink-900 shadow-[0_30px_80px_-30px_rgb(var(--cyber-glow)/0.55)] md:order-1 md:col-span-3 md:mt-4">
+            {/* En mobile la card es angosta: va la capa de las cards comunes (la ancha se afina en picos). */}
+            <XmasSnowCap className="absolute -top-[14px] left-3 h-[28px] w-[calc(100%-1.5rem)] event:md:hidden" />
+            <XmasSnowCap size="lg" className="absolute -top-4 left-4 h-8 w-[calc(100%-2rem)] event:max-md:hidden" />
+            <XmasCorner className="absolute -left-3 -top-5 z-10 w-24 sm:-left-5 sm:-top-7 sm:w-32" />
             <div className="pointer-events-none absolute -right-2 -top-6 z-10 rotate-6 sm:-right-3 sm:-top-7">
               <CyberLogo className="h-14 sm:h-16" />
             </div>
@@ -310,7 +319,7 @@ export function Pricing({
               <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-ink-950 ring-1 ring-inset ring-cyber-500/30 md:max-w-md md:justify-self-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/bundles/BundleX6.webp"
+                  src={XMAS_DECOR ? '/bundles/BundleX6-navidad.webp' : '/bundles/BundleX6.webp'}
                   alt="Pack x6 - Soporte Magnético PRO™"
                   width={900}
                   height={900}
@@ -428,30 +437,41 @@ export function Pricing({
 
 function BundleImage({
   src,
+  eventSrc,
   alt,
   accent,
   children,
 }: {
   src: string;
+  /** Foto del evento: con el evento armado van las dos y el reloj elige. */
+  eventSrc?: string;
   alt: string;
   accent: boolean;
   /** Reemplaza la foto dentro del mismo marco (ver `bundleMedia`). */
   children?: React.ReactNode;
 }) {
   return (
-    <div
-      className={`relative my-5 aspect-square w-full overflow-hidden rounded-2xl bg-ink-950 ${accent ? 'ring-1 ring-inset ring-accent/30' : 'ring-1 ring-inset ring-ink-800'
-        }`}
-    >
-      {children ?? (
-        <Image
-          src={src}
-          alt={alt}
-          fill
-          className="object-cover"
-          sizes="(min-width: 768px) 33vw, 100vw"
-        />
-      )}
+    <div className="relative my-5">
+      <div
+        className={`relative aspect-square w-full overflow-hidden rounded-2xl bg-ink-950 ${accent ? 'ring-1 ring-inset ring-accent/30' : 'ring-1 ring-inset ring-ink-800'
+          }`}
+      >
+        {children ??
+          (CYBER.enabled && eventSrc ? (
+            <EventSwitch
+              on={<Image src={eventSrc} alt={alt} fill className="object-cover" sizes="(min-width: 768px) 33vw, 100vw" />}
+              off={<Image src={src} alt={alt} fill className="object-cover" sizes="(min-width: 768px) 33vw, 100vw" />}
+            />
+          ) : (
+            <Image
+              src={src}
+              alt={alt}
+              fill
+              className="object-cover"
+              sizes="(min-width: 768px) 33vw, 100vw"
+            />
+          ))}
+      </div>
     </div>
   );
 }

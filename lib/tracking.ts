@@ -2,6 +2,10 @@
  * Cliente de tracking — Meta Pixel + TikTok Pixel + Klaviyo.
  * Las funciones son safe-by-default: si fbq / ttq / _learnq no existen
  * (ad-blocker, script bloqueado) no rompen nada.
+ *
+ * El embudo propio (`lib/embudo.ts`) no va acá: lo avisa el CartProvider.
+ * tracking también lo carga el layout (pixels), y así el beacon no se
+ * duplica en el JS del layout y en el de la página.
  */
 
 declare global {
