@@ -11,8 +11,9 @@
  *   y `cortina-1..6.svg`, seis grupos de LEDs que se prenden y se apagan
  *   cada uno a su ritmo, así el titileo sale disparejo. No agranda nada:
  *   cuelga encima.
- * - `XmasSnow`: nieve muy sutil, puntos chicos que caen lento. Animación de
- *   `transform` (compositor) y quieta con prefers-reduced-motion.
+ * - `XmasSnow`: nieve muy sutil, puntos chicos que caen lento, sólo en el
+ *   hero. Animación de `transform` (compositor) y quieta con
+ *   prefers-reduced-motion.
  * - `adorno-pino.webp` y `regalos.webp`: fotos de Gemini recortadas.
  *
  * El que los usa los posiciona (`className`, normalmente `absolute`/`fixed`)
@@ -55,8 +56,16 @@ export function XmasLights({ className = '' }: { className?: string }) {
   );
 }
 
-/** Nieve sutil sobre toda la pantalla (va una sola vez, en el banner). */
-export function XmasSnow() {
+/**
+ * Nieve sutil sobre el hero: `absolute inset-0` dentro de la sección (que
+ * tiene `relative overflow-hidden`), encima del contenido.
+ *
+ * Antes iba `fixed` sobre toda la pantalla, desde el banner: dos capas del
+ * alto del viewport + 300px animándose sobre la página entera mientras se
+ * scrolleaba. Medido en producción (2026-12-11), la página se redibujaba a
+ * ~22 cuadros por segundo con la nieve y ~40 sin ella.
+ */
+export function XmasSnow({ className = '' }: { className?: string }) {
   if (!XMAS_DECOR) return null;
   const flakes = (size: number, alpha: number) =>
     [
@@ -67,7 +76,7 @@ export function XmasSnow() {
       .map(([x, y]) => `radial-gradient(${size}px ${size}px at ${x}px ${y}px, rgb(255 255 255 / ${alpha}), transparent)`)
       .join(',');
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[45] hidden overflow-hidden event:block">
+    <div aria-hidden="true" className={`pointer-events-none absolute inset-0 hidden overflow-hidden event:block ${className}`}>
       <div
         className="absolute inset-x-0 -top-[300px] h-[calc(100%+300px)] animate-xmas-snow motion-reduce:animate-none"
         style={{ backgroundImage: flakes(1.6, 0.5), backgroundSize: '260px 300px' }}

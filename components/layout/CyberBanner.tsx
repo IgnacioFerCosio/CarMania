@@ -28,7 +28,7 @@ import { CYBER } from '@/lib/config';
 import { cyberTargetOf } from '@/lib/cyber';
 import { useCyberPhase } from './useCyberPhase';
 import { EventMark } from '@/components/ui/CyberLogo';
-import { XmasLights, XmasSnow } from '@/components/ui/XmasLights';
+import { XmasLights } from '@/components/ui/XmasLights';
 
 function pad(n: number) {
   return String(n).padStart(2, '0');
@@ -167,9 +167,8 @@ export function CyberBanner({ href = '#pricing' }: { href?: string } = {}) {
       </a>
 
       {/* Navidad: cortina de luces de punta a punta, colgando del borde de
-          abajo del banner, y la nieve sutil de toda la página. */}
+          abajo del banner. La nieve va sólo en el hero (ver XmasSnow). */}
       <XmasLights className="fixed inset-x-0 top-10 z-50" />
-      <XmasSnow />
 
       {/* Spacer en flujo normal — empuja el contenido de la página hacia abajo */}
       <div aria-hidden="true" className="h-10 w-full" />

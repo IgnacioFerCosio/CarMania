@@ -14,7 +14,7 @@
  */
 import { CYBER, PAYMENT_LOGOS } from '@/lib/config';
 import { CyberEyebrow } from '@/components/ui/CyberEyebrow';
-import { XmasCorner, XmasGifts, XmasReindeer, XmasSleigh, XmasSnowDrift, XmasSnowman } from '@/components/ui/XmasLights';
+import { XmasCorner, XmasGifts, XmasReindeer, XmasSleigh, XmasSnow, XmasSnowDrift, XmasSnowman } from '@/components/ui/XmasLights';
 import { SOPORTE } from '@/lib/landings/soporte';
 import type { LandingConfig } from '@/lib/landings/types';
 import { Icon } from '@/components/ui/Icon';
@@ -143,6 +143,9 @@ export function Hero({
           </div>
         </div>
       </div>
+
+      {/* Navidad: nieve sutil cayendo, sólo en el hero. */}
+      <XmasSnow className="z-10" />
 
       {/* Nieve acumulada contra el borde de abajo, con un muñeco de nieve y el
           reno tirando del trineo. Van antes del montículo: la nieve les tapa
