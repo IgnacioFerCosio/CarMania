@@ -89,6 +89,19 @@ presencia web del producto.
   sola vez, para no contar la compra doble. El `Pageview` de las navegaciones
   internas lo manda solo el pixel (mira el history); no hay que dispararlo a mano.
 
+- **Los links internos (`#pricing`, `#faq`, `#productos`...) NO cambian la
+  URL.** Los dos pixels miran el history: cada cambio de `#` era un PageView
+  falso en Meta (más su copia por CAPI) y en TikTok, y además sumaba tiempo al
+  click (el CTA del hero era el peor elemento del INP en Cloudflare).
+  `components/layout/InPageAnchors.tsx` (en el layout) intercepta todo
+  `<a href="#...">` y baja con `scrollIntoView`; el HTML de los links queda
+  igual. Para un link o botón nuevo que baje a una sección alcanza con un
+  `href="#id"` común. Nunca bajar con `location.hash = ...`,
+  `history.pushState`/`replaceState`, `router.push('#...')` ni un `<Link>`
+  que se saltee ese componente. Los pixels no se tocan: ni
+  `fbq.disablePushState` (rompe el PageView de las navegaciones entre páginas)
+  ni apagar eventos automáticos de ninguna plataforma.
+
 - **Atribución en el carrito:** el carrito lleva atributos ocultos (claves con
   `_`, el cliente no los ve) que Shopify copia a la orden: `_landing` (desde
   dónde se fue a pagar), `_entrada`, `_fuente`, `_campana` y `_sid` (id al azar
