@@ -11,7 +11,7 @@ import { useEffect, useRef } from 'react';
 import { formatARS } from '@/lib/shopify';
 import { nextTierOf, tierOf } from '@/lib/tiers';
 import { CYBER, PAYMENT_LOGOS, PAYMENTS, SHIPPING } from '@/lib/config';
-import { COMBO_VARIANT_IDS, CROSS_SELL_LABEL } from '@/lib/landings';
+import { COMBO_VARIANT_IDS, CROSS_SELL_LABEL } from '@/lib/landings/crossSells';
 import type { CartLine } from '@/lib/cart';
 import { Icon } from '@/components/ui/Icon';
 import { CyberLogo } from '@/components/ui/CyberLogo';

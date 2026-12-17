@@ -60,7 +60,13 @@ presencia web del producto.
   (cualquier rama que no sea `main`: `next.config.js` arma
   `CARMANIA_PREVIEW` con `CF_PAGES_BRANCH`). `showsDrafts()` en
   `lib/config.ts` es esa misma regla, para secciones que esperan material
-  real (las reseñas de `/llavero-rescate`).
+  real (las reseñas de `/llavero-rescate`). **Activar una landing = sacarle
+  `comingSoon` en `STORE_PRODUCTS`** (y que sus productos estén en Shopify):
+  pasa a 200, entra en `/tienda` y en el sitemap. Para que una landing oculta
+  no se filtre, el carrito (que carga en todas las páginas) importa
+  `lib/landings/crossSells.ts`, **nunca** `lib/landings` (el index): el index
+  trae la config entera de todas las landings y el copy de las que no se
+  venden terminaba en el JS de cada página.
 - **`/tienda` en producción muestra sólo lo que se vende:** nada de cards
   "Próximamente" (anunciar un producto antes de tiempo es regalarlo para que
   lo copien). Fuera las que tienen `comingSoon` o `hidden`. En dev y en las

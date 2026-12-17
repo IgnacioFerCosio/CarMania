@@ -45,7 +45,7 @@ import { buildTiers, nextTierOf, type ResolvedTier } from '@/lib/tiers';
 import { crossSellFor, type ResolvedCrossSell } from '@/lib/crossSell';
 import { track } from '@/lib/tracking';
 import { UPSELL_CHAIN, BRAND_SOPORTE } from '@/lib/landings/soporte';
-import { CROSS_SELLS } from '@/lib/landings';
+import { CROSS_SELLS } from '@/lib/landings/crossSells';
 import type { UpsellTier } from '@/lib/landings/types';
 
 const STORAGE_KEY = 'carmania_cart_id';
