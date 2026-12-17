@@ -456,10 +456,8 @@ export const STORE_PRODUCTS: readonly StoreProduct[] = [
     hidden: true,
   },
   {
-    // Reemplaza al Turbo. Ya está en Shopify (2026-12-17); `comingSoon` para que
-    // /soplador-tornado dé 404 en producción (en dev se ve). Publicar = sacar
-    // el flag.
-    // Plan de material: docs/superpowers/specs/soplador-tornado-assets.md.
+    // Reemplaza al Turbo. En Shopify desde el 2026-12-17 y publicado ese día
+    // (hay stock). Plan de material: docs/superpowers/specs/soplador-tornado-assets.md.
     handle: 'soplador-tornado-pro',
     title: 'Soplador Tornado PRO™',
     blurb:
@@ -469,7 +467,6 @@ export const STORE_PRODUCTS: readonly StoreProduct[] = [
     fallbackPrice: 99990, // espejo de TORNADO.fallbackPricing.price
     specTag: 'INALÁMBRICO · 35.000 Pa',
     badge: 'NUEVO',
-    comingSoon: true,
   },
   {
     // ⚠️ El producto NO existe en Shopify y la landing usa material de
@@ -488,9 +485,8 @@ export const STORE_PRODUCTS: readonly StoreProduct[] = [
     comingSoon: true,
   },
   {
-    // ⚠️ Ya está en Shopify (2026-12-17), pero faltan imágenes de la landing
-    // (placeholders "FOTO PENDIENTE", ver docs/superpowers/specs/inflador-assets.md).
-    // Por eso `comingSoon`: 404 en producción, fuera de /tienda.
+    // En Shopify desde el 2026-12-17 y publicado ese día (hay stock).
+    // Material: docs/superpowers/specs/inflador-assets.md.
     handle: 'inflador-pulse-pro',
     title: 'Inflador Pulse PRO™',
     blurb:
@@ -500,7 +496,6 @@ export const STORE_PRODUCTS: readonly StoreProduct[] = [
     fallbackPrice: 99990, // espejo de INFLADOR.fallbackPricing.price
     specTag: '150 PSI · SIN CABLES',
     badge: 'NUEVO',
-    comingSoon: true,
   },
   {
     // ⚠️ El producto NO existe en Shopify, las specs son las de CarMount sin
