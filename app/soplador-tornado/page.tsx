@@ -143,7 +143,7 @@ export default async function SopladorTornadoPage() {
         {/* 8. Reseñas — sólo con reseñas reales */}
         {TORNADO.reviews.length > 0 && (
           <Reviews config={TORNADO}>
-            <ReviewsExpandable reviews={TORNADO.reviews} collapseAfter={8} />
+            <ReviewsExpandable reviews={TORNADO.reviews} collapseAfter={8} collapseAfterMobile={4} />
           </Reviews>
         )}
 

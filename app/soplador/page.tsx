@@ -150,7 +150,7 @@ export default async function SopladorPage() {
 
         {/* 8. Reseñas */}
         <Reviews config={SOPLADOR}>
-          <ReviewsExpandable reviews={SOPLADOR.reviews} collapseAfter={8} />
+          <ReviewsExpandable reviews={SOPLADOR.reviews} collapseAfter={8} collapseAfterMobile={4} />
         </Reviews>
 
         {/* 9. Garantía + medios de pago */}

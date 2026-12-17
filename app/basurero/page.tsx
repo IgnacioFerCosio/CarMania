@@ -154,7 +154,7 @@ export default async function BasureroPage() {
         {/* 7. Reseñas: sólo con reseñas reales cargadas */}
         {BASURERO.reviews.length > 0 && (
           <Reviews config={BASURERO}>
-            <ReviewsExpandable reviews={BASURERO.reviews} collapseAfter={8} />
+            <ReviewsExpandable reviews={BASURERO.reviews} collapseAfter={8} collapseAfterMobile={4} />
           </Reviews>
         )}
 

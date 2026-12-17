@@ -10,8 +10,8 @@
  * despliega.
  *
  * La grilla se puede reemplazar pasando `children` — es lo que hacen
- * /parasol y /soplador con `ReviewsExpandable`, que corta en 8 y suma un
- * "Ver más".
+ * las landings de producto con `ReviewsExpandable`, que corta en 8 (en mobile,
+ * en 4) y suma un "Ver más".
  *
  * Por qué un slot y no un prop `collapseAfter`: con el prop, este archivo
  * tenía que importar el componente cliente, y ese import mete la referencia

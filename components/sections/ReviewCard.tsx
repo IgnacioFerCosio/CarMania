@@ -11,9 +11,9 @@ import type { Review } from '@/lib/landings/types';
 import { Icon } from '@/components/ui/Icon';
 import { Stars } from '@/components/ui/Stars';
 
-export function ReviewCard({ review: r }: { review: Review }) {
+export function ReviewCard({ review: r, className = '' }: { review: Review; className?: string }) {
   return (
-    <li className="flex flex-col overflow-hidden rounded-2xl border border-ink-800 bg-ink-950">
+    <li className={`flex flex-col overflow-hidden rounded-2xl border border-ink-800 bg-ink-950${className ? ` ${className}` : ''}`}>
       {/* Sin foto del cliente, la tarjeta es sólo texto. */}
       {r.image && <ReviewImage image={r.image} />}
 

@@ -140,7 +140,7 @@ export default async function ParasolPage() {
 
         {/* 8. Reseñas */}
         <Reviews config={PARASOL}>
-          <ReviewsExpandable reviews={PARASOL.reviews} collapseAfter={8} />
+          <ReviewsExpandable reviews={PARASOL.reviews} collapseAfter={8} collapseAfterMobile={4} />
         </Reviews>
 
         {/* 9. Garantía + medios de pago */}

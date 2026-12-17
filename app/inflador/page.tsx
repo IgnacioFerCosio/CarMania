@@ -151,7 +151,7 @@ export default async function InfladorPage() {
         {/* 7. Reseñas: sólo con reseñas reales cargadas */}
         {INFLADOR.reviews.length > 0 && (
           <Reviews config={INFLADOR}>
-            <ReviewsExpandable reviews={INFLADOR.reviews} collapseAfter={8} />
+            <ReviewsExpandable reviews={INFLADOR.reviews} collapseAfter={8} collapseAfterMobile={4} />
           </Reviews>
         )}
 

@@ -166,7 +166,7 @@ export default async function TrabavolantePage() {
         {/* 8. Reseñas: sólo con reseñas reales cargadas */}
         {TRABAVOLANTE.reviews.length > 0 && (
           <Reviews config={TRABAVOLANTE}>
-            <ReviewsExpandable reviews={TRABAVOLANTE.reviews} collapseAfter={8} />
+            <ReviewsExpandable reviews={TRABAVOLANTE.reviews} collapseAfter={8} collapseAfterMobile={4} />
           </Reviews>
         )}
 
