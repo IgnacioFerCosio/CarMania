@@ -12,10 +12,10 @@
  * importar de `./soporte`.
  *
  * ⚠️ PLACEHOLDERS pendientes antes de que /inflador reciba tráfico:
- *   - Precios: provisorios, marcados `// TODO PRECIO REAL`. Cumplen las
- *     promesas del copy ("2ª al 50%", "3ª GRATIS"); lo vigila el test.
- *   - Shopify: los 3 productos no existen (`productId` en `''`): el botón
- *     queda deshabilitado ("Producto no disponible").
+ *   - Precios: los de la calculadora del panel (x1 $99.990), cargados igual
+ *     en Shopify (2026-12-17). Cumplen las promesas del copy ("2ª al 50%",
+ *     "3ª GRATIS"); lo vigila el test.
+ *   - Shopify: x1 producto común; x2 y x3 bundles de la app Bundles.
  *   - Imágenes: los pasos (INF-09…11) y los packs (INF-13…15) siguen siendo
  *     cajas "FOTO PENDIENTE" con su ID. Se reemplazan con el mismo nombre.
  *   - Reseñas: cargadas, con sus fotos (INF-R1…R8).
@@ -140,8 +140,8 @@ const INFLADOR_HERO_REVIEWS: readonly Review[] = [
 const INFLADOR_BUNDLES: readonly Bundle[] = [
   {
     id: 'single',
-    productId: '', // TODO SHOPIFY — el producto x1 no existe todavía
-    fallbackVariantId: '',
+    productId: 'gid://shopify/Product/10525257826419',
+    fallbackVariantId: 'gid://shopify/ProductVariant/67656290926707',
     label: 'LLEVÁ 1',
     subtitle: 'Nunca más sin aire.',
     quantity: 1,
@@ -150,14 +150,14 @@ const INFLADOR_BUNDLES: readonly Bundle[] = [
     bonus: '+ manguera y picos para todo',
     freeShipping: true,
     recommended: false,
-    fallbackPrice: 49990, // TODO PRECIO REAL
-    fallbackCompare: 89990, // TODO PRECIO REAL
+    fallbackPrice: 99990, // el de la calculadora del panel
+    fallbackCompare: 150000,
     image: '/inflador/bundles/InfladorX1.webp',
   },
   {
     id: 'double',
-    productId: '', // TODO SHOPIFY — el producto x2 no existe todavía
-    fallbackVariantId: '',
+    productId: 'gid://shopify/Product/10525260742771', // bundle de Shopify (2 × el x1)
+    fallbackVariantId: 'gid://shopify/ProductVariant/67656295350387',
     label: 'LLEVÁ 2',
     subtitle: '50% OFF en la 2ª unidad.',
     quantity: 2,
@@ -166,14 +166,14 @@ const INFLADOR_BUNDLES: readonly Bundle[] = [
     bonus: 'Uno para cada auto de la casa',
     freeShipping: true,
     recommended: true,
-    fallbackPrice: 74990, // TODO PRECIO REAL — 1,5 × el x1 (redondeado)
-    fallbackCompare: 179980, // TODO PRECIO REAL
+    fallbackPrice: 149985, // 1,5 × el x1
+    fallbackCompare: 300000,
     image: '/inflador/bundles/InfladorX2.webp',
   },
   {
     id: 'triple',
-    productId: '', // TODO SHOPIFY — el producto x3 no existe todavía
-    fallbackVariantId: '',
+    productId: 'gid://shopify/Product/10525263462515', // bundle de Shopify (3 × el x1)
+    fallbackVariantId: 'gid://shopify/ProductVariant/67656301543539',
     label: 'LLEVÁ 3',
     subtitle: 'La 3ª unidad es GRATIS.',
     quantity: 3,
@@ -182,8 +182,8 @@ const INFLADOR_BUNDLES: readonly Bundle[] = [
     bonus: 'Para regalar (o para la moto)',
     freeShipping: true,
     recommended: false,
-    fallbackPrice: 99980, // TODO PRECIO REAL — 2 × el x1
-    fallbackCompare: 269970, // TODO PRECIO REAL
+    fallbackPrice: 199980, // 2 × el x1
+    fallbackCompare: 450000,
     image: '/inflador/bundles/InfladorX3.webp',
   },
 ];
@@ -202,7 +202,7 @@ const INFLADOR_UPSELL_CHAIN: readonly UpsellTier[] = INFLADOR_BUNDLES.map(
 export const INFLADOR = {
   brand: {
     tagline: 'Inflador Pulse PRO™',
-    productHandle: 'inflador-pulse-pro', // TODO SHOPIFY — confirmar al crear el producto
+    productHandle: 'inflador-pulse-pro',
     // Estrellas y clientes de arriba de los packs: los de la marca (los del
     // soporte), como en /trabavolante. El producto todavía no tiene los suyos.
     socialProofCount: SOPORTE.brand.socialProofCount,
@@ -212,8 +212,8 @@ export const INFLADOR = {
   },
   // Espejo del bundle x1.
   fallbackPricing: {
-    price: 49990, // TODO PRECIO REAL
-    compareAtPrice: 89990, // TODO PRECIO REAL
+    price: 99990,
+    compareAtPrice: 150000,
     currency: 'ARS',
   },
   headlines: {

@@ -488,7 +488,7 @@ export const STORE_PRODUCTS: readonly StoreProduct[] = [
     comingSoon: true,
   },
   {
-    // ⚠️ El producto NO existe en Shopify y faltan imágenes de la landing
+    // ⚠️ Ya está en Shopify (2026-12-17), pero faltan imágenes de la landing
     // (placeholders "FOTO PENDIENTE", ver docs/superpowers/specs/inflador-assets.md).
     // Por eso `comingSoon`: 404 en producción, fuera de /tienda.
     handle: 'inflador-pulse-pro',
@@ -497,7 +497,7 @@ export const STORE_PRODUCTS: readonly StoreProduct[] = [
       'Inflador inalámbrico con pantalla digital: elegís la presión, apretás y se corta solo. Para auto, moto, bici y pelotas.',
     image: '/inflador/hero/inflador-oscuro.webp',
     href: '/inflador',
-    fallbackPrice: 49990, // TODO PRECIO REAL — espejo de INFLADOR.fallbackPricing.price
+    fallbackPrice: 99990, // espejo de INFLADOR.fallbackPricing.price
     specTag: '150 PSI · SIN CABLES',
     badge: 'NUEVO',
     comingSoon: true,

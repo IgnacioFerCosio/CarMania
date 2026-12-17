@@ -19,8 +19,8 @@
  * boquillas ni maletín.
  *
  * ⚠️ Pendientes antes de recibir tráfico:
- *   - Shopify: los 3 productos no existen (`productId` en ''), el botón de
- *     compra queda deshabilitado.
+ *   - Shopify: cargado el 2026-12-17 (x1 común; x2 y x3 bundles de la app
+ *     Bundles), con estos mismos precios y tachados.
  *   - Precios tachados (`fallbackCompare`): provisorios, `// TODO TACHADO`.
  *   - `socialProofCount` ("Miles"): placeholder hasta tener ventas.
  */
@@ -111,8 +111,8 @@ const TORNADO_REVIEWS = [
 const TORNADO_BUNDLES: readonly Bundle[] = [
   {
     id: 'single',
-    productId: '', // TODO SHOPIFY — el producto x1 no existe todavía
-    fallbackVariantId: '',
+    productId: 'gid://shopify/Product/10525258154099',
+    fallbackVariantId: 'gid://shopify/ProductVariant/67656291287155',
     label: 'LLEVÁ 1',
     subtitle: 'Un soplador. Cero hojas.',
     quantity: 1,
@@ -127,8 +127,8 @@ const TORNADO_BUNDLES: readonly Bundle[] = [
   },
   {
     id: 'double',
-    productId: '', // TODO SHOPIFY — el producto x2 no existe todavía
-    fallbackVariantId: '',
+    productId: 'gid://shopify/Product/10525264511091', // bundle de Shopify (2 × el x1)
+    fallbackVariantId: 'gid://shopify/ProductVariant/67656303902835',
     label: 'LLEVÁ 2',
     subtitle: '50% OFF en la 2ª unidad.',
     quantity: 2,
@@ -143,8 +143,8 @@ const TORNADO_BUNDLES: readonly Bundle[] = [
   },
   {
     id: 'triple',
-    productId: '', // TODO SHOPIFY — el producto x3 no existe todavía
-    fallbackVariantId: '',
+    productId: 'gid://shopify/Product/10525266837619', // bundle de Shopify (3 × el x1)
+    fallbackVariantId: 'gid://shopify/ProductVariant/67656317763699',
     label: 'LLEVÁ 3',
     subtitle: 'La 3ª unidad es GRATIS.',
     quantity: 3,
