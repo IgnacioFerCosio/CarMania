@@ -151,7 +151,7 @@ const INFLADOR_BUNDLES: readonly Bundle[] = [
     freeShipping: true,
     recommended: false,
     fallbackPrice: 99990, // el de la calculadora del panel
-    fallbackCompare: 150000,
+    fallbackCompare: 130000,
     image: '/inflador/bundles/InfladorX1.webp',
   },
   {
@@ -167,7 +167,7 @@ const INFLADOR_BUNDLES: readonly Bundle[] = [
     freeShipping: true,
     recommended: true,
     fallbackPrice: 149985, // 1,5 × el x1
-    fallbackCompare: 300000,
+    fallbackCompare: 260000,
     image: '/inflador/bundles/InfladorX2.webp',
   },
   {
@@ -183,7 +183,7 @@ const INFLADOR_BUNDLES: readonly Bundle[] = [
     freeShipping: true,
     recommended: false,
     fallbackPrice: 199980, // 2 × el x1
-    fallbackCompare: 450000,
+    fallbackCompare: 390000,
     image: '/inflador/bundles/InfladorX3.webp',
   },
 ];
@@ -213,7 +213,7 @@ export const INFLADOR = {
   // Espejo del bundle x1.
   fallbackPricing: {
     price: 99990,
-    compareAtPrice: 150000,
+    compareAtPrice: 130000,
     currency: 'ARS',
   },
   headlines: {

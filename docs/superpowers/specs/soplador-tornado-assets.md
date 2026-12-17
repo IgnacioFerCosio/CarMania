@@ -5,7 +5,7 @@ intercambiable (botón rojo), cargador y manual. Lo vende LAMBO TECH (código
 `D-040101/N19`). **No tenemos el producto en mano**: todo el material sale de
 IA, con la foto del proveedor como referencia de forma.
 
-Precios: x1 $119.990 · x2 $179.990 (2ª al 50%) · x3 $239.990 (3x2).
+Precios: x1 $99.990 · x2 $149.985 (2ª al 50%) · x3 $199.980 (3x2); tachado $130.000 por unidad (2026-12-17).
 
 ## Specs del proveedor (2026-11-12)
 

@@ -21,7 +21,7 @@
  * ⚠️ Pendientes antes de recibir tráfico:
  *   - Shopify: cargado el 2026-12-17 (x1 común; x2 y x3 bundles de la app
  *     Bundles), con estos mismos precios y tachados.
- *   - Precios tachados (`fallbackCompare`): provisorios, `// TODO TACHADO`.
+ *   - Precios (2026-12-17): los mismos que el inflador, tachado $130.000 por unidad.
  *   - `socialProofCount` ("Miles"): placeholder hasta tener ventas.
  */
 import type { Bundle, LandingConfig, UpsellTier } from './types';
@@ -121,8 +121,8 @@ const TORNADO_BUNDLES: readonly Bundle[] = [
     bonus: '+ batería y cargador incluidos',
     freeShipping: true,
     recommended: false,
-    fallbackPrice: 119990,
-    fallbackCompare: 179990, // TODO TACHADO — provisorio
+    fallbackPrice: 99990, // mismo precio que el inflador
+    fallbackCompare: 130000,
     image: '/tornado/bundles/TornadoX1.webp',
   },
   {
@@ -137,8 +137,8 @@ const TORNADO_BUNDLES: readonly Bundle[] = [
     bonus: '+ 2 baterías y 2 cargadores',
     freeShipping: true,
     recommended: true,
-    fallbackPrice: 179990,
-    fallbackCompare: 359980, // TODO TACHADO — provisorio (2 × el tachado del x1)
+    fallbackPrice: 149985, // 1,5 × el x1
+    fallbackCompare: 260000, // 2 × el tachado del x1
     image: '/tornado/bundles/TornadoX2.webp',
   },
   {
@@ -153,8 +153,8 @@ const TORNADO_BUNDLES: readonly Bundle[] = [
     bonus: '+ 3 baterías y 3 cargadores',
     freeShipping: true,
     recommended: false,
-    fallbackPrice: 239990,
-    fallbackCompare: 539970, // TODO TACHADO — provisorio (3 × el tachado del x1)
+    fallbackPrice: 199980, // 2 × el x1
+    fallbackCompare: 390000, // 3 × el tachado del x1
     image: '/tornado/bundles/TornadoX3.webp',
   },
 ];
@@ -180,8 +180,8 @@ export const TORNADO = {
     reviewsCount: TORNADO_REVIEWS.length,
   },
   fallbackPricing: {
-    price: 119990,
-    compareAtPrice: 179990, // TODO TACHADO — espejo del x1
+    price: 99990,
+    compareAtPrice: 130000, // espejo del x1
     currency: 'ARS',
   },
   headlines: {
