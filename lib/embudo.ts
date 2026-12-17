@@ -38,6 +38,7 @@ export const LANDINGS_EMBUDO = [
   '/soplador-tornado',
   '/trabavolante',
   '/llavero-rescate',
+  '/inflador',
 ] as const;
 
 const FUENTES: readonly Fuente[] = ['meta', 'tiktok', 'google', 'email', 'otro', 'directo'];

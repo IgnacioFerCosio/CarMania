@@ -337,7 +337,18 @@ export type MediaSlot = {
  */
 export type SectionTitle = { eyebrow?: string; title: string; accent: string };
 
-export type ComparisonColumn = { name: string; image: string; width: number; height: number };
+export type ComparisonColumn = {
+  name: string;
+  image: string;
+  width: number;
+  height: number;
+  /**
+   * Cuánto más alta que la fila de figuras sale esta imagen (1,5 = 50 % más).
+   * Crece para arriba, por encima de la tabla, sin recortarse. Sin esto, la
+   * figura entra justa en la fila, como en /llavero-rescate y /trabavolante.
+   */
+  grow?: number;
+};
 
 export type AdvertorialData = {
   /** El copy del hero sale de `headlines`, como en las otras landings. */

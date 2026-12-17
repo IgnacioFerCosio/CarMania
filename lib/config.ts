@@ -456,20 +456,30 @@ export const STORE_PRODUCTS: readonly StoreProduct[] = [
     hidden: true,
   },
   {
-    // Reemplaza al Turbo. Producto sin Shopify todavía: `comingSoon` para que
-    // /soplador-tornado dé 404 en producción (en dev se ve). Publicar = sacar
-    // el flag.
-    // Plan de material: docs/superpowers/specs/soplador-tornado-assets.md.
+    // Reemplaza al Turbo. En Shopify desde el 2026-12-17 y publicado ese día
+    // (hay stock). Plan de material: docs/superpowers/specs/soplador-tornado-assets.md.
     handle: 'soplador-tornado-pro',
     title: 'Soplador Tornado PRO™',
     blurb:
       'Soplador inalámbrico de alta potencia con batería desmontable. Hojas, agua del auto, polvo del taller y el fuego de la parrilla.',
     image: '/tornado/hero/tornado-hero.webp',
     href: '/soplador-tornado',
-    fallbackPrice: 119990, // espejo de TORNADO.fallbackPricing.price
+    fallbackPrice: 99990, // espejo de TORNADO.fallbackPricing.price
     specTag: 'INALÁMBRICO · 35.000 Pa',
     badge: 'NUEVO',
-    comingSoon: true,
+  },
+  {
+    // En Shopify desde el 2026-12-17 y publicado ese día (hay stock).
+    // Material: docs/superpowers/specs/inflador-assets.md.
+    handle: 'inflador-pulse-pro',
+    title: 'Inflador Pulse PRO™',
+    blurb:
+      'Inflador inalámbrico con pantalla digital: elegís la presión, apretás y se corta solo. Para auto, moto, bici y pelotas.',
+    image: '/inflador/hero/inflador-oscuro.webp',
+    href: '/inflador',
+    fallbackPrice: 99990, // espejo de INFLADOR.fallbackPricing.price
+    specTag: '150 PSI · SIN CABLES',
+    badge: 'NUEVO',
   },
   {
     // ⚠️ El producto NO existe en Shopify y la landing usa material de
