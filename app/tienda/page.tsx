@@ -30,6 +30,11 @@ import { EventSwitch } from '@/components/ui/EventSwitch';
 import { ALL_UPSELL_CHAINS } from '@/lib/landings';
 import { SOPORTE } from '@/lib/landings/soporte';
 import { PARASOL } from '@/lib/landings/parasol';
+import { TORNADO } from '@/lib/landings/tornado';
+import { INFLADOR } from '@/lib/landings/inflador';
+import { TRABAVOLANTE } from '@/lib/landings/trabavolante';
+import { BASURERO } from '@/lib/landings/basurero';
+import type { LandingConfig } from '@/lib/landings/types';
 
 export const metadata: Metadata = {
   title: 'Tienda — CARMANIA',
@@ -81,8 +86,22 @@ async function getProducts(): Promise<{ product: StoreProduct; price: number }[]
  * "<CYBER.shortName> −X%" de la card: el descuento del pack de entrada de su landing
  * (precio contra tachado, mismos números que ve quien entra a la landing).
  */
+/**
+ * La landing de cada card, para sacar el descuento de su pack de entrada. Una
+ * card cuya landing no esté acá sale sin el chip: al activar una landing nueva,
+ * sumala. (Esto es Server Component: importar las configs no pesa en el JS.)
+ */
+const LANDING_BY_HREF: Record<string, LandingConfig> = {
+  '/': SOPORTE,
+  '/parasol': PARASOL,
+  '/soplador-tornado': TORNADO,
+  '/inflador': INFLADOR,
+  '/trabavolante': TRABAVOLANTE,
+  '/basurero': BASURERO,
+};
+
 function cyberPctOf(product: StoreProduct, bundlesData: Record<string, BundleData>): number {
-  const landing = product.href === '/' ? SOPORTE : product.href === '/parasol' ? PARASOL : null;
+  const landing = LANDING_BY_HREF[product.href];
   const single = landing?.bundles[0];
   if (!single) return 0;
   const live = bundlesData[single.productId];

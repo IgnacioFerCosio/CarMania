@@ -15,12 +15,13 @@
  * Sin pack de 1: los packs son 2x / 4x / 6x (ver el comentario de los
  * bundles en la config).
  *
- * Con `comingSoon: true` en STORE_PRODUCTS (estado actual en producción) esta ruta
- * se abre sólo con la URL: fuera del sitemap, "Próximamente" sin link en /tienda
- * y `noindex`. Publicarla es sacar ese flag.
- * A diferencia de /soplador, no da 404.
+ * MIENTRAS tenga `comingSoon: true` en STORE_PRODUCTS esta ruta responde 404
+ * en producción, como las otras landings sin lanzar (antes se abría con la
+ * URL; se ocultó el 2026-12-17). En dev y en las previews se ve. Publicarla es
+ * sacar ese flag.
  */
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import ReactDOM from 'react-dom';
 import { Navbar } from '@/components/layout/Navbar';
 import { CountdownBanner } from '@/components/layout/CountdownBanner';
@@ -54,7 +55,7 @@ import { getProduct, getBundlesData, type BundleData } from '@/lib/shopify';
 import { ROMPEVIDRIOS } from '@/lib/landings/rompevidrios';
 import { SOPORTE } from '@/lib/landings/soporte';
 import { ALL_UPSELL_CHAINS } from '@/lib/landings';
-import { STORE_PRODUCTS, showsDrafts } from '@/lib/config';
+import { STORE_PRODUCTS, isPublished, showsDrafts } from '@/lib/config';
 
 const STORE = STORE_PRODUCTS.find((p) => p.href === '/llavero-rescate')!;
 const ADV = ROMPEVIDRIOS.advertorial;
@@ -75,8 +76,9 @@ const PRICING_CONFIG = {
 };
 export const revalidate = 300;
 
-// Con `comingSoon` se abre con la URL, pero los buscadores no la indexan.
+// Sin publicar, la ruta es un 404 (en dev y previews se ve, con `noindex`).
 export function generateMetadata(): Metadata {
+  if (!isPublished(STORE)) return {};
   return STORE.comingSoon ? { ...METADATA, robots: { index: false, follow: false } } : METADATA;
 }
 
@@ -98,6 +100,7 @@ const METADATA: Metadata = {
 };
 
 export default async function RompevidriosPage() {
+  if (!isPublished(STORE)) notFound();
   const drafts = showsDrafts();
 
   // La portada del video del hero es el LCP, como en / y /parasol:

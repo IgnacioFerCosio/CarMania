@@ -74,7 +74,9 @@ export function ProductCard({
           el `overflow-hidden` la recorta contra el radio, así lo redondeado
           es la imagen y no un contenedor con la foto flotando adentro.
           El degradado quedó de fallback mientras carga. */}
-      <div className="relative m-2 mb-0 aspect-square overflow-hidden rounded-xl bg-[radial-gradient(circle_at_50%_38%,#31343A,#191B1F_78%)]">
+      {/* Envoltorio sin recorte: el logo del evento se sale de la foto. */}
+      <div className="relative m-2 mb-0">
+      <div className="relative aspect-square overflow-hidden rounded-xl bg-[radial-gradient(circle_at_50%_38%,#31343A,#191B1F_78%)]">
         {cyber && product.eventImage ? (
           <EventSwitch
             on={<Image src={product.eventImage} alt={product.title} fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" className="object-cover" />}
@@ -116,11 +118,15 @@ export function ProductCard({
           </Tag>
         </div>
 
-        {/* Cyber: el logo del evento en la esquina de la foto (se esconde solo
-            pasada la extensión). */}
+      </div>
+
+        {/* Evento: el logo montado sobre la esquina de abajo a la derecha de
+            la foto, mitad adentro y mitad afuera, para tapar poco el
+            producto (se esconde solo pasada la extensión). Lo que baja de la
+            foto lo esquiva el título con el hueco de abajo. */}
         {cyber && (
-          <div className="pointer-events-none absolute bottom-1.5 right-1.5 rotate-6">
-            <CyberLogo className="h-12 sm:h-14" />
+          <div className="pointer-events-none absolute -bottom-5 -right-1 z-10 rotate-6 sm:-bottom-6">
+            <CyberLogo className="h-10 sm:h-12" />
           </div>
         )}
       </div>
@@ -130,6 +136,11 @@ export function ProductCard({
           alinea los links si los títulos ocupan distinta cantidad de líneas. */}
       <div className="flex flex-1 flex-col border-t border-ink-800 p-3 sm:p-5">
         <h3 className="font-display text-sm font-black italic uppercase tracking-wide text-white sm:text-base">
+          {/* Hueco a la derecha del primer renglón, donde baja el logo del
+              evento (sólo en sus fechas): el título lo rodea. */}
+          {cyber && (
+            <span aria-hidden="true" className="float-right hidden h-3 w-[60px] event:block sm:h-2 sm:w-16" />
+          )}
           {product.title}
         </h3>
         <p className="mt-1.5 text-[10px] font-bold uppercase leading-snug tracking-wider text-ink-400 sm:text-[11px]">

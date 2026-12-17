@@ -514,9 +514,9 @@ export const STORE_PRODUCTS: readonly StoreProduct[] = [
     comingSoon: true,
   },
   {
-    // La foto es la del llavero solo (unidad), no el pack x2. En producción
-    // sigue como "Próximamente" (2026-11-08): se abre sólo con la URL, con
-    // noindex. Publicarlo es sacar `comingSoon`.
+    // La foto es la del llavero solo (unidad), no el pack x2. Sin lanzar:
+    // 404 en producción desde el 2026-12-17 (antes se abría con la URL).
+    // Publicarlo es sacar `comingSoon`.
     handle: 'pack-x2-llavero-rescate-pro',
     title: 'Llavero Rescate PRO™',
     blurb:
