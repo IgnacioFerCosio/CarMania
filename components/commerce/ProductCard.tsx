@@ -123,7 +123,7 @@ export function ProductCard({
         {/* Evento: el logo montado sobre la esquina de abajo a la derecha de
             la foto, mitad adentro y mitad afuera, para tapar poco el
             producto (se esconde solo pasada la extensión). Lo que baja de la
-            foto lo esquiva el título con el hueco de abajo. */}
+            foto lo deja libre el padding del texto. */}
         {cyber && (
           <div className="pointer-events-none absolute -bottom-5 -right-1 z-10 rotate-6 sm:-bottom-6">
             <CyberLogo className="h-10 sm:h-12" />
@@ -134,13 +134,14 @@ export function ProductCard({
       {/* Sin descripción: la card sólo invita a entrar (título + chip + link);
           el `blurb` de config queda para otros usos. El `mt-auto` de abajo
           alinea los links si los títulos ocupan distinta cantidad de líneas. */}
-      <div className="flex flex-1 flex-col border-t border-ink-800 p-3 sm:p-5">
+      {/* En el evento, el texto arranca debajo de lo que baja el logo (20 px,
+          24 px desde sm): el título usa todo el ancho y no queda tapado. */}
+      <div
+        className={`flex flex-1 flex-col border-t border-ink-800 p-3 sm:p-5 ${
+          cyber ? 'event:pt-5 sm:event:pt-6' : ''
+        }`}
+      >
         <h3 className="font-display text-sm font-black italic uppercase tracking-wide text-white sm:text-base">
-          {/* Hueco a la derecha del primer renglón, donde baja el logo del
-              evento (sólo en sus fechas): el título lo rodea. */}
-          {cyber && (
-            <span aria-hidden="true" className="float-right hidden h-3 w-[60px] event:block sm:h-2 sm:w-16" />
-          )}
           {product.title}
         </h3>
         <p className="mt-1.5 text-[10px] font-bold uppercase leading-snug tracking-wider text-ink-400 sm:text-[11px]">

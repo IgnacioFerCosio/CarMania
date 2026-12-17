@@ -465,7 +465,7 @@ export const STORE_PRODUCTS: readonly StoreProduct[] = [
     image: '/tornado/hero/tornado-hero.webp',
     href: '/soplador-tornado',
     fallbackPrice: 99990, // espejo de TORNADO.fallbackPricing.price
-    specTag: 'INALÁMBRICO · 35.000 Pa',
+    specTag: 'INALÁMBRICO · 35.000\u00a0Pa', // sin corte entre número y unidad
     badge: 'NUEVO',
   },
   {
