@@ -13,7 +13,7 @@
  *   - Reseñas / `brand.socialProofCount` / `ratingBreakdown`: inventadas
  *     (ver el bloque de aviso sobre `PARASOL_REVIEWS`).
  *
- * Shopify (sincronizado 2026-09-11): los 3 productos existen y los precios de
+ * Shopify (x1 a x3 del 2026-09-11, x4 a x6 del 2026-12-19): los 6 productos existen y los precios de
  * `fallbackPrice`/`fallbackCompare`/`fallbackPricing` son espejo de lo que
  * está cargado. Ojo que el handle del x1 es `parasol-pro™` — CON el ™, porque
  * Shopify lo generó a partir del título y quedó así. `getProduct('parasol-pro')`
@@ -206,16 +206,46 @@ const PARASOL_BUNDLES: readonly Bundle[] = [
   },
 ];
 
-const PARASOL_UPSELL_CHAIN: readonly UpsellTier[] = PARASOL_BUNDLES.map(
-  (b): UpsellTier => ({
+/**
+ * Los 3 packs de las cards más x4, x5 y x6, que sólo se ofrecen en el carrito
+ * ("Sumá una unidad más") y, el x6, en su card propia durante el evento. Igual
+ * que el soporte (ver el comentario de `UPSELL_CHAIN` en ./soporte). En Shopify
+ * son bundles de la app Bundles, como el x2 y el x3: se crean y se editan ahí.
+ */
+const PARASOL_UPSELL_CHAIN: readonly UpsellTier[] = [
+  ...PARASOL_BUNDLES.map((b): UpsellTier => ({
     id: b.id,
     productId: b.productId,
     fallbackVariantId: b.fallbackVariantId,
     quantity: b.quantity,
     unitsLabel: b.unitsLabel,
     fallbackPrice: b.fallbackPrice,
-  }),
-);
+  })),
+  {
+    id: 'x4',
+    productId: 'gid://shopify/Product/10532033331315',
+    fallbackVariantId: 'gid://shopify/ProductVariant/67696299507827',
+    quantity: 4,
+    unitsLabel: '4 unidades',
+    fallbackPrice: 109990,
+  },
+  {
+    id: 'x5',
+    productId: 'gid://shopify/Product/10532033822835',
+    fallbackVariantId: 'gid://shopify/ProductVariant/67696309469299',
+    quantity: 5,
+    unitsLabel: '5 unidades',
+    fallbackPrice: 124990,
+  },
+  {
+    id: 'x6',
+    productId: 'gid://shopify/Product/10532034117747',
+    fallbackVariantId: 'gid://shopify/ProductVariant/67696311435379',
+    quantity: 6,
+    unitsLabel: '6 unidades',
+    fallbackPrice: 139990,
+  },
+];
 
 export const PARASOL = {
   brand: {
@@ -451,6 +481,12 @@ export const PARASOL = {
   trustPillars: SOPORTE.trustPillars,
   bundles: PARASOL_BUNDLES,
   upsellChain: PARASOL_UPSELL_CHAIN,
+  pack6Card: {
+    image: '/parasol/bundles/ParasolX6.webp',
+    eventImage: '/parasol/bundles/ParasolX6-navidad.webp',
+    subtitle: 'Uno para cada auto. O para regalar.',
+    bonus: '+ 6 fundas incluidas',
+  },
   whatsappPrefilled: 'Hola CARMANIA! Quería consultar por el Parasol PRO...',
   metadata: {
     title: 'Parasol PRO™ — CARMANIA',

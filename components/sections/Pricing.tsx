@@ -32,7 +32,8 @@ export function Pricing({
 
   // Pack x6 (del evento; se ve sólo en sus fechas, `hidden event:block`): no es una de las cards de `bundles`, es el
   // último escalón de la escalera de upsell, con su propia card debajo.
-  const x6 = CYBER.enabled && CYBER.pack6Card ? config.upsellChain.find((t) => t.id === 'x6') : undefined;
+  const pack6 = CYBER.enabled && CYBER.pack6Card ? config.pack6Card : undefined;
+  const x6 = pack6 && config.upsellChain.find((t) => t.id === 'x6');
   const x6Data = x6 ? bundlesData[x6.productId] : undefined;
   const x6Total = x6Data?.price ?? x6?.fallbackPrice ?? 0;
   const x6Compare = x6Data?.compareAtPrice ?? 0;
@@ -305,7 +306,7 @@ export function Pricing({
 
         {/* Pack x6: card propia, ancha. Va DENTRO del <ul> para poder ordenarla: en mobile
             queda antes de la unidad suelta (order-3 vs order-4), en desktop ocupa toda la fila de abajo. */}
-        {x6 && (
+        {pack6 && x6 && (
           <li className="relative order-3 hidden overflow-visible rounded-3xl event:block border border-cyber-500/60 bg-ink-900 shadow-[0_30px_80px_-30px_rgb(var(--cyber-glow)/0.55)] md:order-1 md:col-span-3 md:mt-4">
             {/* En mobile la card es angosta: va la capa de las cards comunes (la ancha se afina en picos). */}
             <XmasSnowCap className="absolute -top-[14px] left-3 h-[28px] w-[calc(100%-1.5rem)] event:md:hidden" />
@@ -319,8 +320,8 @@ export function Pricing({
               <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-ink-950 ring-1 ring-inset ring-cyber-500/30 md:max-w-md md:justify-self-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={XMAS_DECOR ? '/bundles/BundleX6-navidad.webp' : '/bundles/BundleX6.webp'}
-                  alt="Pack x6 - Soporte Magnético PRO™"
+                  src={XMAS_DECOR ? pack6.eventImage : pack6.image}
+                  alt={`Pack x6 - ${brand.tagline}`}
                   width={900}
                   height={900}
                   loading="lazy"
@@ -338,7 +339,7 @@ export function Pricing({
                   Llevá 6
                 </h3>
                 <p className="mt-1 text-[11px] uppercase tracking-wider text-accent sm:text-xs md:text-sm">
-                  Uno para cada auto. O para regalar.
+                  {pack6.subtitle}
                 </p>
 
                 <div className="mt-4">
@@ -381,7 +382,7 @@ export function Pricing({
                   </li>
                   <li className="flex items-start gap-2 text-ink-200">
                     <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-                    <span>+ {x6.quantity} chapitas MagSafe</span>
+                    <span>{pack6.bonus}</span>
                   </li>
                   <li className="flex items-start gap-2 text-ink-200">
                     <Icon name="truck" className="mt-0.5 h-4 w-4 shrink-0 text-accent" />

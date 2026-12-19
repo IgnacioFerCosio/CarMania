@@ -183,7 +183,7 @@ export const CYBER = {
    * Producción no lo lee: ahí manda sólo la fecha. Pasado el evento, `false`.
    */
   previewOn: true,
-  /** Card propia para el pack x6 del soporte debajo de los 3 packs. */
+  /** Card propia para el pack x6 debajo de los 3 packs (landings con `pack6Card`). */
   pack6Card: true,
 } as const;
 

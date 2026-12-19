@@ -146,7 +146,7 @@ presencia web del producto.
   pestaña); en prod ese código no se incluye. En el evento se ve el
   banner fijo del evento (`CyberBanner`, reemplaza al contador de 8 h; en
   `/tienda` lleva a `#productos`), los logos, "<shortName> −X%" en packs y
-  cards, la card propia del pack x6 del soporte (`pack6Card`), el carrito con
+  cards, la card propia del pack x6 de soporte y parasol (`pack6Card`), el carrito con
   los colores del evento ("Combo <shortName>") y saca la barra negra de las
   landings. **Los colores salen de `lib/event-theme.ts`** (paletas del manual
   de marca, página "Eventos"): Tailwind arma la escala `cyber-*`, `text-cyber-on`

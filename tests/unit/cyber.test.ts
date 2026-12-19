@@ -109,9 +109,14 @@ describe('CYBER — contenido', () => {
     }
   });
 
-  it('el pack x6 de la card propia existe en la escalera del soporte', () => {
+  it('el pack x6 de la card propia existe en la escalera de su landing', () => {
     if (!CYBER.pack6Card) return;
-    expect(SOPORTE.upsellChain.some((t) => t.id === 'x6')).toBe(true);
+    for (const landing of [SOPORTE, PARASOL]) {
+      const x6 = landing.upsellChain.find((t) => t.id === 'x6');
+      expect(landing.pack6Card, landing.brand.tagline).toBeDefined();
+      expect(x6, landing.brand.tagline).toBeDefined();
+      expect(landing.pack6Card.bonus).toContain(`+ ${x6!.quantity} `);
+    }
   });
 
   it('el "<shortName> −X%" no lleva fecha y el logo, si hay, vive en /cyber', () => {

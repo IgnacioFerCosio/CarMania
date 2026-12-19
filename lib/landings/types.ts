@@ -291,6 +291,18 @@ export type LandingConfig = {
   trustPillars: readonly { icon: string; title: string; desc: string }[];
   bundles: readonly Bundle[];
   upsellChain: readonly UpsellTier[];
+  /**
+   * Card propia del pack x6 debajo de los 3 packs (sólo durante el evento, con
+   * `CYBER.pack6Card`). El precio y las unidades salen del nivel `x6` de
+   * `upsellChain`; sin esto, la landing no la muestra.
+   */
+  pack6Card?: {
+    image: string;
+    /** Foto mientras el evento lleva decoración navideña. */
+    eventImage: string;
+    subtitle: string;
+    bonus: string;
+  };
   /** Texto prellenado del botón de WhatsApp. */
   whatsappPrefilled: string;
   metadata: {

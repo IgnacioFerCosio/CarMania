@@ -546,6 +546,12 @@ export const SOPORTE = {
   trustPillars: TRUST_PILLARS,
   bundles: BUNDLES,
   upsellChain: UPSELL_CHAIN,
+  pack6Card: {
+    image: '/bundles/BundleX6.webp',
+    eventImage: '/bundles/BundleX6-navidad.webp',
+    subtitle: 'Uno para cada auto. O para regalar.',
+    bonus: '+ 6 chapitas MagSafe',
+  },
   whatsappPrefilled: WHATSAPP_PREFILLED,
   metadata: METADATA,
 } satisfies LandingConfig;
