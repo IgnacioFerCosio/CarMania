@@ -1,6 +1,6 @@
 'use client';
 
-/** Los 3 libros digitales en el carrito, como 3x2. Ver `lib/ebooks.ts`. */
+/** Los 3 libros digitales en el carrito, a mitad de precio. Ver `lib/ebooks.ts`. */
 import { EBOOK_COMBO, type EbookOffer } from '@/lib/ebooks';
 import { formatARS } from '@/lib/shopify';
 import { Icon } from '@/components/ui/Icon';
@@ -15,11 +15,15 @@ type Props = {
 
 export function EbookCard({ offer, busy, cyber = false, onAdd }: Props) {
   const accent = cyber ? 'text-cyber-300' : 'text-accent';
+  // Sale de los dos precios de Shopify: el número nunca promete de más.
+  const off = offer.compareAtPrice
+    ? Math.floor((1 - offer.price / offer.compareAtPrice) * 100 + 0.1)
+    : 0;
   const solid = cyber ? 'bg-cyber-600 text-cyber-on' : 'bg-accent text-white';
 
   return (
     <section
-      aria-label="Oferta 3x2 en libros digitales"
+      aria-label="Oferta en libros digitales"
       className={`mt-3 rounded-2xl border border-dashed p-3 sm:p-4 ${
         cyber ? 'border-cyber-500/70 bg-cyber-600/10' : 'border-ink-700 bg-ink-900/60'
       }`}
@@ -40,14 +44,14 @@ export function EbookCard({ offer, busy, cyber = false, onAdd }: Props) {
 
         <div className="min-w-0 flex-1">
           <h3 className="flex items-start gap-2 text-[13px] font-semibold leading-tight text-white sm:text-sm">
-            {offer.compareAtPrice && (
+            {off > 0 && (
               <span
                 className={`shrink-0 rounded-md px-1.5 py-1 font-display text-sm font-black italic leading-none ${solid}`}
               >
-                {EBOOK_COMBO.badge}
+                −{off}%
               </span>
             )}
-            <span>{offer.compareAtPrice ? EBOOK_COMBO.title : 'Sumá los 3 libros'}</span>
+            <span>{EBOOK_COMBO.title}</span>
           </h3>
           <ul className="mt-1.5 text-[12px] leading-snug text-ink-300">
             {EBOOK_COMBO.books.map((b) => (

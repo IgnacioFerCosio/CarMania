@@ -51,14 +51,21 @@ presencia web del producto.
   30 puntos con los `.md` de `docs/ebook/` (se saltea si no están). **`docs/ebook/`
   está en `.gitignore` y nunca se commitea:** el repo es público y ahí están los
   libros que se venden.
-- **Combo de los 3 libros en el carrito (3x2):** `lib/ebooks.ts` +
-  `components/commerce/EbookCard.tsx`. Es un producto digital de Shopify (app
-  Digital Products, sin envío; los PDF llegan por mail). La card aparece sola en
-  producción cuando el producto está activo y publicado en "Carmania Headless";
-  en borrador sólo se ve en dev y previews. Suma para el mínimo de envío gratis
-  (lo calcula Envíalo), por eso la card dice "Y tu envío sale gratis" sólo
-  cuando es lo que lo destraba. Los PDF se cargan en la app con "Agregar
-  recurso": el cargador del conector reemplaza el archivo anterior.
+- **Los 3 libros digitales, solos o sumados:** `lib/ebooks.ts`. Son dos
+  productos de Shopify (app Digital Products, sin envío; los PDF llegan por
+  mail) con los mismos PDF: `EBOOK_SOLO` ($39.990, card en `/tienda` con botón
+  de compra, `LibrosCard.tsx`, sin landing) y `EBOOK_COMBO` ($19.990, la card
+  del carrito, `EbookCard.tsx`, con el precio del solo tachado). El carrito
+  tiene siempre uno de los dos y una sola unidad: con otro producto adentro va
+  el de $19.990 y si quedan solos vuelve a $39.990 (`planLibros`, lo aplica
+  `CartProvider` al agregar, quitar y rehidratar). No es un descuento
+  automático porque competiría con el del combo soporte + parasol. No van en
+  `STORE_PRODUCTS` (no tienen página). Cada card aparece sola cuando su producto
+  está activo y publicado en "Carmania Headless" (la de `/tienda`, en el build
+  siguiente); en borrador sólo en dev y previews. Suman para el mínimo de envío
+  gratis (lo calcula Envíalo), por eso la card dice "Y tu envío sale gratis" sólo
+  cuando es lo que lo destraba. Los PDF se cargan en la app en LOS DOS productos;
+  el cargador del conector reemplaza el archivo anterior.
   El mail de esa app es sólo texto y con varios archivos manda un .zip, así que
   lleva a `/guias/libros#<clave>` (`lib/guias/descargas.ts`): un botón por PDF,
   más las planillas y los sonidos. `/api/libros` (edge) lo baja como adjunto.

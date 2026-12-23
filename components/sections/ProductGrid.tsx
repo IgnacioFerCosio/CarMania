@@ -12,6 +12,7 @@
  * links: es el acceso rápido para abrir y editar cada landing. Los `hidden`
  * (pausados) no aparecen en ningún lado.
  */
+import { LibrosCard } from '@/components/commerce/LibrosCard';
 import { ProductCard } from '@/components/commerce/ProductCard';
 import {
   PAYMENT_LOGOS,
@@ -23,7 +24,10 @@ import {
 
 export function ProductGrid({
   products,
+  libros,
 }: {
+  /** Precio de los 3 libros digitales, o null si todavía no se venden. */
+  libros: number | null;
   // El precio llega igual (lo resuelve la página) pero la card ya no lo
   // muestra; se deja en el tipo para no tocar el fetch de /tienda.
   products: { product: StoreProduct; price: number; cyberPct?: number }[];
@@ -35,7 +39,7 @@ export function ProductGrid({
   // En desktop cada card mide lo mismo que en una grilla de 4: con menos
   // cards la grilla se angosta a ese ancho y queda centrada (N/4 del ancho
   // menos los gap-5 de 20px que sobran). En mobile y tablet siguen 2 columnas.
-  const n = visible.length;
+  const n = visible.length + (libros ? 1 : 0);
   const cols =
     n >= 4
       ? 'lg:grid-cols-4'
@@ -62,6 +66,7 @@ export function ProductGrid({
           {visible.map(({ product, cyberPct }) => (
             <ProductCard key={product.handle} product={product} cyberPct={cyberPct} />
           ))}
+          {libros && <LibrosCard price={libros} />}
         </div>
 
         {/* Medios de pago. Antes acá iba un CTA al más vendido, pero cada

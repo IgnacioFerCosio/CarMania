@@ -12,7 +12,7 @@ import { formatARS } from '@/lib/shopify';
 import { nextTierOf, tierOf } from '@/lib/tiers';
 import { CYBER, PAYMENT_LOGOS, PAYMENTS, SHIPPING } from '@/lib/config';
 import { COMBO_VARIANT_IDS, CROSS_SELL_LABEL } from '@/lib/landings/crossSells';
-import { onlyEbooks } from '@/lib/ebooks';
+import { EBOOK_COMBO, EBOOK_SOLO, onlyEbooks } from '@/lib/ebooks';
 import type { CartLine } from '@/lib/cart';
 import { Icon } from '@/components/ui/Icon';
 import { CyberLogo } from '@/components/ui/CyberLogo';
@@ -172,6 +172,12 @@ export function CartDrawer({
             busy={busy}
             onUpgrade={() => upgradeLine(line.id, next.variantId)}
           />
+        )}
+        {line.merchandiseId === EBOOK_SOLO.variantId && (
+          <p className="mt-2 text-[12px] leading-snug text-ink-300">
+            Si sumás cualquier otro producto, los libros te quedan en{' '}
+            <span className="font-bold text-white">{formatARS(EBOOK_COMBO.price)}</span>.
+          </p>
         )}
       </CartLineItem>
     );

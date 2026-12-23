@@ -31,7 +31,7 @@ import { INFLADOR } from '@/lib/landings/inflador';
 import { BASURERO } from '@/lib/landings/basurero';
 import { ROMPEVIDRIOS } from '@/lib/landings/rompevidrios';
 import { CROSS_SELLS, CROSS_SELL_DISCOUNT } from '@/lib/landings';
-import { EBOOK_COMBO } from '@/lib/ebooks';
+import { EBOOK_COMBO, EBOOK_SOLO } from '@/lib/ebooks';
 import type { LandingConfig, UpsellTier } from '@/lib/landings/types';
 
 // ── Entorno ──────────────────────────────────────────────────────────────
@@ -248,5 +248,18 @@ describe.runIf(configurado)('Shopify · combo de libros digitales', () => {
     if (!node) return ctx.skip();
     expect(Number(node.price.amount)).toBe(EBOOK_COMBO.price);
     expect(Number(node.compareAtPrice?.amount)).toBe(EBOOK_COMBO.compareAtPrice);
+  });
+
+  it('los libros solos: precio, variante y handle de lib/ebooks.ts', async (ctx) => {
+    const { product } = await storefront<{
+      product: { id: string; variants: { nodes: { id: string; price: { amount: string } }[] } } | null;
+    }>(
+      'query($h: String!) { product(handle: $h) { id variants(first: 1) { nodes { id price { amount } } } } }',
+      { h: EBOOK_SOLO.handle },
+    );
+    if (!product) return ctx.skip();
+    expect(product.id).toBe(EBOOK_SOLO.productId);
+    expect(product.variants.nodes[0].id).toBe(EBOOK_SOLO.variantId);
+    expect(Number(product.variants.nodes[0].price.amount)).toBe(EBOOK_SOLO.price);
   });
 });

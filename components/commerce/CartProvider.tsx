@@ -43,7 +43,14 @@ import { iniciarEmbudo, pasoEmbudo } from '@/lib/embudo';
 import { getVariantsByIds, type BundleData, type VariantPrice } from '@/lib/shopify';
 import { buildTiers, nextTierOf, type ResolvedTier } from '@/lib/tiers';
 import { crossSellFor, type ResolvedCrossSell } from '@/lib/crossSell';
-import { EBOOK_COMBO, ebookOfferFor, type EbookOffer } from '@/lib/ebooks';
+import {
+  EBOOK_COMBO,
+  ebookOfferFor,
+  ebookVariantFor,
+  isEbook,
+  planLibros,
+  type EbookOffer,
+} from '@/lib/ebooks';
 import { SHIPPING, showsDrafts } from '@/lib/config';
 import { track } from '@/lib/tracking';
 import { UPSELL_CHAIN, BRAND_SOPORTE } from '@/lib/landings/soporte';
@@ -63,7 +70,7 @@ type CartContextValue = {
   tiers: ResolvedTier[];
   /** La venta cruzada que corresponde al carrito actual, o null. */
   crossSell: ResolvedCrossSell | null;
-  /** El 3x2 de los libros digitales, o null si no se puede vender. */
+  /** Los libros digitales a mitad de precio, o null si no se pueden vender. */
   ebookOffer: EbookOffer | null;
   open: boolean;
   busy: boolean;
@@ -183,6 +190,7 @@ export function CartProvider({
     if (Number.isFinite(n) && n > 0) setStoredCount(n);
 
     getCart(stored)
+      .then((c) => c && acomodarLibros(c))
       .then((c) => {
         if (cancelled) return;
         // null ⇒ el carrito venció o ya se compró. Se descarta y el próximo
@@ -305,9 +313,22 @@ export function CartProvider({
    *    un callejón sin salida: no habría forma de comprar 6 unidades.
    */
   const addTier = useCallback(
-    async (variantId: string) => {
+    async (pedida: string) => {
       if (busy) return;
       setError(null);
+
+      let variantId = pedida;
+      if (isEbook(pedida)) {
+        // Los libros van una sola vez: si ya están, se muestran.
+        const libros = cart?.lines.find((l) => isEbook(l.merchandiseId));
+        if (libros) {
+          setOpen(true);
+          highlight(libros.id);
+          return;
+        }
+        // Con otro producto en el carrito entran directo a mitad de precio.
+        variantId = ebookVariantFor(cart?.lines.map((l) => l.merchandiseId) ?? []);
+      }
 
       const existing = cart?.lines.find((l) => l.merchandiseId === variantId);
       if (existing) {
@@ -352,9 +373,11 @@ export function CartProvider({
 
       setBusy(true);
       try {
-        const next = cart
-          ? await addCartLine(cart.id, variantId, 1)
-          : await createCart(variantId, 1, atributosDe());
+        const next = await acomodarLibros(
+          cart
+            ? await addCartLine(cart.id, variantId, 1)
+            : await createCart(variantId, 1, atributosDe()),
+        );
 
         setCart(next);
         safeSet(STORAGE_KEY, next.id);
@@ -450,7 +473,7 @@ export function CartProvider({
       setBusy(true);
       setError(null);
       try {
-        const next = await removeCartLine(cart.id, lineId);
+        const next = await acomodarLibros(await removeCartLine(cart.id, lineId));
         setCart(next);
       } catch (err) {
         console.error('[Cart] removeLine', err);
@@ -496,6 +519,25 @@ export function CartProvider({
   };
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
+}
+
+/**
+ * Deja los libros digitales al precio que corresponde (lib/ebooks.ts). Si algo
+ * falla devuelve el carrito como quedó en Shopify: la compra sigue igual.
+ */
+async function acomodarLibros(cart: Cart): Promise<Cart> {
+  const plan = planLibros(cart.lines);
+  if (!plan) return cart;
+  let actual = cart;
+  try {
+    for (const id of plan.remove) actual = await removeCartLine(actual.id, id);
+    if (plan.swap) {
+      actual = await swapCartLine(actual.id, plan.swap.lineId, plan.swap.variantId, 1);
+    }
+  } catch (err) {
+    console.error('[Cart] acomodarLibros', err);
+  }
+  return actual;
 }
 
 /**
