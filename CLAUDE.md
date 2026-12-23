@@ -59,6 +59,10 @@ presencia web del producto.
   (lo calcula Envíalo), por eso la card dice "Y tu envío sale gratis" sólo
   cuando es lo que lo destraba. Los PDF se cargan en la app con "Agregar
   recurso": el cargador del conector reemplaza el archivo anterior.
+  El mail de esa app es sólo texto y con varios archivos manda un .zip, así que
+  lleva a `/guias/libros#<clave>` (`lib/guias/descargas.ts`): un botón por PDF.
+  Los PDF van en los archivos de Shopify con esa clave al azar en el nombre.
+  **La clave no se escribe en el repo** (es público): vive en la plantilla del mail.
 - **`/llavero-rescate` es un advertorial**, no una landing de producto: una nota
   larga (situaciones → qué incluye → cómo funciona → comparativa → packs →
   medidas → reseñas → garantía → FAQ → cierre; historia y mito están
