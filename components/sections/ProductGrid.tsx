@@ -5,7 +5,7 @@
  * usa decide de dónde salen los precios (Shopify en el build, o el fallback
  * de config).
  *
- * Grilla de 4 como la de CARMOUNT. En producción muestra SÓLO lo que se
+ * Grilla de 4 como la de CARMOUNT (de 5 cuando son justo cinco). En producción muestra SÓLO lo que se
  * vende: sin cards "Próximamente" (un producto anunciado antes de tiempo es
  * una idea servida para que la copien). En dev y en las previews
  * (`showsDrafts`) muestra también los `comingSoon`, como
@@ -40,8 +40,11 @@ export function ProductGrid({
   // cards la grilla se angosta a ese ancho y queda centrada (N/4 del ancho
   // menos los gap-5 de 20px que sobran). En mobile y tablet siguen 2 columnas.
   const n = visible.length + (libros ? 1 : 0);
+  // Con 5 van las cinco en una fila, para que la última no quede sola abajo.
   const cols =
-    n >= 4
+    n === 5
+      ? 'lg:grid-cols-5'
+      : n >= 4
       ? 'lg:grid-cols-4'
       : n === 3
         ? 'lg:mx-auto lg:max-w-[calc(75%-5px)] lg:grid-cols-3'
@@ -64,9 +67,18 @@ export function ProductGrid({
           className={`mt-9 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-5 ${cols}`}
         >
           {visible.map(({ product, cyberPct }) => (
-            <ProductCard key={product.handle} product={product} cyberPct={cyberPct} />
+            <ProductCard key={product.handle} product={product} cyberPct={cyberPct} angosta={n === 5} />
           ))}
-          {libros && <LibrosCard price={libros} />}
+          {/* De a 2 columnas, si sobra una card va centrada. */}
+          {libros && (
+            <div
+              className={`grid ${
+                n % 2 ? 'max-lg:col-span-2 max-lg:mx-auto max-lg:w-[calc(50%-6px)] sm:max-lg:w-[calc(50%-10px)]' : ''
+              }`}
+            >
+              <LibrosCard price={libros} />
+            </div>
+          )}
         </div>
 
         {/* Medios de pago. Antes acá iba un CTA al más vendido, pero cada

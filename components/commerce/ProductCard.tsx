@@ -48,10 +48,13 @@ function Tag({
 export function ProductCard({
   product,
   cyberPct,
+  angosta = false,
 }: {
   product: StoreProduct;
   /** Descuento "Cyber −X%" del pack de entrada (ver /tienda). Sólo en el Cyber. */
   cyberPct?: number;
+  /** Cinco cards por fila en desktop: el chip va sin el nombre del evento. */
+  angosta?: boolean;
 }) {
   const published = isPublished(product);
   const cyber = CYBER.enabled && published;
@@ -102,7 +105,7 @@ export function ProductCard({
             <span className="hidden items-center whitespace-nowrap event:inline-flex rounded-full bg-gradient-to-r from-cyber-700 to-cyber-500 px-2.5 py-1 font-display text-[9px] font-black italic uppercase tracking-wider text-cyber-on shadow-[0_0_14px_rgb(var(--cyber-glow)/0.5)] sm:text-[10px]">
               {/* En mobile la card es angosta: el nombre del evento ya lo dice
                   el logo de la foto, el chip queda en el descuento. */}
-              <span className="hidden sm:inline">{CYBER.shortName}&nbsp;</span>−{cyberPct}%
+              <span className={`hidden sm:inline ${angosta ? 'lg:hidden' : ''}`}>{CYBER.shortName}&nbsp;</span>−{cyberPct}%
             </span>
           ) : null}
           {/* Hueco a la izquierda para que el badge quede a la derecha. */}
