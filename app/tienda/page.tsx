@@ -25,8 +25,7 @@ import { CartProvider } from '@/components/commerce/CartProvider';
 import { CartDrawer } from '@/components/commerce/CartDrawer';
 import { FloatingCartButton } from '@/components/commerce/FloatingCartButton';
 import { getProduct, getBundlesData, type BundleData } from '@/lib/shopify';
-import { STORE_PRODUCTS, STORE_PROMO_MESSAGES, showsDrafts, type StoreProduct } from '@/lib/config';
-import { EBOOK_SOLO } from '@/lib/ebooks';
+import { STORE_PRODUCTS, STORE_PROMO_MESSAGES, type StoreProduct } from '@/lib/config';
 import { EventSwitch } from '@/components/ui/EventSwitch';
 import { ALL_UPSELL_CHAINS } from '@/lib/landings';
 import { SOPORTE } from '@/lib/landings/soporte';
@@ -90,7 +89,7 @@ async function getProducts(): Promise<{ product: StoreProduct; price: number }[]
 /**
  * La landing de cada card, para sacar el descuento de su pack de entrada. Una
  * card cuya landing no esté acá sale sin el chip: al activar una landing nueva,
- * sumala. (Esto es Server Component: importar las configs no pesa en el JS.)
+ * sumala. Los libros no van: solos no tienen descuento. (Esto es Server Component: importar las configs no pesa en el JS.)
  */
 const LANDING_BY_HREF: Record<string, LandingConfig> = {
   '/': SOPORTE,
@@ -129,25 +128,11 @@ async function getBundles(): Promise<Record<string, BundleData>> {
   }
 }
 
-/**
- * Precio de los libros sueltos. null si no están activos en Shopify: la card no
- * se muestra (en dev y previews sí, con el precio de config).
- */
-async function getLibros(): Promise<number | null> {
-  try {
-    const live = await getProduct(EBOOK_SOLO.handle);
-    if (live) return parseFloat(live.priceRange.minVariantPrice.amount);
-  } catch (err) {
-    console.error('[Shopify] No pude traer los libros:', err);
-  }
-  return showsDrafts() ? EBOOK_SOLO.price : null;
-}
-
 export default async function TiendaPage() {
   // Los precios de STORE_PRODUCTS y los de BUNDLES no dependen entre sí —
   // los pedimos en paralelo en vez de esperar uno para arrancar el otro
   // (mismo criterio que app/page.tsx).
-  const [products, bundlesData, libros] = await Promise.all([getProducts(), getBundles(), getLibros()]);
+  const [products, bundlesData] = await Promise.all([getProducts(), getBundles()]);
 
   return (
     <CartProvider bundlesData={bundlesData} upsellChain={ALL_UPSELL_CHAINS}>
@@ -173,7 +158,6 @@ export default async function TiendaPage() {
 
         {/* 2. Grilla de productos */}
         <ProductGrid
-          libros={libros}
           products={products.map((p) => ({ ...p, cyberPct: cyberPctOf(p.product, bundlesData) }))}
         />
 

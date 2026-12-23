@@ -12,7 +12,6 @@
  * links: es el acceso rápido para abrir y editar cada landing. Los `hidden`
  * (pausados) no aparecen en ningún lado.
  */
-import { LibrosCard } from '@/components/commerce/LibrosCard';
 import { ProductCard } from '@/components/commerce/ProductCard';
 import {
   PAYMENT_LOGOS,
@@ -24,10 +23,7 @@ import {
 
 export function ProductGrid({
   products,
-  libros,
 }: {
-  /** Precio de los 3 libros digitales, o null si todavía no se venden. */
-  libros: number | null;
   // El precio llega igual (lo resuelve la página) pero la card ya no lo
   // muestra; se deja en el tipo para no tocar el fetch de /tienda.
   products: { product: StoreProduct; price: number; cyberPct?: number }[];
@@ -39,7 +35,7 @@ export function ProductGrid({
   // En desktop cada card mide lo mismo que en una grilla de 4: con menos
   // cards la grilla se angosta a ese ancho y queda centrada (N/4 del ancho
   // menos los gap-5 de 20px que sobran). En mobile y tablet siguen 2 columnas.
-  const n = visible.length + (libros ? 1 : 0);
+  const n = visible.length;
   // Con 5 van las cinco en una fila, para que la última no quede sola abajo.
   const cols =
     n === 5
@@ -64,21 +60,12 @@ export function ProductGrid({
         </div>
 
         <div
-          className={`mt-9 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-5 ${cols}`}
+          // De a 2 columnas, si la última queda sola va centrada.
+          className={`mt-9 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-5 max-lg:[&>*:last-child:nth-child(odd)]:col-span-2 max-lg:[&>*:last-child:nth-child(odd)]:mx-auto max-lg:[&>*:last-child:nth-child(odd)]:w-[calc(50%-6px)] sm:max-lg:[&>*:last-child:nth-child(odd)]:w-[calc(50%-10px)] ${cols}`}
         >
           {visible.map(({ product, cyberPct }) => (
             <ProductCard key={product.handle} product={product} cyberPct={cyberPct} angosta={n === 5} />
           ))}
-          {/* De a 2 columnas, si sobra una card va centrada. */}
-          {libros && (
-            <div
-              className={`grid ${
-                n % 2 ? 'max-lg:col-span-2 max-lg:mx-auto max-lg:w-[calc(50%-6px)] sm:max-lg:w-[calc(50%-10px)]' : ''
-              }`}
-            >
-              <LibrosCard price={libros} />
-            </div>
-          )}
         </div>
 
         {/* Medios de pago. Antes acá iba un CTA al más vendido, pero cada

@@ -53,16 +53,16 @@ presencia web del producto.
   libros que se venden.
 - **Los 3 libros digitales, solos o sumados:** `lib/ebooks.ts`. Son dos
   productos de Shopify (app Digital Products, sin envío; los PDF llegan por
-  mail) con los mismos PDF: `EBOOK_SOLO` ($39.990, card en `/tienda` con botón
-  de compra, `LibrosCard.tsx`, sin landing) y `EBOOK_COMBO` ($19.990, la card
+  mail) con los mismos PDF: `EBOOK_SOLO` ($39.990, con landing propia en
+  `/libros`: copy en `lib/landings/libros.ts`, sin `LandingConfig` ni packs) y `EBOOK_COMBO` ($19.990, la card
   del carrito, `EbookCard.tsx`, con el precio del solo tachado). El carrito
   tiene siempre uno de los dos y una sola unidad: con otro producto adentro va
   el de $19.990 y si quedan solos vuelve a $39.990 (`planLibros`, lo aplica
   `CartProvider` al agregar, quitar y rehidratar). No es un descuento
-  automático porque competiría con el del combo soporte + parasol. No van en
-  `STORE_PRODUCTS` (no tienen página). Cada card aparece sola cuando su producto
-  está activo y publicado en "Carmania Headless" (la de `/tienda`, en el build
-  siguiente); en borrador sólo en dev y previews. Suman para el mínimo de envío
+  automático porque competiría con el del combo soporte + parasol. La card del
+  carrito aparece sola cuando su producto está activo y publicado en "Carmania
+  Headless"; en borrador sólo en dev y previews. `/libros` es la venta y
+  `/guias/libros` la descarga: no confundirlas. Suman para el mínimo de envío
   gratis (lo calcula Envíalo), por eso la card dice "Y tu envío sale gratis" sólo
   cuando es lo que lo destraba. Los PDF se cargan en la app en LOS DOS productos;
   el cargador del conector reemplaza el archivo anterior.

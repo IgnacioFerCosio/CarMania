@@ -154,6 +154,7 @@ describe('ALL_UPSELL_CHAINS', () => {
 describe('/tienda', () => {
   it('cada card apunta a su landing con el mismo handle y el mismo precio', () => {
     for (const p of STORE_PRODUCTS) {
+      if (p.href === '/libros') continue; // sin `LandingConfig`: sale de lib/ebooks.ts
       const cfg = LANDINGS[p.href];
       expect(cfg, `no hay landing para ${p.href}`).toBeDefined();
       expect(p.handle, p.title).toBe(cfg.brand.productHandle);

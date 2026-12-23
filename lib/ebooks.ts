@@ -1,5 +1,5 @@
 /**
- * Los 3 libros digitales: se compran solos (card en /tienda) o se suman en el
+ * Los 3 libros digitales: se compran solos (landing /libros) o se suman en el
  * carrito a mitad de precio.
  *
  * Son DOS productos digitales de Shopify (app Digital Products), con los mismos
@@ -11,7 +11,7 @@
  * No piden envío y los PDF llegan por mail después de pagar. Los PDF nunca van
  * a este repo ni a `/public` (el repo es público).
  *
- * Se prenden solos: cada card aparece cuando la Storefront API devuelve su
+ * La card del carrito se prende sola: aparece cuando la Storefront API devuelve su
  * producto, o sea cuando está activo y publicado en el canal "Carmania
  * Headless". En borrador no se ven en producción; en dev y en las previews sí
  * (`showsDrafts()`), con los precios de acá.
@@ -26,7 +26,7 @@ export const EBOOK_SOLO = {
   /** Espejo de Shopify. */
   price: 39990,
   title: 'Los 3 libros del auto',
-  specTag: 'En PDF, con planillas',
+  specTag: 'EN PDF, CON PLANILLAS',
   badge: 'NUEVO',
   image: '/ebooks/combo-3-libros-card.webp',
 } as const;

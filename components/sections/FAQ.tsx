@@ -9,7 +9,13 @@ import { SOPORTE } from '@/lib/landings/soporte';
 import type { LandingConfig } from '@/lib/landings/types';
 import { Icon } from '@/components/ui/Icon';
 
-export function FAQ({ config = SOPORTE }: { config?: LandingConfig } = {}) {
+/** Sólo lo que usa, para que /libros (sin `LandingConfig`) también la aproveche. */
+type FaqConfig = {
+  faq: LandingConfig['faq'];
+  sectionCopy: Pick<LandingConfig['sectionCopy'], 'faqEyebrow' | 'faqTitle'>;
+};
+
+export function FAQ({ config = SOPORTE }: { config?: FaqConfig } = {}) {
   const { faq, sectionCopy } = config;
   const [open, setOpen] = useState<number | null>(0);
 

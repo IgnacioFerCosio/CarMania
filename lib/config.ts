@@ -8,6 +8,7 @@
  * bars) y los de `/tienda`, más un bloque de re-export que mantiene andando
  * los ~32 imports que todavía leen estos nombres desde `@/lib/config`.
  */
+import { EBOOK_SOLO } from './ebooks';
 import {
   SOPORTE,
   FALLBACK_PRICING,
@@ -527,6 +528,17 @@ export const STORE_PRODUCTS: readonly StoreProduct[] = [
     specTag: 'ROMPEVIDRIOS + CORTA CINTURÓN',
     badge: 'NUEVO',
     comingSoon: true,
+  },
+  {
+    // Digital, sin envío ni packs: su landing no usa `LandingConfig` (lib/landings/libros.ts).
+    handle: EBOOK_SOLO.handle,
+    title: EBOOK_SOLO.title,
+    blurb: 'Tres libros digitales para vender, arreglar y comprar un auto sin perder plata.',
+    image: EBOOK_SOLO.image,
+    href: '/libros',
+    fallbackPrice: EBOOK_SOLO.price,
+    specTag: EBOOK_SOLO.specTag,
+    badge: EBOOK_SOLO.badge,
   },
 ] as const;
 

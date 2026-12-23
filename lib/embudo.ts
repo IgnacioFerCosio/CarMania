@@ -40,6 +40,7 @@ export const LANDINGS_EMBUDO = [
   '/llavero-rescate',
   '/basurero',
   '/inflador',
+  '/libros',
 ] as const;
 
 const FUENTES: readonly Fuente[] = ['meta', 'tiktok', 'google', 'email', 'otro', 'directo'];
