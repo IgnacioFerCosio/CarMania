@@ -48,7 +48,7 @@ describe('eventoValido', () => {
 });
 
 describe('LANDINGS_EMBUDO', () => {
-  it('son todas las páginas de venta de app/ (sin las guías de instalación)', () => {
+  it('son todas las páginas de venta de app/ (sin las guías de instalación ni las de los ebooks)', () => {
     const paginas: string[] = [];
     const buscar = (dir: string, ruta: string[]) => {
       const nombres = readdirSync(dir);
@@ -60,7 +60,7 @@ describe('LANDINGS_EMBUDO', () => {
       }
     };
     buscar(join(process.cwd(), 'app'), []);
-    const venta = paginas.filter((p) => !p.includes('instalacion')).sort();
+    const venta = paginas.filter((p) => !p.includes('instalacion') && !p.startsWith('/guias/')).sort();
     expect([...LANDINGS_EMBUDO].sort()).toEqual(venta);
   });
 });

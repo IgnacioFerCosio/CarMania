@@ -17,6 +17,9 @@ tsconfig.tsbuildinfo
 
 .vercel
 
+# Los ebooks que se venden (textos, PDF y tapas). El repo es PÚBLICO: nunca van acá.
+docs/ebook/
+
 # Maquetas locales de /llavero-rescate (MediaSlot, sólo `npm run dev`).
 # Material de referencia: NO va al repo ni a Cloudflare.
 public/mock/

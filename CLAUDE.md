@@ -34,6 +34,23 @@ presencia web del producto.
   `/public/instalacion/<producto>/` (una sola carpeta excluida en
   `_routes.json`, sin chocar con ninguna página). `/soporte` no tiene página:
   301 a `/` desde `redirects()` de `next.config.js`.
+- **Sonidos de los ebooks:** `/guias/sonidos` es a donde llevan los botones
+  "Escuchar" de los PDF (`docs/ebook/`). Post-compra: estática, `noindex`, fuera
+  del sitemap y del embudo. Copy en `lib/guias/sonidos.ts`; los `id` son anclas
+  impresas en los PDF vendidos: **no se cambian ni se borran**. Los audios van en
+  `/public/sonidos/`, sólo con licencia libre o permiso escrito del autor para
+  uso comercial, anotado en `fuente`.
+- **Planillas de los ebooks:** `/guias/planillas/vender`, `/mecanico` y
+  `/comprar` (una por libro) son a donde llevan los botones "Completala en el
+  celular" de los PDF. Post-compra: estáticas, `noindex`, fuera del sitemap y del
+  embudo. Preguntas en `lib/guias/planillas.ts`, cuentas en
+  `planillas-calculo.ts`. Las rutas y los `id` están impresos en los PDF
+  vendidos: **no se cambian ni se borran**. Lo que escribe el cliente vive sólo
+  en su `localStorage`: nada a un servidor, a la URL ni a un link (los pixels
+  leen el destino de los links), por eso todo son botones. Un test compara los
+  30 puntos con los `.md` de `docs/ebook/` (se saltea si no están). **`docs/ebook/`
+  está en `.gitignore` y nunca se commitea:** el repo es público y ahí están los
+  libros que se venden.
 - **`/llavero-rescate` es un advertorial**, no una landing de producto: una nota
   larga (situaciones → qué incluye → cómo funciona → comparativa → packs →
   medidas → reseñas → garantía → FAQ → cierre; historia y mito están
