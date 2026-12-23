@@ -8,6 +8,7 @@
  */
 import type { Metadata } from 'next';
 import { SONIDOS } from '@/lib/guias/sonidos';
+import { VolverALibros } from '@/components/guias/VolverALibros';
 
 export const metadata: Metadata = {
   title: 'Cómo suena cada falla | CARMANIA',
@@ -18,8 +19,11 @@ export const metadata: Metadata = {
 export default function SonidosPage() {
   return (
     <main className="mx-auto max-w-2xl px-4 pb-14 pt-6 md:px-6 md:pt-10">
-      {/* eslint-disable-next-line @next/next/no-img-element -- en Cloudflare `/_next/image` no optimiza */}
-      <img src="/logo.webp" alt="CARMANIA" className="h-9 w-auto" />
+      <div className="flex h-11 items-center justify-between gap-3">
+        {/* eslint-disable-next-line @next/next/no-img-element -- en Cloudflare `/_next/image` no optimiza */}
+        <img src="/logo.webp" alt="CARMANIA" className="h-9 w-auto" />
+        <VolverALibros />
+      </div>
 
       <h1 className="heading-display mt-8 text-[34px] leading-none sm:text-5xl">
         Cómo suena <span className="accent-italic">cada falla</span>
