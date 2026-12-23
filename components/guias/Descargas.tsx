@@ -2,7 +2,7 @@
 
 /** Los tres libros, cada uno con su botón. Ver `lib/guias/descargas.ts`. */
 import { useEffect, useState } from 'react';
-import { LIBROS, claveDe, linkPdf } from '@/lib/guias/descargas';
+import { LIBROS, claveDe, linkDescarga } from '@/lib/guias/descargas';
 
 export function Descargas() {
   // undefined = todavía no se leyó el link (el servidor no ve lo que va tras el #).
@@ -37,17 +37,17 @@ export function Descargas() {
               <button
                 type="button"
                 disabled={!clave}
-                onClick={() => clave && window.location.assign(linkPdf(l, clave))}
-                aria-label={`Abrir ${l.titulo} en PDF`}
+                onClick={() => clave && window.location.assign(linkDescarga(l, clave))}
+                aria-label={`Descargar ${l.titulo} en PDF`}
                 className="h-11 w-full rounded-xl bg-accent font-display text-sm font-black uppercase italic tracking-wider text-white transition hover:bg-accent-600 disabled:opacity-60"
               >
-                Abrir PDF
+                Descargar
               </button>
               <a
                 href={l.planillas}
                 className="mt-1 flex h-11 items-center justify-center text-sm font-semibold text-ink-200 underline underline-offset-4"
               >
-                Ver sus planillas
+                Completar sus planillas
               </a>
             </div>
           </div>

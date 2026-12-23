@@ -60,7 +60,8 @@ presencia web del producto.
   cuando es lo que lo destraba. Los PDF se cargan en la app con "Agregar
   recurso": el cargador del conector reemplaza el archivo anterior.
   El mail de esa app es sólo texto y con varios archivos manda un .zip, así que
-  lleva a `/guias/libros#<clave>` (`lib/guias/descargas.ts`): un botón por PDF.
+  lleva a `/guias/libros#<clave>` (`lib/guias/descargas.ts`): un botón por PDF,
+  más las planillas y los sonidos. `/api/libros` (edge) lo baja como adjunto.
   Los PDF van en los archivos de Shopify con esa clave al azar en el nombre.
   **La clave no se escribe en el repo** (es público): vive en la plantilla del mail.
 - **`/llavero-rescate` es un advertorial**, no una landing de producto: una nota

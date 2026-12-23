@@ -8,7 +8,7 @@ import { Descargas } from '@/components/guias/Descargas';
 
 export const metadata: Metadata = {
   title: 'Tus libros | CARMANIA',
-  description: 'Abrí y guardá los libros digitales de tu compra.',
+  description: 'Descargá los libros digitales de tu compra.',
   robots: { index: false, follow: true },
 };
 
@@ -21,11 +21,22 @@ export default function LibrosPage() {
         Tus libros <span className="accent-italic">ya están listos</span>
       </h1>
       <p className="mt-4 text-[15px] leading-snug text-ink-300">
-        Abrí cada uno y guardalo en tu celular o en la compu. Se leen sin instalar nada.
+        Tocá Descargar y te queda guardado en el celular o en la compu.
       </p>
       <Descargas />
+      <a
+        href="/guias/sonidos"
+        className="mt-3 block rounded-2xl border border-ink-800 bg-ink-900/60 p-4 transition hover:border-ink-600"
+      >
+        <span className="block font-display text-lg font-black uppercase italic leading-tight text-white">
+          Escuchá cómo suena cada falla
+        </span>
+        <span className="mt-1 block text-sm leading-snug text-ink-300">
+          Los ruidos más comunes y qué se revisa primero.
+        </span>
+      </a>
       <p className="mt-6 text-sm leading-snug text-ink-300">
-        Guardá el mail de tu compra: con ese link podés volver a abrirlos cuando quieras.
+        Guardá el mail de tu compra: con ese link podés volver a bajarlos cuando quieras.
       </p>
     </main>
   );

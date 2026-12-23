@@ -41,6 +41,12 @@ export function claveDe(hash: string): string | null {
   return /^[a-z0-9]{16,40}$/.test(clave) ? clave : null;
 }
 
+/** Dónde está el PDF. Sólo lo usa la descarga (`/api/libros`), del lado del servidor. */
 export function linkPdf(libro: Libro, clave: string): string {
   return `${ARCHIVOS}/${libro.archivo}-${clave}.pdf`;
+}
+
+/** El link que baja el libro en vez de abrirlo. */
+export function linkDescarga(libro: Libro, clave: string): string {
+  return `/api/libros/${libro.archivo}/${clave}`;
 }
