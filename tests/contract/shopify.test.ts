@@ -31,6 +31,7 @@ import { INFLADOR } from '@/lib/landings/inflador';
 import { BASURERO } from '@/lib/landings/basurero';
 import { ROMPEVIDRIOS } from '@/lib/landings/rompevidrios';
 import { CROSS_SELLS, CROSS_SELL_DISCOUNT } from '@/lib/landings';
+import { EBOOK_COMBO } from '@/lib/ebooks';
 import type { LandingConfig, UpsellTier } from '@/lib/landings/types';
 
 // ── Entorno ──────────────────────────────────────────────────────────────
@@ -234,3 +235,18 @@ describe.runIf(configurado).each(PARES.map((cs) => [cs.name, cs] as const))(
     });
   },
 );
+
+describe.runIf(configurado)('Shopify · combo de libros digitales', () => {
+  it('si está a la venta, el precio y el tachado son los de lib/ebooks.ts', async (ctx) => {
+    const { node } = await storefront<{
+      node: { price: { amount: string }; compareAtPrice: { amount: string } | null } | null;
+    }>(
+      'query($id: ID!) { node(id: $id) { ... on ProductVariant { price { amount } compareAtPrice { amount } } } }',
+      { id: EBOOK_COMBO.variantId },
+    );
+    // En borrador Shopify no lo devuelve y el carrito no lo ofrece: nada que comparar.
+    if (!node) return ctx.skip();
+    expect(Number(node.price.amount)).toBe(EBOOK_COMBO.price);
+    expect(Number(node.compareAtPrice?.amount)).toBe(EBOOK_COMBO.compareAtPrice);
+  });
+});

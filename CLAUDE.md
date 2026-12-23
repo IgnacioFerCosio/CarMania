@@ -51,6 +51,14 @@ presencia web del producto.
   30 puntos con los `.md` de `docs/ebook/` (se saltea si no están). **`docs/ebook/`
   está en `.gitignore` y nunca se commitea:** el repo es público y ahí están los
   libros que se venden.
+- **Combo de los 3 libros en el carrito (3x2):** `lib/ebooks.ts` +
+  `components/commerce/EbookCard.tsx`. Es un producto digital de Shopify (app
+  Digital Products, sin envío; los PDF llegan por mail). La card aparece sola en
+  producción cuando el producto está activo y publicado en "Carmania Headless";
+  en borrador sólo se ve en dev y previews. Suma para el mínimo de envío gratis
+  (lo calcula Envíalo), por eso la card dice "Y tu envío sale gratis" sólo
+  cuando es lo que lo destraba. Los PDF se cargan en la app con "Agregar
+  recurso": el cargador del conector reemplaza el archivo anterior.
 - **`/llavero-rescate` es un advertorial**, no una landing de producto: una nota
   larga (situaciones → qué incluye → cómo funciona → comparativa → packs →
   medidas → reseñas → garantía → FAQ → cierre; historia y mito están

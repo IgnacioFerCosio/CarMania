@@ -43,6 +43,8 @@ import { iniciarEmbudo, pasoEmbudo } from '@/lib/embudo';
 import { getVariantsByIds, type BundleData, type VariantPrice } from '@/lib/shopify';
 import { buildTiers, nextTierOf, type ResolvedTier } from '@/lib/tiers';
 import { crossSellFor, type ResolvedCrossSell } from '@/lib/crossSell';
+import { EBOOK_COMBO, ebookOfferFor, type EbookOffer } from '@/lib/ebooks';
+import { SHIPPING, showsDrafts } from '@/lib/config';
 import { track } from '@/lib/tracking';
 import { UPSELL_CHAIN, BRAND_SOPORTE } from '@/lib/landings/soporte';
 import { CROSS_SELLS } from '@/lib/landings/crossSells';
@@ -61,6 +63,8 @@ type CartContextValue = {
   tiers: ResolvedTier[];
   /** La venta cruzada que corresponde al carrito actual, o null. */
   crossSell: ResolvedCrossSell | null;
+  /** El 3x2 de los libros digitales, o null si no se puede vender. */
+  ebookOffer: EbookOffer | null;
   open: boolean;
   busy: boolean;
   error: string | null;
@@ -124,6 +128,20 @@ export function CartProvider({
           )
         : null,
     [cart, bundlesData, livePrices],
+  );
+
+  const ebookOffer = useMemo(
+    () =>
+      cart
+        ? ebookOfferFor(
+            cart.lines.map((l) => l.merchandiseId),
+            cart.total,
+            SHIPPING.freeFrom,
+            livePrices?.[EBOOK_COMBO.variantId],
+            showsDrafts(),
+          )
+        : null,
+    [cart, livePrices],
   );
 
   // ── Guardar los parámetros de campaña de la visita ────────────────────────
@@ -232,8 +250,8 @@ export function CartProvider({
   // tiene que anunciar el mismo número que después cobra el checkout.
   useEffect(() => {
     if (!open || livePrices) return;
-    const ids = tiers.map((t) => t.variantId);
-    if (ids.length === 0) return;
+    // Los libros van siempre: su card sólo aparece si Shopify los devuelve.
+    const ids = [...tiers.map((t) => t.variantId), EBOOK_COMBO.variantId];
 
     let cancelled = false;
     getVariantsByIds(ids)
@@ -464,6 +482,7 @@ export function CartProvider({
     count: cart?.totalQuantity ?? storedCount ?? 0,
     tiers,
     crossSell,
+    ebookOffer,
     open,
     busy,
     error,

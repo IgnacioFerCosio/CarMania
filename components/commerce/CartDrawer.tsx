@@ -12,6 +12,7 @@ import { formatARS } from '@/lib/shopify';
 import { nextTierOf, tierOf } from '@/lib/tiers';
 import { CYBER, PAYMENT_LOGOS, PAYMENTS, SHIPPING } from '@/lib/config';
 import { COMBO_VARIANT_IDS, CROSS_SELL_LABEL } from '@/lib/landings/crossSells';
+import { onlyEbooks } from '@/lib/ebooks';
 import type { CartLine } from '@/lib/cart';
 import { Icon } from '@/components/ui/Icon';
 import { CyberLogo } from '@/components/ui/CyberLogo';
@@ -20,6 +21,7 @@ import { useCart } from './CartProvider';
 import { CartLineItem } from './CartLineItem';
 import { UpsellBanner } from './UpsellBanner';
 import { CrossSellCard } from './CrossSellCard';
+import { EbookCard } from './EbookCard';
 
 /**
  * Cómo se dibuja cada logo en el carrito (chips de igual tamaño, 5 por fila).
@@ -54,6 +56,7 @@ export function CartDrawer({
     cart,
     tiers,
     crossSell,
+    ebookOffer,
     open,
     busy,
     error,
@@ -174,6 +177,8 @@ export function CartDrawer({
     );
   }
 
+  // Los libros llegan por mail: solos, no hay envío del que hablar.
+  const noShipping = onlyEbooks(lines.map((l) => l.merchandiseId));
   const cartTotal = cart?.total ?? 0;
   const freeShipping = cartTotal >= SHIPPING.freeFrom;
   const shippingPct = Math.min(100, (cartTotal / SHIPPING.freeFrom) * 100);
@@ -287,6 +292,15 @@ export function CartDrawer({
                   onAdd={() => addTier(crossSell.variantId)}
                 />
               )}
+
+              {ebookOffer && (
+                <EbookCard
+                  offer={ebookOffer}
+                  busy={busy}
+                  cyber={cyber}
+                  onAdd={() => addTier(ebookOffer.variantId)}
+                />
+              )}
             </>
           )}
         </div>
@@ -298,7 +312,7 @@ export function CartDrawer({
           <div className="border-t border-ink-800 bg-ink-950 px-4 pb-3 pt-3 sm:px-5">
             {/* Envío gratis: barra finita con el camioncito, hasta
                 SHIPPING.freeFrom (sobre el total con descuentos, como Shopify). */}
-            <div className="flex items-center gap-4">
+            <div className={noShipping ? 'hidden' : 'flex items-center gap-4'}>
               <div
                 className="relative ml-2 h-1 flex-1 rounded-full bg-ink-800"
                 role="progressbar"
