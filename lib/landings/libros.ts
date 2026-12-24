@@ -144,12 +144,15 @@ export const LIBROS_LANDING = {
       '10 sonidos de fallas para comparar',
     ],
   },
+  /** Franja de arriba fuera de los eventos. Sin la garantía de 30 días de la tienda: los PDF no tienen devolución. */
+  promo: ['Te llegan por mail', '3 cuotas sin interés', 'Planillas incluidas'],
   faq: [
     { q: '¿Son libros en papel?', a: 'No, son digitales, en PDF. No se envía nada a tu casa: te llega un mail con el link para descargarlos después de pagar.' },
     { q: '¿Hace falta saber de mecánica?', a: 'No. Están escritos para quien maneja, no para quien arregla. Te dicen qué mirar, qué preguntar y cuándo consultar.' },
     { q: '¿Los puedo leer en el celular?', a: 'Sí, están diseñados para leerse en el celular. También se abren en la compu o en una tablet.' },
     { q: '¿Sirven para mi auto?', a: 'Sí. No son manuales de un modelo: explican cómo cuidar, arreglar, vender y comprar cualquier auto particular en Argentina.' },
     { q: '¿Reemplazan al mecánico?', a: 'No. Te ayudan a entender lo que te dicen y a pedir bien un presupuesto. Si algo toca frenos, dirección o cubiertas, hacelo revisar.' },
+    { q: '¿Tienen devolución?', a: 'No. Al ser archivos digitales que se descargan, los libros no tienen devolución. Si tenés algún problema para descargarlos o abrirlos, escribinos por WhatsApp y te ayudamos.' },
     { q: '¿Puedo comprar uno solo?', a: 'Por ahora los tres se venden juntos.' },
   ],
   whatsapp: 'Hola CARMANIA! Quería consultar por los 3 libros del auto.',

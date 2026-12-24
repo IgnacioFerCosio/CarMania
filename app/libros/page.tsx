@@ -24,7 +24,7 @@ import { KlaviyoViewedProduct } from '@/components/analytics/KlaviyoEvents';
 import { EventSwitch } from '@/components/ui/EventSwitch';
 import { Icon } from '@/components/ui/Icon';
 import { XmasSnow, XmasSnowDrift } from '@/components/ui/XmasLights';
-import { PAYMENTS, PAYMENT_LOGOS, STORE_PROMO_MESSAGES } from '@/lib/config';
+import { PAYMENTS, PAYMENT_LOGOS } from '@/lib/config';
 import { EBOOK_COMBO, EBOOK_SOLO } from '@/lib/ebooks';
 import { ALL_UPSELL_CHAINS } from '@/lib/landings';
 import { LIBROS_LANDING as L } from '@/lib/landings/libros';
@@ -69,7 +69,7 @@ export default async function LibrosPage() {
 
   return (
     <CartProvider bundlesData={bundlesData} upsellChain={ALL_UPSELL_CHAINS} productName={EBOOK_SOLO.title}>
-      <EventSwitch on={<CyberBanner href="/tienda#productos" />} off={<PromoBar messages={STORE_PROMO_MESSAGES} />} />
+      <EventSwitch on={<CyberBanner href="/tienda#productos" />} off={<PromoBar messages={L.promo} />} />
       <Navbar
         links={[
           { href: '#libros', label: 'Los libros' },

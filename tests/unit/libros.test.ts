@@ -43,3 +43,9 @@ it('los ejemplos dan lo mismo que la planilla real', () => {
 it('la cantidad de sonidos es la que hay', () => {
   expect(mecanico.adentro.some((t) => t.startsWith(`${SONIDOS.length} sonidos`))).toBe(true);
 });
+
+it('los PDF no tienen devolución y nada en la página promete lo contrario', () => {
+  const { faq, ...resto } = LIBROS_LANDING;
+  expect(faq.find((f) => /devolución/i.test(f.q))?.a).toMatch(/^No\./);
+  expect(JSON.stringify(resto)).not.toMatch(/30 días|devoluci|garantía/i);
+});
